@@ -1,46 +1,72 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import { SITE_CONFIG } from "@/config/site";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { JsonLd } from "@/components/common/JsonLd";
+import {
+  getFounderSchema,
+  getOrganizationSchema,
+  getWebSiteSchema,
+} from "@/lib/seo/structured-data";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://your-domain.com",
-  ),
+  metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: "PPL Physics | From Concepts to Ranks",
+    default: "NEET & JEE Physics Coaching in Namakkal | PPL Physics",
     template: "%s | PPL Physics",
   },
-  description:
-    "Prepare for NEET, JEE Main and JEE Advanced Physics with Lakshman Reddy (PPL Sir). Learn through online live teaching, recorded video courses and offline classroom coaching.",
-  applicationName: "PPL Physics",
+  description: SITE_CONFIG.defaultDescription,
+  applicationName: SITE_CONFIG.name,
   robots: {
     index: true,
     follow: true,
   },
 };
 
-interface RootLayoutProps {
+export default function RootLayout({
+  children,
+}: Readonly<{
   children: ReactNode;
-}
-
-export default function RootLayout({ children }: RootLayoutProps) {
+}>) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${plusJakartaSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-full flex-col bg-white text-navy selection:bg-gold-soft selection:text-navy">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-60 focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-navy"
+        >
+          Skip to main content
+        </a>
+
+        <JsonLd
+          data={[
+            getOrganizationSchema(),
+            getFounderSchema(),
+            getWebSiteSchema(),
+          ]}
+        />
+
+        <Header />
+
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+
+        <Footer />
+      </body>
     </html>
   );
 }
