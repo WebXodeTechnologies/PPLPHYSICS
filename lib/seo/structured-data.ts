@@ -11,6 +11,7 @@ export function getOrganizationSchema() {
     alternateName: SITE_CONFIG.legalBrandName,
     slogan: SITE_CONFIG.tagline,
     url: SITE_CONFIG.url,
+    logo: buildCanonicalUrl(SITE_CONFIG.logoPath),
     description:
       "Specialized Physics coaching platform for NEET, JEE Main and JEE Advanced aspirants led by Lakshman Reddy (PPL Sir).",
     founder: {

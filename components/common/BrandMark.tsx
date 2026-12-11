@@ -1,80 +1,46 @@
+import Image from "next/image";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 interface BrandMarkProps {
   variant?: "light" | "dark";
+  priority?: boolean;
   className?: string;
 }
 
-export function BrandMark({ variant = "light", className }: BrandMarkProps) {
-  const isLightText = variant === "light";
+export function BrandMark({
+  variant = "light",
+  priority = false,
+  className,
+}: BrandMarkProps) {
+  const isLightSurface = variant === "dark";
 
   return (
     <Link
       href="/"
       className={cn(
-        "group inline-flex items-center gap-3 focus-visible:outline-gold",
+        "group inline-flex shrink-0 items-center rounded-[10px] focus-visible:outline-gold",
         className,
       )}
       aria-label={`${SITE_CONFIG.name} – ${SITE_CONFIG.tagline}`}
     >
-      {/* Clean geometric vector/atom emblem */}
       <span
         className={cn(
-          "flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border transition-colors duration-200",
-          isLightText
-            ? "border-gold/40 bg-white/5 text-gold group-hover:border-gold"
-            : "border-navy/15 bg-navy text-gold",
+          "relative block h-11 w-[144px] overflow-hidden rounded-[10px] bg-[#fdfffe] transition-shadow duration-200 sm:h-[52px] sm:w-[164px]",
+          isLightSurface
+            ? "border border-border shadow-xs group-hover:border-gold"
+            : "shadow-xs ring-1 ring-white/15 group-hover:ring-gold/60",
         )}
-        aria-hidden="true"
       >
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <ellipse
-            cx="12"
-            cy="12"
-            rx="9.5"
-            ry="4.2"
-            transform="rotate(-28 12 12)"
-            stroke="currentColor"
-            strokeWidth="1.75"
-          />
-          <ellipse
-            cx="12"
-            cy="12"
-            rx="9.5"
-            ry="4.2"
-            transform="rotate(28 12 12)"
-            stroke="currentColor"
-            strokeWidth="1.75"
-          />
-          <circle cx="12" cy="12" r="2.25" fill="#D99A18" />
-        </svg>
-      </span>
-
-      <span className="flex flex-col">
-        <span
-          className={cn(
-            "text-base font-extrabold tracking-[0.04em] sm:text-[18px]",
-            isLightText ? "text-white" : "text-navy",
-          )}
-        >
-          {SITE_CONFIG.legalBrandName}
-        </span>
-        <span
-          className={cn(
-            "text-[10px] font-semibold uppercase tracking-[0.16em]",
-            isLightText ? "text-gold" : "text-navy-muted",
-          )}
-        >
-          {SITE_CONFIG.taglineUppercase}
-        </span>
+        <Image
+          src={SITE_CONFIG.logoPath}
+          alt={`${SITE_CONFIG.name} – ${SITE_CONFIG.tagline}`}
+          fill
+          sizes="(max-width: 640px) 144px, 164px"
+          priority={priority}
+          className="object-cover object-[50%_47.9%]"
+        />
       </span>
     </Link>
   );

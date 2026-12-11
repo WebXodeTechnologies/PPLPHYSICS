@@ -17,6 +17,7 @@ export const SITE_CONFIG = {
   isProductionDomainConfirmed: Boolean(rawSiteUrl && rawSiteUrl.length > 0),
   defaultDescription:
     "Explore PPL Physics for NEET and JEE Physics coaching with concept-focused teaching, online learning and classroom coaching.",
+  logoPath: "/images/branding/logo.png",
   locale: "en_IN",
   language: "en",
   serviceRegions: ["Andhra Pradesh", "Karnataka", "Tamil Nadu"],
