@@ -21,6 +21,7 @@ Prepare for NEET, JEE Main and JEE Advanced with expert Physics coaching from an
 Build strong conceptual foundations, develop problem-solving skills and approach competitive examinations with confidence.
 
 **Buttons:**
+
 - Explore Courses
 - Enquire Now
 
@@ -167,6 +168,7 @@ Build strong concepts, strengthen your problem-solving skills and prepare for NE
 Choose your preferred learning mode and take the next step towards your academic goals.
 
 **Buttons:**
+
 - Explore Courses
 - Contact Us
 
@@ -368,6 +370,7 @@ Build strong concepts, practise systematically and prepare with confidence.
 The client will provide blog topics, article content and SEO keywords separately.
 
 **Development Requirement:**
+
 - Create the blog listing page template.
 - Prepare reusable blog cards.
 - Support article titles, featured images, excerpts and publication dates.
@@ -382,6 +385,7 @@ Do not generate or publish placeholder articles as real client content.
 **Content Status:** Awaiting client content and keyword approval.
 
 **Development Requirement:**
+
 - Create a reusable dynamic blog detail template.
 - Support article title, featured image, author, publication date and article body.
 - Support headings, paragraphs, lists, images and related articles.

@@ -2,16 +2,16 @@
 
 ## 1. Project Information
 
-| Field | Details |
-|---|---|
-| Project Name | PPL Physics Website |
-| Brand Name | PPL PHYSICS |
-| Tagline | FROM CONCEPTS TO RANKS |
-| Client | Lakshman Reddy (PPL Sir) |
-| Development Company | Safforix Technology |
-| Project Type | Public-facing educational coaching website |
-| Project Phase | Phase 1 – Website Development |
-| Primary Audience | NEET and JEE aspirants, students and parents |
+| Field               | Details                                      |
+| ------------------- | -------------------------------------------- |
+| Project Name        | PPL Physics Website                          |
+| Brand Name          | PPL PHYSICS                                  |
+| Tagline             | FROM CONCEPTS TO RANKS                       |
+| Client              | Lakshman Reddy (PPL Sir)                     |
+| Development Company | Safforix Technology                          |
+| Project Type        | Public-facing educational coaching website   |
+| Project Phase       | Phase 1 – Website Development                |
+| Primary Audience    | NEET and JEE aspirants, students and parents |
 
 ## 2. Project Background
 
@@ -76,14 +76,14 @@ Detailed approved brand content, founder information, teaching methodology and a
 
 Phase 1 covers the development of a responsive, SEO-friendly public-facing website with six pages.
 
-| Page | Route | Purpose |
-|---|---|---|
-| Home | `/` | Introduce PPL Physics and communicate its value |
-| About Us | `/about` | Present the founder, experience and teaching philosophy |
-| Services | `/services` | Explain NEET, JEE Main and JEE Advanced Physics coaching |
-| Blog Listing | `/blog` | Display educational articles |
-| Blog Detail | `/blog/[slug]` | Display an individual blog article |
-| Contact Us | `/contact` | Provide contact information and enquiry options |
+| Page         | Route          | Purpose                                                  |
+| ------------ | -------------- | -------------------------------------------------------- |
+| Home         | `/`            | Introduce PPL Physics and communicate its value          |
+| About Us     | `/about`       | Present the founder, experience and teaching philosophy  |
+| Services     | `/services`    | Explain NEET, JEE Main and JEE Advanced Physics coaching |
+| Blog Listing | `/blog`        | Display educational articles                             |
+| Blog Detail  | `/blog/[slug]` | Display an individual blog article                       |
+| Contact Us   | `/contact`     | Provide contact information and enquiry options          |
 
 ### Homepage Sections
 
@@ -176,14 +176,14 @@ Visitors should quickly understand:
 
 The project will use the following development stack:
 
-| Technology | Purpose |
-|---|---|
-| Next.js | React framework and application routing |
-| TypeScript | Type safety |
-| React | Component-based UI development |
-| Tailwind CSS | Styling and responsive layouts |
-| Lucide React | Icons |
-| Next.js App Router | Page routing and layouts |
+| Technology         | Purpose                                 |
+| ------------------ | --------------------------------------- |
+| Next.js            | React framework and application routing |
+| TypeScript         | Type safety                             |
+| React              | Component-based UI development          |
+| Tailwind CSS       | Styling and responsive layouts          |
+| Lucide React       | Icons                                   |
+| Next.js App Router | Page routing and layouts                |
 
 ### Development Guidelines
 
@@ -243,10 +243,10 @@ The website should have a modern, premium, minimal and academic visual identity.
 
 ### Official Brand Colours
 
-| Colour | Hex Code | Usage |
-|---|---|---|
-| Navy Blue | `#061E46` | Primary brand colour |
-| Pure White | `#FFFFFF` | Main background |
+| Colour      | Hex Code  | Usage                 |
+| ----------- | --------- | --------------------- |
+| Navy Blue   | `#061E46` | Primary brand colour  |
+| Pure White  | `#FFFFFF` | Main background       |
 | Glossy Gold | `#D99A18` | Accent and CTA colour |
 
 ### Visual Principles
@@ -266,13 +266,13 @@ The complete visual rules, typography, spacing, components and design tokens are
 
 AI agents and developers must use the project documentation as the source of truth.
 
-| Document | Responsibility |
-|---|---|
-| `docs/project-overview.md` | Project background, objectives, scope and technology |
-| `docs/approved-content.md` | Client-provided content and approved website messaging |
-| `docs/design-system.md` | Brand colours, typography, UI rules and visual direction |
-| `docs/project-scope.md` | Detailed Phase 1 deliverables and exclusions |
-| `docs/seo-strategy.md` | SEO implementation requirements, when created |
+| Document                   | Responsibility                                           |
+| -------------------------- | -------------------------------------------------------- |
+| `docs/project-overview.md` | Project background, objectives, scope and technology     |
+| `docs/approved-content.md` | Client-provided content and approved website messaging   |
+| `docs/design-system.md`    | Brand colours, typography, UI rules and visual direction |
+| `docs/project-scope.md`    | Detailed Phase 1 deliverables and exclusions             |
+| `docs/seo-strategy.md`     | SEO implementation requirements, when created            |
 
 ### Documentation Priority
 

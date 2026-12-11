@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { MotionConfig } from "framer-motion";
+import { Toaster } from "react-hot-toast";
 import { SITE_CONFIG } from "@/config/site";
-import { AppProviders } from "@/components/providers/AppProviders";
+import { LenisProvider } from "@/components/providers/LenisProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/common/JsonLd";
@@ -28,6 +30,10 @@ export const metadata: Metadata = {
   },
   description: SITE_CONFIG.defaultDescription,
   applicationName: SITE_CONFIG.name,
+  icons: {
+    icon: "/icon.png",
+    apple: "/icon.png",
+  },
   appleWebApp: {
     title: SITE_CONFIG.legalBrandName,
   },
@@ -63,15 +69,38 @@ export default function RootLayout({
           ]}
         />
 
-        <AppProviders>
-          <Header />
+        <MotionConfig reducedMotion="user">
+          <LenisProvider>
+            <Header />
 
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
 
-          <Footer />
-        </AppProviders>
+            <Footer />
+          </LenisProvider>
+
+          <Toaster
+            position="top-right"
+            toastOptions={{
+              duration: 4000,
+              style: {
+                background: "#061E46",
+                color: "#FFFFFF",
+                border: "1px solid #D99A18",
+                borderRadius: "10px",
+                fontSize: "14px",
+                fontWeight: 500,
+              },
+              success: {
+                iconTheme: {
+                  primary: "#D99A18",
+                  secondary: "#061E46",
+                },
+              },
+            }}
+          />
+        </MotionConfig>
       </body>
     </html>
   );

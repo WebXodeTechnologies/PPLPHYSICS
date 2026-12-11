@@ -5,43 +5,30 @@ import { cn } from "@/lib/utils";
 
 interface BrandMarkProps {
   variant?: "light" | "dark";
-  priority?: boolean;
   className?: string;
 }
 
-export function BrandMark({
-  variant = "light",
-  priority = false,
-  className,
-}: BrandMarkProps) {
-  const isLightSurface = variant === "dark";
+export function BrandMark({ variant = "dark", className }: BrandMarkProps) {
+  const isOnDarkBg = variant === "light";
 
   return (
     <Link
       href="/"
       className={cn(
-        "group inline-flex shrink-0 items-center rounded-[10px] focus-visible:outline-gold",
+        "group inline-flex shrink-0 items-center transition-transform duration-200 hover:scale-[1.02] focus-visible:rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold",
+        isOnDarkBg ? "rounded-xl bg-white px-3.5 py-2 shadow-sm" : "py-1",
         className,
       )}
       aria-label={`${SITE_CONFIG.name} – ${SITE_CONFIG.tagline}`}
     >
-      <span
-        className={cn(
-          "relative block h-11 w-[144px] overflow-hidden rounded-[10px] bg-[#fdfffe] transition-shadow duration-200 sm:h-[52px] sm:w-[164px]",
-          isLightSurface
-            ? "border border-border shadow-xs group-hover:border-gold"
-            : "shadow-xs ring-1 ring-white/15 group-hover:ring-gold/60",
-        )}
-      >
-        <Image
-          src={SITE_CONFIG.logoPath}
-          alt={`${SITE_CONFIG.name} – ${SITE_CONFIG.tagline}`}
-          fill
-          sizes="(max-width: 640px) 144px, 164px"
-          priority={priority}
-          className="object-cover object-[50%_47.9%]"
-        />
-      </span>
+      <Image
+        src={SITE_CONFIG.logoPath}
+        alt={`${SITE_CONFIG.legalBrandName} – ${SITE_CONFIG.taglineUppercase}`}
+        width={280}
+        height={96}
+        priority
+        className="h-14 w-auto max-w-51.25 object-contain sm:h-16 sm:max-w-60 md:h-18 md:max-w-66.25 lg:h-20 lg:max-w-72.5"
+      />
     </Link>
   );
 }

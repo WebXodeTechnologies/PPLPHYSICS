@@ -1,12 +1,8 @@
 export type CourseSlug =
-  | "neet-physics"
-  | "jee-main-physics"
-  | "jee-advanced-physics";
+  "neet-physics" | "jee-main-physics" | "jee-advanced-physics";
 
 export type LearningModeId =
-  | "online-live"
-  | "recorded-courses"
-  | "offline-classroom";
+  "online-live" | "recorded-courses" | "offline-classroom";
 
 export interface NavItem {
   label: string;
@@ -30,12 +26,7 @@ export interface WhyChooseItem {
   title: string;
   description: string;
   iconName:
-    | "award"
-    | "target"
-    | "lightbulb"
-    | "layers"
-    | "book-open"
-    | "monitor";
+    "award" | "target" | "lightbulb" | "layers" | "book-open" | "monitor";
 }
 
 export interface CourseProgram {

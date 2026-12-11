@@ -44,17 +44,17 @@ SEO should be implemented naturally. Do not use keyword stuffing, artificial bac
 
 ## 1.3 SEO Priority
 
-| Priority | SEO Area | Importance |
-|---|---|---|
-| 1 | Keyword research and mapping | Critical |
-| 2 | Page-level on-page SEO | Critical |
-| 3 | Technical SEO | Critical |
-| 4 | Blog and content strategy | High |
-| 5 | Internal linking | High |
-| 6 | Local SEO | High, where applicable |
-| 7 | Backlink building | High |
-| 8 | Performance optimization | High |
-| 9 | SEO monitoring and reporting | High |
+| Priority | SEO Area                     | Importance             |
+| -------- | ---------------------------- | ---------------------- |
+| 1        | Keyword research and mapping | Critical               |
+| 2        | Page-level on-page SEO       | Critical               |
+| 3        | Technical SEO                | Critical               |
+| 4        | Blog and content strategy    | High                   |
+| 5        | Internal linking             | High                   |
+| 6        | Local SEO                    | High, where applicable |
+| 7        | Backlink building            | High                   |
+| 8        | Performance optimization     | High                   |
+| 9        | SEO monitoring and reporting | High                   |
 
 ---
 
@@ -163,14 +163,14 @@ Rules:
 
 Maintain a keyword mapping table in `docs/seo-keywords.md`.
 
-| Page | Primary Keyword | Secondary Keywords | Search Intent |
-|---|---|---|---|
-| Home | From keyword document | From keyword document | Commercial |
-| About | From keyword document | From keyword document | Brand / Informational |
-| Services | From keyword document | From keyword document | Commercial |
-| Blog Listing | From keyword document | From keyword document | Informational |
-| Blog Detail | Article-specific keyword | Related terms | Informational |
-| Contact | From keyword document | Local / Enquiry terms | Transactional |
+| Page         | Primary Keyword          | Secondary Keywords    | Search Intent         |
+| ------------ | ------------------------ | --------------------- | --------------------- |
+| Home         | From keyword document    | From keyword document | Commercial            |
+| About        | From keyword document    | From keyword document | Brand / Informational |
+| Services     | From keyword document    | From keyword document | Commercial            |
+| Blog Listing | From keyword document    | From keyword document | Informational         |
+| Blog Detail  | Article-specific keyword | Related terms         | Informational         |
+| Contact      | From keyword document    | Local / Enquiry terms | Transactional         |
 
 Final keyword assignments must be based on research, search intent and the actual content of each page.
 
@@ -196,14 +196,14 @@ Guidelines:
 
 ### Suggested Title Templates
 
-| Page | Title Template |
-|---|---|
-| Home | `[Primary Physics Coaching Keyword] \| PPL Physics` |
-| About | `About PPL Physics – Lakshman Reddy (PPL Sir)` |
-| Services | `NEET & JEE Physics Coaching \| PPL Physics` |
+| Page         | Title Template                                            |
+| ------------ | --------------------------------------------------------- |
+| Home         | `[Primary Physics Coaching Keyword] \| PPL Physics`       |
+| About        | `About PPL Physics – Lakshman Reddy (PPL Sir)`            |
+| Services     | `NEET & JEE Physics Coaching \| PPL Physics`              |
 | Blog Listing | `Physics Articles & Preparation Resources \| PPL Physics` |
-| Blog Detail | `[Article Title] \| PPL Physics` |
-| Contact | `Contact PPL Physics \| Coaching Enquiries` |
+| Blog Detail  | `[Article Title] \| PPL Physics`                          |
+| Contact      | `Contact PPL Physics \| Coaching Enquiries`               |
 
 These are initial templates. Final titles should be refined after keyword mapping.
 
@@ -296,20 +296,20 @@ Correct semantic structure is essential for accessibility, content understanding
 
 Use appropriate HTML5 elements:
 
-| Element | Purpose |
-|---|---|
-| `<header>` | Site or section header |
-| `<nav>` | Navigation links |
-| `<main>` | Main page content |
-| `<section>` | Thematic content section |
-| `<article>` | Independent blog article or content item |
-| `<aside>` | Supporting related content |
-| `<footer>` | Footer information |
-| `<h1>`–`<h6>` | Heading hierarchy |
-| `<p>` | Paragraph content |
-| `<ul>` / `<ol>` | Lists |
-| `<a>` | Navigation and hyperlinks |
-| `<time>` | Publication date or relevant time |
+| Element         | Purpose                                  |
+| --------------- | ---------------------------------------- |
+| `<header>`      | Site or section header                   |
+| `<nav>`         | Navigation links                         |
+| `<main>`        | Main page content                        |
+| `<section>`     | Thematic content section                 |
+| `<article>`     | Independent blog article or content item |
+| `<aside>`       | Supporting related content               |
+| `<footer>`      | Footer information                       |
+| `<h1>`–`<h6>`   | Heading hierarchy                        |
+| `<p>`           | Paragraph content                        |
+| `<ul>` / `<ol>` | Lists                                    |
+| `<a>`           | Navigation and hyperlinks                |
+| `<time>`        | Publication date or relevant time        |
 
 Use semantic elements according to their actual meaning, not simply because they are available.
 
@@ -616,14 +616,14 @@ Blog articles should link to relevant commercial pages naturally.
 
 Examples:
 
-| Blog Topic | Suggested Internal Link |
-|---|---|
-| NEET Physics preparation strategy | Services |
-| JEE Main Physics problem-solving | Services |
-| JEE Advanced Physics concepts | Services |
-| Physics learning methodology | About |
-| NEET preparation guidance | Relevant course information |
-| Article-related coaching enquiry | Contact |
+| Blog Topic                        | Suggested Internal Link     |
+| --------------------------------- | --------------------------- |
+| NEET Physics preparation strategy | Services                    |
+| JEE Main Physics problem-solving  | Services                    |
+| JEE Advanced Physics concepts     | Services                    |
+| Physics learning methodology      | About                       |
+| NEET preparation guidance         | Relevant course information |
+| Article-related coaching enquiry  | Contact                     |
 
 Links must make sense in the context of the article.
 
@@ -747,15 +747,15 @@ Use structured data to describe real website entities and content.
 
 Potential schema types:
 
-| Schema | Usage |
-|---|---|
-| Organization | Describe the PPL Physics organization |
+| Schema                  | Usage                                                          |
+| ----------------------- | -------------------------------------------------------------- |
+| Organization            | Describe the PPL Physics organization                          |
 | EducationalOrganization | Use when the entity and educational activity genuinely qualify |
-| Person | Describe Lakshman Reddy using verified details |
-| Article | Blog article information |
-| BreadcrumbList | Breadcrumb navigation |
-| WebSite | Website-level information |
-| WebPage | Individual page information |
+| Person                  | Describe Lakshman Reddy using verified details                 |
+| Article                 | Blog article information                                       |
+| BreadcrumbList          | Breadcrumb navigation                                          |
+| WebSite                 | Website-level information                                      |
+| WebPage                 | Individual page information                                    |
 
 Important rules:
 
@@ -844,11 +844,11 @@ Performance affects user experience and is part of Google's page experience cons
 
 Monitor the following Core Web Vitals:
 
-| Metric | Good Target |
-|---|---|
-| LCP | 2.5 seconds or less |
-| INP | 200 milliseconds or less |
-| CLS | 0.1 or less |
+| Metric | Good Target              |
+| ------ | ------------------------ |
+| LCP    | 2.5 seconds or less      |
+| INP    | 200 milliseconds or less |
+| CLS    | 0.1 or less              |
 
 These are Google's commonly used good-performance thresholds.
 
@@ -1068,16 +1068,16 @@ Maintain a separate record of earned backlinks.
 
 Recommended fields:
 
-| Field | Description |
-|---|---|
-| Source Website | Website linking to PPL Physics |
-| Source URL | Exact linking page |
-| Target URL | PPL Physics page receiving the link |
-| Anchor Text | Text used in the backlink |
-| Link Type | Editorial, directory, mention, guest contribution |
-| Status | Active, removed, pending |
-| Date Acquired | Date link was obtained |
-| Notes | Relevance and quality observations |
+| Field          | Description                                       |
+| -------------- | ------------------------------------------------- |
+| Source Website | Website linking to PPL Physics                    |
+| Source URL     | Exact linking page                                |
+| Target URL     | PPL Physics page receiving the link               |
+| Anchor Text    | Text used in the backlink                         |
+| Link Type      | Editorial, directory, mention, guest contribution |
+| Status         | Active, removed, pending                          |
+| Date Acquired  | Date link was obtained                            |
+| Notes          | Relevance and quality observations                |
 
 ---
 
@@ -1149,16 +1149,16 @@ Consider verifying the website with Bing Webmaster Tools and submitting the site
 
 Monitor:
 
-| Metric | Purpose |
-|---|---|
-| Organic clicks | Measure search traffic |
-| Organic impressions | Measure search visibility |
-| Average position | Understand keyword visibility |
-| Click-through rate | Evaluate search result engagement |
-| Indexed pages | Monitor index coverage |
-| Referring domains | Understand backlink growth |
-| Organic enquiries | Measure business outcomes |
-| Core Web Vitals | Monitor user experience |
+| Metric              | Purpose                           |
+| ------------------- | --------------------------------- |
+| Organic clicks      | Measure search traffic            |
+| Organic impressions | Measure search visibility         |
+| Average position    | Understand keyword visibility     |
+| Click-through rate  | Evaluate search result engagement |
+| Indexed pages       | Monitor index coverage            |
+| Referring domains   | Understand backlink growth        |
+| Organic enquiries   | Measure business outcomes         |
+| Core Web Vitals     | Monitor user experience           |
 
 Do not judge SEO success only by keyword rankings. Relevant enquiries and qualified traffic matter more.
 
