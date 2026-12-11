@@ -25,7 +25,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-white/10 bg-navy text-white">
       <Container>
         <div className="flex h-18.5 items-center justify-between gap-4">
-          <BrandMark variant="light" />
+          <BrandMark variant="light" priority />
 
           {/* Desktop Navigation */}
           <nav

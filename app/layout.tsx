@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { SITE_CONFIG } from "@/config/site";
+import { AppProviders } from "@/components/providers/AppProviders";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/common/JsonLd";
@@ -22,11 +23,14 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: "NEET & JEE Physics Coaching in Namakkal | PPL Physics",
+    default: "PPL Physics | NEET & JEE Physics Coaching",
     template: "%s | PPL Physics",
   },
   description: SITE_CONFIG.defaultDescription,
   applicationName: SITE_CONFIG.name,
+  appleWebApp: {
+    title: SITE_CONFIG.legalBrandName,
+  },
   robots: {
     index: true,
     follow: true,
@@ -59,13 +63,15 @@ export default function RootLayout({
           ]}
         />
 
-        <Header />
+        <AppProviders>
+          <Header />
 
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
 
-        <Footer />
+          <Footer />
+        </AppProviders>
       </body>
     </html>
   );
