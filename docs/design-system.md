@@ -47,17 +47,18 @@ The following three colours are the official PPL Physics brand colours.
 
 ## Primary Brand Colours
 
-| Colour | Hex Code | Usage |
-|---|---|---|
-| Navy Blue | #061E46 | Primary brand colour |
-| Pure White | #FFFFFF | Main background |
-| Glossy Gold | #D99A18 | Brand accent |
+| Colour      | Hex Code | Usage                |
+| ----------- | -------- | -------------------- |
+| Navy Blue   | #061E46  | Primary brand colour |
+| Pure White  | #FFFFFF  | Main background      |
+| Glossy Gold | #D99A18  | Brand accent         |
 
 ### Navy Blue – #061E46
 
 Primary brand colour.
 
 Usage:
+
 - Website navigation.
 - Main headings.
 - Footer background.
@@ -71,6 +72,7 @@ Usage:
 Primary background colour.
 
 Usage:
+
 - Main website background.
 - Content sections.
 - Cards.
@@ -83,6 +85,7 @@ Usage:
 Primary accent colour.
 
 Usage:
+
 - Primary CTA buttons.
 - Important highlights.
 - Active indicators.
@@ -97,15 +100,15 @@ Usage:
 
 The official brand palette must remain unchanged. Supporting neutral colours may be used for backgrounds, borders and secondary text.
 
-| Name | Hex Code | Usage |
-|---|---|---|
-| White | #FFFFFF | Main background |
-| Soft White | #FAFBFD | Alternate sections |
-| Light Grey | #F4F6F9 | Section backgrounds |
-| Border Grey | #E5E9F0 | Card borders and dividers |
-| Muted Navy | #52627A | Secondary text |
-| Light Navy | #EAF0F8 | Subtle background highlights |
-| Soft Gold | #FBF4E5 | Gold-tinted highlights |
+| Name        | Hex Code | Usage                        |
+| ----------- | -------- | ---------------------------- |
+| White       | #FFFFFF  | Main background              |
+| Soft White  | #FAFBFD  | Alternate sections           |
+| Light Grey  | #F4F6F9  | Section backgrounds          |
+| Border Grey | #E5E9F0  | Card borders and dividers    |
+| Muted Navy  | #52627A  | Secondary text               |
+| Light Navy  | #EAF0F8  | Subtle background highlights |
+| Soft Gold   | #FBF4E5  | Gold-tinted highlights       |
 
 Supporting colours must not replace the three official brand colours.
 
@@ -117,31 +120,31 @@ Use muted text only for secondary information. Important headings and primary co
 
 Maintain the following approximate visual balance across the website.
 
-| Colour | Approximate Distribution |
-|---|---:|
-| White and light backgrounds | 70% |
-| Navy Blue | 20% |
-| Gold accents | 10% |
+| Colour                      | Approximate Distribution |
+| --------------------------- | -----------------------: |
+| White and light backgrounds |                      70% |
+| Navy Blue                   |                      20% |
+| Gold accents                |                      10% |
 
 These percentages are visual guidelines, not strict CSS limits.
 
 ### Colour Usage Rules
 
-| Element | Colour |
-|---|---|
-| Website background | #FFFFFF |
+| Element                      | Colour  |
+| ---------------------------- | ------- |
+| Website background           | #FFFFFF |
 | Alternate section background | #F4F6F9 |
-| Navbar | #061E46 |
-| Main headings | #061E46 |
-| Body text | #061E46 |
-| Secondary text | #52627A |
-| Primary buttons | #D99A18 |
-| Primary button text | #061E46 |
-| Footer | #061E46 |
-| Cards | #FFFFFF |
-| Card borders | #E5E9F0 |
-| Hover accents | #D99A18 |
-| Soft highlight sections | #FBF4E5 |
+| Navbar                       | #061E46 |
+| Main headings                | #061E46 |
+| Body text                    | #061E46 |
+| Secondary text               | #52627A |
+| Primary buttons              | #D99A18 |
+| Primary button text          | #061E46 |
+| Footer                       | #061E46 |
+| Cards                        | #FFFFFF |
+| Card borders                 | #E5E9F0 |
+| Hover accents                | #D99A18 |
+| Soft highlight sections      | #FBF4E5 |
 
 ---
 
@@ -154,6 +157,7 @@ Typography should feel professional, modern and easy to read.
 **Primary Font: Inter**
 
 Use for:
+
 - Body text.
 - Navigation.
 - Buttons.
@@ -169,15 +173,15 @@ Use one primary font family consistently throughout the website.
 
 ### Typography Hierarchy
 
-| Element | Desktop Size | Mobile Size | Weight |
-|---|---:|---:|---|
-| Hero Heading | 52–64px | 36–42px | 700–800 |
-| Page Heading | 42–48px | 32–36px | 700 |
-| Section Heading | 34–40px | 28–32px | 700 |
-| Card Heading | 20–24px | 18–22px | 600–700 |
-| Body Text | 16–18px | 15–16px | 400 |
-| Small Text | 13–14px | 13–14px | 400 |
-| Button Text | 14–16px | 14–16px | 600 |
+| Element         | Desktop Size | Mobile Size | Weight  |
+| --------------- | -----------: | ----------: | ------- |
+| Hero Heading    |      52–64px |     36–42px | 700–800 |
+| Page Heading    |      42–48px |     32–36px | 700     |
+| Section Heading |      34–40px |     28–32px | 700     |
+| Card Heading    |      20–24px |     18–22px | 600–700 |
+| Body Text       |      16–18px |     15–16px | 400     |
+| Small Text      |      13–14px |     13–14px | 400     |
+| Button Text     |      14–16px |     14–16px | 600     |
 
 ### Typography Rules
 
@@ -205,11 +209,11 @@ The website should use a consistent layout system across all pages.
 
 ### Section Spacing
 
-| Screen | Vertical Section Padding |
-|---|---|
-| Desktop | 80–100px |
-| Tablet | 60–72px |
-| Mobile | 48–60px |
+| Screen  | Vertical Section Padding |
+| ------- | ------------------------ |
+| Desktop | 80–100px                 |
+| Tablet  | 60–72px                  |
+| Mobile  | 48–60px                  |
 
 ### Component Spacing
 
@@ -265,6 +269,7 @@ The homepage hero section should create a strong first impression.
 Use a spacious two-column layout on desktop.
 
 **Left Side:**
+
 - Brand introduction.
 - Main headline.
 - Supporting description.
@@ -272,6 +277,7 @@ Use a spacious two-column layout on desktop.
 - Secondary CTA.
 
 **Right Side:**
+
 - Professional Physics teaching photograph.
 - Founder or classroom-related visual.
 - Optional subtle educational graphic elements.
@@ -328,6 +334,7 @@ Display three course cards:
 - JEE Advanced Physics.
 
 Each card should include:
+
 - Course title.
 - Short description.
 - Relevant visual or icon.
@@ -421,6 +428,7 @@ The Services page should clearly explain the three Physics coaching programs.
 Use distinct course sections or cards.
 
 Each course must have:
+
 - Course name.
 - Short introduction.
 - Course highlights.
@@ -467,6 +475,7 @@ The Contact page should make it easy for students and parents to reach PPL Physi
 ### Recommended Layout
 
 **Left Side:**
+
 - Contact introduction.
 - Phone number.
 - WhatsApp.
@@ -475,6 +484,7 @@ The Contact page should make it easy for students and parents to reach PPL Physi
 - Working hours.
 
 **Right Side:**
+
 - Enquiry form.
 
 ### Form Design
@@ -568,6 +578,7 @@ Use authentic and relevant education-related visuals.
 ### Illustrations
 
 Subtle educational illustrations may include:
+
 - Physics equations.
 - Scientific diagrams.
 - Motion and force illustrations.
@@ -634,6 +645,7 @@ Test at common mobile, tablet and desktop widths.
 ### Component Guidelines
 
 Create reusable components for:
+
 - Header.
 - Footer.
 - Navigation.
@@ -666,19 +678,19 @@ Use the following values as the foundation of the design system.
 ```css
 :root {
   /* Official Brand Colours */
-  --color-primary: #061E46;
-  --color-white: #FFFFFF;
-  --color-accent: #D99A18;
+  --color-primary: #061e46;
+  --color-white: #ffffff;
+  --color-accent: #d99a18;
 
   /* Supporting Neutrals */
-  --color-background: #FFFFFF;
-  --color-background-soft: #FAFBFD;
-  --color-background-muted: #F4F6F9;
-  --color-border: #E5E9F0;
-  --color-text-primary: #061E46;
-  --color-text-secondary: #52627A;
-  --color-primary-light: #EAF0F8;
-  --color-accent-light: #FBF4E5;
+  --color-background: #ffffff;
+  --color-background-soft: #fafbfd;
+  --color-background-muted: #f4f6f9;
+  --color-border: #e5e9f0;
+  --color-text-primary: #061e46;
+  --color-text-secondary: #52627a;
+  --color-primary-light: #eaf0f8;
+  --color-accent-light: #fbf4e5;
 
   /* Typography */
   --font-primary: "Inter", sans-serif;
@@ -708,6 +720,7 @@ Use these design references for visual inspiration. They are not instructions to
 https://www.coursera.org/
 
 Inspiration:
+
 - Clear educational content hierarchy.
 - Professional typography.
 - Strong course presentation.
@@ -718,6 +731,7 @@ Inspiration:
 https://www.udemy.com/
 
 Inspiration:
+
 - Course discovery and presentation.
 - Course information hierarchy.
 - Structured educational content.
@@ -727,6 +741,7 @@ Inspiration:
 https://www.vedantu.com/
 
 Inspiration:
+
 - Student-focused communication.
 - Online education presentation.
 - Clear learning options and enquiry journeys.
@@ -736,6 +751,7 @@ Inspiration:
 https://www.khanacademy.org/
 
 Inspiration:
+
 - Accessible educational content.
 - Readable typography.
 - Simple navigation.

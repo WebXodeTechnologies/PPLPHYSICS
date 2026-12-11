@@ -25,14 +25,14 @@ The website content should communicate the services clearly and naturally while 
 
 ## 1.2 Keyword Priorities
 
-| Priority | Keyword Category | SEO Purpose |
-|---|---|---|
-| Primary | NEET and JEE Physics coaching | Main service visibility |
-| High | Namakkal location keywords | Local search visibility |
-| High | Online Physics coaching | Online course enquiries |
-| Medium | Class 11, Class 12 and repeater keywords | Student-specific searches |
-| Medium | NEET and JEE preparation keywords | Informational traffic |
-| Medium | Physics concepts and problem-solving | Blog traffic |
+| Priority | Keyword Category                         | SEO Purpose               |
+| -------- | ---------------------------------------- | ------------------------- |
+| Primary  | NEET and JEE Physics coaching            | Main service visibility   |
+| High     | Namakkal location keywords               | Local search visibility   |
+| High     | Online Physics coaching                  | Online course enquiries   |
+| Medium   | Class 11, Class 12 and repeater keywords | Student-specific searches |
+| Medium   | NEET and JEE preparation keywords        | Informational traffic     |
+| Medium   | Physics concepts and problem-solving     | Blog traffic              |
 
 Keyword priorities are strategic recommendations, not verified search-volume or ranking estimates.
 
@@ -44,24 +44,24 @@ These keywords should receive priority in the main website content.
 
 ## 2.1 NEET Physics Keywords
 
-| Keyword | Priority | Recommended Usage |
-|---|---|---|
-| NEET Physics Coaching in Namakkal | Primary | Home, Services |
-| NEET Physics Classes in Namakkal | High | Home, Services |
-| NEET Physics Tuition in Namakkal | High | Services |
-| NEET Physics Preparation Classes | High | Services, Blog |
-| NEET Coaching in Namakkal | Medium | Home, Services |
+| Keyword                           | Priority | Recommended Usage |
+| --------------------------------- | -------- | ----------------- |
+| NEET Physics Coaching in Namakkal | Primary  | Home, Services    |
+| NEET Physics Classes in Namakkal  | High     | Home, Services    |
+| NEET Physics Tuition in Namakkal  | High     | Services          |
+| NEET Physics Preparation Classes  | High     | Services, Blog    |
+| NEET Coaching in Namakkal         | Medium   | Home, Services    |
 
 ## 2.2 JEE Physics Keywords
 
-| Keyword | Priority | Recommended Usage |
-|---|---|---|
-| JEE Physics Coaching in Namakkal | Primary | Home, Services |
-| JEE Physics Classes in Namakkal | High | Home, Services |
-| JEE Physics Tuition in Namakkal | High | Services |
-| JEE Main Physics Coaching | High | Services |
-| JEE Advanced Physics Coaching | High | Services |
-| JEE Coaching in Namakkal | Medium | Home, Services |
+| Keyword                          | Priority | Recommended Usage |
+| -------------------------------- | -------- | ----------------- |
+| JEE Physics Coaching in Namakkal | Primary  | Home, Services    |
+| JEE Physics Classes in Namakkal  | High     | Home, Services    |
+| JEE Physics Tuition in Namakkal  | High     | Services          |
+| JEE Main Physics Coaching        | High     | Services          |
+| JEE Advanced Physics Coaching    | High     | Services          |
+| JEE Coaching in Namakkal         | Medium   | Home, Services    |
 
 **Optimization note:** NEET Coaching in Namakkal and JEE Coaching in Namakkal are broader terms than Physics-specific searches. Use them naturally only where the page clearly explains that PPL Physics provides Physics coaching, rather than claiming to offer complete NEET or JEE coaching across every subject.
 
@@ -73,26 +73,26 @@ These keywords should receive priority in the main website content.
 
 These keywords should be targeted only after confirming that PPL Physics accepts the respective student categories.
 
-| Keyword | Recommended Usage |
-|---|---|
-| NEET Physics Coaching for Class 11 | Services, relevant blog content |
-| NEET Physics Coaching for Class 12 | Services, relevant blog content |
+| Keyword                             | Recommended Usage               |
+| ----------------------------------- | ------------------------------- |
+| NEET Physics Coaching for Class 11  | Services, relevant blog content |
+| NEET Physics Coaching for Class 12  | Services, relevant blog content |
 | NEET Physics Coaching for Repeaters | Services, relevant blog content |
-| JEE Physics Coaching for Class 11 | Services, relevant blog content |
-| JEE Physics Coaching for Class 12 | Services, relevant blog content |
-| JEE Physics Coaching for Repeaters | Services, relevant blog content |
+| JEE Physics Coaching for Class 11   | Services, relevant blog content |
+| JEE Physics Coaching for Class 12   | Services, relevant blog content |
+| JEE Physics Coaching for Repeaters  | Services, relevant blog content |
 
 Do not create separate landing pages for these terms in Phase 1. Include them within the Services page only when the corresponding coaching options are confirmed.
 
 ## 3.2 General and Location-Based Keywords
 
-| Keyword | Priority |
-|---|---|
-| Physics Coaching in Namakkal | High |
-| Physics Tuition in Namakkal | Medium |
-| Physics Classes in Namakkal | Medium |
-| Physics Teacher in Namakkal | Medium |
-| NEET JEE Physics Coaching Namakkal | High |
+| Keyword                            | Priority |
+| ---------------------------------- | -------- |
+| Physics Coaching in Namakkal       | High     |
+| Physics Tuition in Namakkal        | Medium   |
+| Physics Classes in Namakkal        | Medium   |
+| Physics Teacher in Namakkal        | Medium   |
+| NEET JEE Physics Coaching Namakkal | High     |
 
 Use these terms in appropriate page copy, contact information and local SEO content.
 
@@ -100,16 +100,16 @@ Location-based targeting must reflect a genuine business presence or service off
 
 ## 3.3 Online Coaching Keywords
 
-| Keyword | Priority | Recommended Usage |
-|---|---|---|
-| Online NEET Physics Classes | High | Home, Services |
-| Online JEE Physics Classes | High | Home, Services |
-| Online NEET Physics Coaching | High | Home, Services |
-| Online JEE Physics Coaching | High | Home, Services |
-| Online NEET Physics Live Classes | Medium | Home, Services |
-| Online JEE Physics Live Classes | Medium | Home, Services |
-| Recorded NEET Physics Classes | Medium | Home, Services |
-| Recorded JEE Physics Classes | Medium | Home, Services |
+| Keyword                          | Priority | Recommended Usage |
+| -------------------------------- | -------- | ----------------- |
+| Online NEET Physics Classes      | High     | Home, Services    |
+| Online JEE Physics Classes       | High     | Home, Services    |
+| Online NEET Physics Coaching     | High     | Home, Services    |
+| Online JEE Physics Coaching      | High     | Home, Services    |
+| Online NEET Physics Live Classes | Medium   | Home, Services    |
+| Online JEE Physics Live Classes  | Medium   | Home, Services    |
+| Recorded NEET Physics Classes    | Medium   | Home, Services    |
+| Recorded JEE Physics Classes     | Medium   | Home, Services    |
 
 The website should clearly distinguish online live teaching from recorded video courses.
 
@@ -162,14 +162,14 @@ Each main website page should target a distinct search intent.
 
 Avoid assigning the same primary keyword to every page.
 
-| Website Page | Primary Keyword | Supporting Keywords |
-|---|---|---|
-| Home | NEET Physics Coaching in Namakkal | JEE Physics Coaching in Namakkal, Physics Coaching in Namakkal |
-| About | PPL Physics and Lakshman Reddy | Physics Teacher in Namakkal, PPL Sir |
-| Services | NEET and JEE Physics Coaching | NEET Physics Classes, JEE Main Physics Coaching, JEE Advanced Physics Coaching |
-| Blog Listing | NEET and JEE Physics Articles | Physics Preparation Resources |
-| Blog Detail | Individual article keyword | Related informational keywords |
-| Contact | Physics Coaching in Namakkal | NEET Physics Coaching, JEE Physics Coaching |
+| Website Page | Primary Keyword                   | Supporting Keywords                                                            |
+| ------------ | --------------------------------- | ------------------------------------------------------------------------------ |
+| Home         | NEET Physics Coaching in Namakkal | JEE Physics Coaching in Namakkal, Physics Coaching in Namakkal                 |
+| About        | PPL Physics and Lakshman Reddy    | Physics Teacher in Namakkal, PPL Sir                                           |
+| Services     | NEET and JEE Physics Coaching     | NEET Physics Classes, JEE Main Physics Coaching, JEE Advanced Physics Coaching |
+| Blog Listing | NEET and JEE Physics Articles     | Physics Preparation Resources                                                  |
+| Blog Detail  | Individual article keyword        | Related informational keywords                                                 |
+| Contact      | Physics Coaching in Namakkal      | NEET Physics Coaching, JEE Physics Coaching                                    |
 
 Final primary keyword assignments should be confirmed after reviewing search results and keyword data.
 
@@ -179,14 +179,14 @@ Final primary keyword assignments should be confirmed after reviewing search res
 
 The following are proposed metadata drafts. Refine them after confirming the final keyword assignments and business details.
 
-| Page | SEO Title | Meta Description |
-|---|---|---|
-| Home | NEET & JEE Physics Coaching in Namakkal \| PPL Physics | Explore PPL Physics for NEET and JEE Physics coaching with concept-focused teaching, online learning and classroom coaching. |
-| About | About PPL Physics \| Lakshman Reddy (PPL Sir) | Discover the teaching experience, philosophy and Physics education approach of Lakshman Reddy, founder of PPL Physics. |
-| Services | NEET, JEE Main & Advanced Physics Coaching \| PPL Physics | Explore NEET, JEE Main and JEE Advanced Physics coaching through online live, recorded video and offline classroom learning. |
-| Blog | NEET & JEE Physics Preparation Articles \| PPL Physics | Explore useful Physics concepts, NEET preparation guidance and JEE problem-solving resources from PPL Physics. |
-| Blog Detail | [Article Title] \| PPL Physics | Read [article topic] to understand important Physics concepts, preparation strategies and problem-solving methods. |
-| Contact | Contact PPL Physics \| Namakkal | Contact PPL Physics for information about NEET and JEE Physics coaching, learning modes and course enquiries. |
+| Page        | SEO Title                                                 | Meta Description                                                                                                             |
+| ----------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Home        | NEET & JEE Physics Coaching in Namakkal \| PPL Physics    | Explore PPL Physics for NEET and JEE Physics coaching with concept-focused teaching, online learning and classroom coaching. |
+| About       | About PPL Physics \| Lakshman Reddy (PPL Sir)             | Discover the teaching experience, philosophy and Physics education approach of Lakshman Reddy, founder of PPL Physics.       |
+| Services    | NEET, JEE Main & Advanced Physics Coaching \| PPL Physics | Explore NEET, JEE Main and JEE Advanced Physics coaching through online live, recorded video and offline classroom learning. |
+| Blog        | NEET & JEE Physics Preparation Articles \| PPL Physics    | Explore useful Physics concepts, NEET preparation guidance and JEE problem-solving resources from PPL Physics.               |
+| Blog Detail | [Article Title] \| PPL Physics                            | Read [article topic] to understand important Physics concepts, preparation strategies and problem-solving methods.           |
+| Contact     | Contact PPL Physics \| Namakkal                           | Contact PPL Physics for information about NEET and JEE Physics coaching, learning modes and course enquiries.                |
 
 Use unique metadata for every blog article.
 
@@ -292,14 +292,14 @@ Blog articles should target informational searches and connect naturally to the 
 
 ## 8.1 Proposed Blog Keyword Mapping
 
-| Proposed Blog Topic | Primary Keyword | Supporting Keywords |
-|---|---|---|
-| How to Prepare Physics for NEET | How to Prepare Physics for NEET | NEET Physics Preparation Strategy |
-| How to Improve NEET Physics Score | How to Improve NEET Physics Score | NEET Physics Problem-Solving |
-| Important Physics Chapters for NEET | Important Physics Chapters for NEET | NEET Physics Topics |
-| JEE Main Physics Preparation Strategy | JEE Main Physics Preparation Strategy | JEE Main Physics Preparation |
+| Proposed Blog Topic                     | Primary Keyword                         | Supporting Keywords                |
+| --------------------------------------- | --------------------------------------- | ---------------------------------- |
+| How to Prepare Physics for NEET         | How to Prepare Physics for NEET         | NEET Physics Preparation Strategy  |
+| How to Improve NEET Physics Score       | How to Improve NEET Physics Score       | NEET Physics Problem-Solving       |
+| Important Physics Chapters for NEET     | Important Physics Chapters for NEET     | NEET Physics Topics                |
+| JEE Main Physics Preparation Strategy   | JEE Main Physics Preparation Strategy   | JEE Main Physics Preparation       |
 | How to Solve Physics Numerical Problems | How to Solve Physics Numerical Problems | Physics Problem-Solving Techniques |
-| How to Prepare Physics for JEE | How to Prepare Physics for JEE | JEE Physics Preparation Strategy |
+| How to Prepare Physics for JEE          | How to Prepare Physics for JEE          | JEE Physics Preparation Strategy   |
 
 These are proposed article topics. Do not publish them until the client supplies or approves the corresponding content.
 
@@ -343,17 +343,17 @@ Avoid artificial keyword repetition and unnecessary filler paragraphs.
 
 Internal links should connect related educational content with the appropriate coaching information.
 
-| Source Page or Article | Destination | Suggested Anchor Text |
-|---|---|---|
-| Homepage | Services | NEET and JEE Physics coaching |
-| Homepage | About | Meet PPL Sir |
-| Homepage | Contact | Contact PPL Physics |
-| About | Services | Physics coaching programmes |
-| Services | Contact | Enquire about Physics coaching |
-| NEET preparation article | Services | NEET Physics coaching |
-| JEE preparation article | Services | JEE Physics coaching |
+| Source Page or Article   | Destination     | Suggested Anchor Text                 |
+| ------------------------ | --------------- | ------------------------------------- |
+| Homepage                 | Services        | NEET and JEE Physics coaching         |
+| Homepage                 | About           | Meet PPL Sir                          |
+| Homepage                 | Contact         | Contact PPL Physics                   |
+| About                    | Services        | Physics coaching programmes           |
+| Services                 | Contact         | Enquire about Physics coaching        |
+| NEET preparation article | Services        | NEET Physics coaching                 |
+| JEE preparation article  | Services        | JEE Physics coaching                  |
 | Physics concepts article | Related article | Learn more about this Physics concept |
-| Blog article | Contact | Get in touch with PPL Physics |
+| Blog article             | Contact         | Get in touch with PPL Physics         |
 
 ### Internal Linking Guidelines
 
@@ -492,15 +492,15 @@ Recommended research sources:
 
 For each important keyword, evaluate:
 
-| Research Field | Purpose |
-|---|---|
-| Search Volume | Understand estimated monthly demand |
-| Keyword Difficulty | Estimate ranking competition |
-| Search Intent | Understand what users expect |
-| Location | Identify relevant geographic demand |
-| SERP Competition | Review pages currently ranking |
-| Business Relevance | Confirm the keyword matches actual services |
-| Conversion Potential | Estimate relevance to coaching enquiries |
+| Research Field       | Purpose                                     |
+| -------------------- | ------------------------------------------- |
+| Search Volume        | Understand estimated monthly demand         |
+| Keyword Difficulty   | Estimate ranking competition                |
+| Search Intent        | Understand what users expect                |
+| Location             | Identify relevant geographic demand         |
+| SERP Competition     | Review pages currently ranking              |
+| Business Relevance   | Confirm the keyword matches actual services |
+| Conversion Potential | Estimate relevance to coaching enquiries    |
 
 Do not assume a keyword is valuable simply because it contains Namakkal, NEET or JEE.
 

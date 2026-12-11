@@ -5,6 +5,7 @@
 This document defines the approved development scope for the PPL Physics website – Phase 1.
 
 It establishes:
+
 - Pages to be developed.
 - Features included in the project.
 - Functional requirements.
@@ -17,30 +18,30 @@ All developers and AI coding agents must follow this document before implementin
 
 ## 2. Project Scope Summary
 
-| Item | Details |
-|---|---|
-| Project | PPL Physics Website |
-| Client | Lakshman Reddy |
-| Development Company | Safforix Technology |
-| Phase | Phase 1 |
-| Project Type | Public-facing educational website |
-| Total Pages | 6 |
-| Framework | Next.js |
-| Language | TypeScript |
-| Styling | Tailwind CSS |
+| Item                | Details                           |
+| ------------------- | --------------------------------- |
+| Project             | PPL Physics Website               |
+| Client              | Lakshman Reddy                    |
+| Development Company | Safforix Technology               |
+| Phase               | Phase 1                           |
+| Project Type        | Public-facing educational website |
+| Total Pages         | 6                                 |
+| Framework           | Next.js                           |
+| Language            | TypeScript                        |
+| Styling             | Tailwind CSS                      |
 
 ## 3. Approved Pages
 
 Only the following six pages are included in Phase 1.
 
-| No. | Page | Route | Included |
-|---|---|---|---|
-| 1 | Home | `/` | Yes |
-| 2 | About Us | `/about` | Yes |
-| 3 | Services | `/services` | Yes |
-| 4 | Blog Listing | `/blog` | Yes |
-| 5 | Blog Detail | `/blog/[slug]` | Yes |
-| 6 | Contact Us | `/contact` | Yes |
+| No. | Page         | Route          | Included |
+| --- | ------------ | -------------- | -------- |
+| 1   | Home         | `/`            | Yes      |
+| 2   | About Us     | `/about`       | Yes      |
+| 3   | Services     | `/services`    | Yes      |
+| 4   | Blog Listing | `/blog`        | Yes      |
+| 5   | Blog Detail  | `/blog/[slug]` | Yes      |
+| 6   | Contact Us   | `/contact`     | Yes      |
 
 Do not create additional standalone pages without client approval.
 
@@ -64,6 +65,7 @@ Required sections:
 - Contact or enquiry CTA.
 
 Requirements:
+
 - Communicate the brand and its teaching focus clearly.
 - Make NEET and JEE coaching offerings easy to understand.
 - Provide navigation to relevant internal pages.
@@ -84,6 +86,7 @@ Required sections:
 - CTA to contact PPL Physics.
 
 Requirements:
+
 - Present founder information using approved content.
 - Maintain a professional and credible academic tone.
 - Do not invent additional qualifications or experience.
@@ -112,6 +115,7 @@ Learning modes to present:
 - Offline Classroom Coaching.
 
 Requirements:
+
 - Clearly distinguish the three learning modes.
 - Explain the coaching offerings using approved content.
 - Do not create course purchasing or enrolment functionality.
@@ -131,6 +135,7 @@ Required functionality:
 - Navigate to the corresponding blog detail page.
 
 Requirements:
+
 - Use a reusable blog card component.
 - Keep the layout responsive.
 - Handle an empty blog state gracefully.
@@ -152,6 +157,7 @@ Required functionality:
 - Display a proper not-found state for invalid slugs.
 
 Requirements:
+
 - Use a reusable article layout.
 - Support readable headings, paragraphs, lists and images.
 - Include appropriate page metadata.
@@ -180,6 +186,7 @@ Form fields may include:
 - Message.
 
 Requirements:
+
 - Validate required fields.
 - Display appropriate validation feedback.
 - Display success or error feedback after submission.
@@ -212,6 +219,7 @@ The following shared components are included:
 - Image component or wrapper where useful.
 
 Requirements:
+
 - Avoid unnecessary duplicate components.
 - Reuse shared components across pages.
 - Keep styling consistent.
@@ -243,6 +251,7 @@ The website must work across:
 - Mobile phones.
 
 Requirements:
+
 - No horizontal overflow.
 - Readable typography on smaller screens.
 - Responsive images.
@@ -310,6 +319,7 @@ Do not introduce unrelated colour palettes or inconsistent visual styles.
 The following are not included in Phase 1:
 
 ### Authentication and Student Management
+
 - Student registration.
 - Login and logout.
 - Student dashboard.
@@ -317,6 +327,7 @@ The following are not included in Phase 1:
 - Student progress tracking.
 
 ### LMS and Course Management
+
 - LMS functionality.
 - Online course player.
 - Recorded video streaming platform.
@@ -326,12 +337,14 @@ The following are not included in Phase 1:
 - Course purchase functionality.
 
 ### Payments
+
 - Payment gateway.
 - Online fee collection.
 - Subscription billing.
 - Invoices and payment management.
 
 ### Administration
+
 - Admin dashboard.
 - Blog management dashboard.
 - Course management dashboard.
@@ -340,6 +353,7 @@ The following are not included in Phase 1:
 - Attendance management.
 
 ### Examination Systems
+
 - Online mock tests.
 - Online examinations.
 - Question bank management.
@@ -368,6 +382,7 @@ All developers and AI agents must follow these rules:
 ## 13. Phase 1 Completion Checklist
 
 ### Pages
+
 - [ ] Home page completed.
 - [ ] About Us page completed.
 - [ ] Services page completed.
@@ -376,6 +391,7 @@ All developers and AI agents must follow these rules:
 - [ ] Contact Us page completed.
 
 ### Shared Components
+
 - [ ] Header completed.
 - [ ] Desktop navigation completed.
 - [ ] Mobile navigation completed.
@@ -384,6 +400,7 @@ All developers and AI agents must follow these rules:
 - [ ] Consistent section layouts completed.
 
 ### Functionality
+
 - [ ] All internal navigation works.
 - [ ] Blog listing links to article details.
 - [ ] Dynamic blog slugs work.
@@ -393,6 +410,7 @@ All developers and AI agents must follow these rules:
 - [ ] External links work where configured.
 
 ### Design and Responsiveness
+
 - [ ] Official brand colours applied.
 - [ ] Typography consistent.
 - [ ] Desktop layout checked.
@@ -402,6 +420,7 @@ All developers and AI agents must follow these rules:
 - [ ] Images optimized.
 
 ### Quality and SEO
+
 - [ ] Page metadata configured.
 - [ ] Semantic HTML used.
 - [ ] Heading hierarchy checked.

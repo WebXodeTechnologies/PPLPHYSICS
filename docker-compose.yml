@@ -1,4 +1,3 @@
-
 services:
   ppl-physics:
     container_name: ppl-physics

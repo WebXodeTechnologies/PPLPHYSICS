@@ -1,132 +1,67 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight } from "lucide-react";
-import { HEADER_CTA, PRIMARY_NAVIGATION } from "@/config/navigation";
+import { Suspense, useState } from "react";
+import { Logs, X } from "lucide-react";
+import { HEADER_CTA } from "@/config/navigation";
 import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
 import { BrandMark } from "@/components/common/BrandMark";
-import { cn } from "@/lib/utils";
+import { GoldCtaButton } from "@/components/ui/GoldCtaButton";
+import { TopAnnouncementBar } from "./TopAnnouncementBar";
+import { DesktopNav } from "./DesktopNav";
+import { MobileMenu } from "./MobileMenu";
 
 export function Header() {
-  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const isActiveRoute = (href: string): boolean => {
-    if (href === "/") {
-      return pathname === "/";
-    }
-    return pathname === href || pathname.startsWith(`${href}/`);
-  };
-
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-navy text-white">
-      <Container>
-        <div className="flex h-18.5 items-center justify-between gap-4">
-          <BrandMark variant="light" priority />
+    <header className="sticky top-0 z-50 w-full shadow-[0_4px_24px_-8px_rgba(6,30,70,0.08)]">
+      {/* Top Sliding Promo & Tagline Bar */}
+      <TopAnnouncementBar />
 
-          {/* Desktop Navigation */}
-          <nav
-            aria-label="Primary navigation"
-            className="hidden items-center gap-7 lg:flex"
-          >
-            {PRIMARY_NAVIGATION.map((item) => {
-              const active = isActiveRoute(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "relative py-2 text-[15px] font-medium transition-colors duration-200",
-                    active ? "text-gold" : "text-white/90 hover:text-gold",
-                  )}
-                >
-                  {item.label}
-                  {active && (
-                    <span
-                      className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-gold"
-                      aria-hidden="true"
-                    />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
+      {/* Main White Navigation Bar with Gold Accent Border */}
+      <div className="border-b-2 border-gold/55 bg-white/95 backdrop-blur-md">
+        <Container>
+          <div className="flex h-20 items-center justify-between gap-4 sm:h-22 lg:h-24">
+            <BrandMark variant="dark" />
 
-          {/* Desktop Primary CTA */}
-          <div className="hidden lg:block">
-            <Button href={HEADER_CTA.href} variant="primary" size="md">
-              <span>{HEADER_CTA.label}</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
-          </div>
+            <Suspense fallback={<div className="hidden h-9 w-96 lg:block" />}>
+              <DesktopNav />
+            </Suspense>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-white/15 text-white transition-colors hover:border-gold hover:text-gold lg:hidden"
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-navigation"
-            aria-label={
-              mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
-            }
-          >
-            {mobileMenuOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            )}
-          </button>
-        </div>
-      </Container>
+            {/* Right Action Cluster */}
+            <div className="hidden items-center gap-3 lg:flex">
+              <GoldCtaButton href={HEADER_CTA.href}>
+                {HEADER_CTA.label}
+              </GoldCtaButton>
+            </div>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div
-          id="mobile-navigation"
-          className="border-t border-white/10 bg-navy px-4.5 pb-6 pt-4 sm:px-6 lg:hidden"
-        >
-          <nav
-            aria-label="Mobile navigation"
-            className="flex flex-col space-y-1"
-          >
-            {PRIMARY_NAVIGATION.map((item) => {
-              const active = isActiveRoute(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "rounded-lg px-3 py-2.5 text-[15px] font-medium transition-colors",
-                    active
-                      ? "bg-white/10 text-gold"
-                      : "text-white/90 hover:bg-white/5 hover:text-gold",
-                  )}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="mt-4 border-t border-white/10 pt-4">
-            <Button
-              href={HEADER_CTA.href}
-              variant="primary"
-              size="md"
-              className="w-full"
+            {/* Mobile Menu Toggle (Logs / X) */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-gold/60 bg-surface-soft text-navy transition-colors hover:border-gold hover:bg-gold-soft lg:hidden"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
+              aria-label={
+                mobileMenuOpen
+                  ? "Close navigation menu"
+                  : "Open navigation menu"
+              }
             >
-              <span>{HEADER_CTA.label}</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
+              {mobileMenuOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Logs className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
           </div>
-        </div>
+        </Container>
+      </div>
+
+      {mobileMenuOpen && (
+        <Suspense fallback={null}>
+          <MobileMenu onClose={() => setMobileMenuOpen(false)} />
+        </Suspense>
       )}
     </header>
   );
