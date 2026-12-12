@@ -4,6 +4,7 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { ExperienceHighlightsSection } from "@/components/home/ExperienceHighlightsSection";
 import { AboutFounderSection } from "@/components/home/AboutFounderSection";
 import { WhyChooseSection } from "@/components/home/WhyChooseSection";
+import { CoursesSection } from "@/components/home/CoursesSection";
 
 export const metadata: Metadata = {
   title: `${SITE_CONFIG.name} | NEET, JEE Main & JEE Advanced Physics Coaching`,
@@ -57,6 +58,7 @@ export default function Home() {
       <ExperienceHighlightsSection />
       <AboutFounderSection />
       <WhyChooseSection />
+      <CoursesSection />
     </>
   );
 }
