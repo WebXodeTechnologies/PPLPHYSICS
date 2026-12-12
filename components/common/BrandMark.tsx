@@ -22,12 +22,12 @@ export function BrandMark({ variant = "dark", className }: BrandMarkProps) {
       aria-label={`${SITE_CONFIG.name} – ${SITE_CONFIG.tagline}`}
     >
       <Image
-        src={SITE_CONFIG.logoPath}
-        alt={`${SITE_CONFIG.legalBrandName} – ${SITE_CONFIG.taglineUppercase}`}
-        width={280}
-        height={96}
-        priority
-        className="h-14 w-auto max-w-51.25 object-contain sm:h-16 sm:max-w-60 md:h-18 md:max-w-66.25 lg:h-20 lg:max-w-72.5"
+        src="/images/branding/logobg.png"
+        alt={`${SITE_CONFIG.name} logo`}
+        width={120}
+        height={80}
+        sizes="120px"
+        className="h-auto w-28 sm:w-30"
       />
     </Link>
   );
