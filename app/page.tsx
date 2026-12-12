@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { CONTACT_INFO, SITE_CONFIG } from "@/config/site";
 import { HeroSection } from "@/components/home/HeroSection";
+import { ExperienceHighlightsSection } from "@/components/home/ExperienceHighlightsSection";
+import { AboutFounderSection } from "@/components/home/AboutFounderSection";
+import { IntroductionSection } from "@/components/home/IntroductionSection";
 
 export const metadata: Metadata = {
   title: `${SITE_CONFIG.name} | NEET, JEE Main & JEE Advanced Physics Coaching`,
@@ -51,6 +54,9 @@ export default function Home() {
         }}
       />
       <HeroSection />
+      <ExperienceHighlightsSection />
+      <AboutFounderSection />
+      <IntroductionSection />
     </>
   );
 }
