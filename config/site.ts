@@ -20,14 +20,20 @@ export const SITE_CONFIG = {
   logoPath: "/images/branding/logobg.png",
   locale: "en_IN",
   language: "en",
-  serviceRegions: ["Andhra Pradesh", "Karnataka", "Tamil Nadu"],
+  serviceRegions: ["Tamilnadu"],
+  socials: {
+    youtube: null as string | null,
+    instagram: null as string | null,
+    linkedin: null as string | null,
+    telegram: null as string | null,
+  },
 } as const;
 
 export const CONTACT_INFO: ContactDetails = {
-  phone: null,
-  whatsapp: null,
-  email: null,
-  classroomAddress: null,
+  phone: "+91 99123 78646",
+  whatsapp: "+91 99123 78646",
+  email: "pplphysics@gmail.com",
+  classroomAddress: "Nallipalayam, Namakkal - 637003, Tamil Nadu",
   workingHours: null,
   pendingLabel: "To be confirmed by PPL Physics",
 };

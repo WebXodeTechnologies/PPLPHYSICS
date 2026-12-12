@@ -7,6 +7,7 @@ import { SITE_CONFIG } from "@/config/site";
 import { LenisProvider } from "@/components/providers/LenisProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { FloatingBackToTop } from "@/components/layout/FloatingBackToTop";
 import { JsonLd } from "@/components/common/JsonLd";
 import {
   getFounderSchema,
@@ -78,6 +79,7 @@ export default function RootLayout({
             </main>
 
             <Footer />
+            <FloatingBackToTop />
           </LenisProvider>
 
           <Toaster
