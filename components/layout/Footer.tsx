@@ -56,7 +56,7 @@ export function Footer() {
   const regionsLabel = SITE_CONFIG.serviceRegions.join(" • ");
 
   return (
-    <footer className="relative mt-24 bg-navy text-white">
+    <footer className="relative mt-20 bg-navy text-white">
       {/* Top Metallic Gold Accent Line */}
       <div
         aria-hidden="true"
@@ -70,8 +70,8 @@ export function Footer() {
       />
 
       <Container className="relative">
-        {/* Elevated Pre-Footer Admissions Bento Card */}
-        <div className="-translate-y-12 rounded-3xl border border-gold/55 bg-linear-to-br from-[#0A295C] via-navy to-[#041430] p-6 shadow-[0_28px_64px_-16px_rgba(4,20,48,0.65)] sm:p-9 lg:p-11">
+        {/* CLS-Safe Pre-Footer Admissions Card */}
+        <div className="-mt-10 mb-6 rounded-3xl border border-gold/55 bg-linear-to-br from-[#0A295C] via-navy to-[#041430] p-6 shadow-[0_28px_64px_-16px_rgba(4,20,48,0.65)] sm:p-9 lg:p-11">
           <div className="flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-gold">
@@ -87,10 +87,11 @@ export function Footer() {
               </h2>
 
               <p className="mt-2.5 text-sm leading-relaxed text-white/80 sm:text-base">
-                Personal 1:1 Physics checkup & NEET/JEE study plan session with
-                <span className="font-semibold text-white ml-2">
+                Personal 1:1 Physics checkup &amp; NEET/JEE study plan session
+                with{" "}
+                <span className="font-semibold text-white">
                   {founderCredit}
-                </span>
+                </span>{" "}
                 to map your NEET or JEE Physics roadmap.
               </p>
             </div>
@@ -117,7 +118,7 @@ export function Footer() {
         {/* Main 4-Column Bento Grid */}
         <div className="grid grid-cols-1 gap-10 pb-12 pt-2 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Column 1: Brand Identity, Regions & Social Icons */}
-          <div className="lg:col-span-4">
+          <div className="min-w-0 lg:col-span-4">
             <BrandMark variant="light" />
 
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/75">
@@ -130,7 +131,7 @@ export function Footer() {
               consistent rank improvement.
             </p>
 
-            {/* Social Media Icons (Ready for URLs later) */}
+            {/* Social Media Icons */}
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
               {SOCIAL_ITEMS.map((social) => {
                 const Icon = social.icon;
@@ -175,7 +176,7 @@ export function Footer() {
           </div>
 
           {/* Column 2: Quick Navigation */}
-          <div className="lg:col-span-2">
+          <div className="min-w-0 lg:col-span-2">
             <h3 className="text-xs font-extrabold uppercase tracking-[0.16em] text-gold">
               Quick Links
             </h3>
@@ -198,7 +199,7 @@ export function Footer() {
           </div>
 
           {/* Column 3: Physics Programs */}
-          <div className="lg:col-span-3">
+          <div className="min-w-0 lg:col-span-3">
             <h3 className="text-xs font-extrabold uppercase tracking-[0.16em] text-gold">
               Physics Programs
             </h3>
@@ -207,7 +208,7 @@ export function Footer() {
                 <li key={course.id}>
                   <Link
                     href={course.href}
-                    className="group flex cursor-pointer flex-col rounded-xl border border-white/10 bg-white/3 px-3.5 py-2.5 transition-all duration-200 hover:border-gold/50 hover:bg-white/7"
+                    className="group flex cursor-pointer flex-col rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 transition-all duration-200 hover:border-gold/50 hover:bg-white/10"
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-semibold text-white transition-colors group-hover:text-gold">
@@ -238,7 +239,7 @@ export function Footer() {
           </div>
 
           {/* Column 4: Admissions & Direct Contact */}
-          <div className="lg:col-span-3">
+          <div className="min-w-0 lg:col-span-3">
             <h3 className="text-xs font-extrabold uppercase tracking-[0.16em] text-gold">
               Admissions Desk
             </h3>
@@ -307,15 +308,15 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Interactive Framer Motion Brand Wordmark with Extra Spacing Below */}
+        {/* Interactive Framer Motion Brand Wordmark */}
         <div className="mb-10 mt-2 flex justify-center border-t border-white/10 pt-8">
           <motion.span
-            initial={{ opacity: 0, y: 18, letterSpacing: "0.08em" }}
-            whileInView={{ opacity: 1, y: 0, letterSpacing: "0.16em" }}
-            viewport={{ once: true, amount: 0.3 }}
+            initial={{ opacity: 0.25, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
             whileHover={{ y: -4, scale: 1.03 }}
             transition={{ duration: 0.45, ease: "easeOut" }}
-            className="inline-block cursor-pointer select-none text-center text-[clamp(2.25rem,8vw,6rem)] font-black uppercase leading-none text-white/25 transition-all duration-300 hover:bg-linear-to-r hover:from-[#FFF3C4] hover:via-[#F3C64F] hover:to-[#D99A18] hover:bg-clip-text hover:text-transparent hover:drop-shadow-[0_0_28px_rgba(217,154,24,0.65)]"
+            className="inline-block cursor-pointer select-none text-center text-[clamp(2.25rem,8vw,6rem)] font-black uppercase tracking-[0.14em] leading-none text-white/25 transition-all duration-300 hover:bg-linear-to-r hover:from-[#FFF3C4] hover:via-[#F3C64F] hover:to-[#D99A18] hover:bg-clip-text hover:text-transparent hover:drop-shadow-[0_0_28px_rgba(217,154,24,0.65)]"
           >
             {SITE_CONFIG.legalBrandName || "PPL PHYSICS"}
           </motion.span>
