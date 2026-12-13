@@ -73,7 +73,7 @@ export function PracticeQuestionnaire() {
       {/* HERO + FILTER + LIVE SCOREBOARD */}
       <section
         aria-labelledby="practice-hero-heading"
-        className="relative overflow-x-clip border-b border-navy/10 bg-linear-to-b from-[#FAF7EE] via-[#FFFDF7] to-white pt-10 pb-14 sm:pt-14 sm:pb-16"
+        className="relative overflow-x-clip border-navy/10 bg-linear-to-b from-[#FAF7EE] via-[#FFFDF7] to-white pt-10 pb-14 sm:pt-14 sm:pb-16"
       >
         <div
           aria-hidden="true"

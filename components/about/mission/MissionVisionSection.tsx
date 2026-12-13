@@ -10,7 +10,7 @@ export function MissionVisionSection() {
     <section
       id="mission-vision-values"
       aria-labelledby="mission-vision-heading"
-      className="relative overflow-x-clip border-t border-navy/10 bg-linear-to-b from-white via-[#F8FAFC] to-[#FAF7EE] py-14 sm:py-18 lg:py-22"
+      className="relative overflow-x-clip  border-navy/10 bg-linear-to-b from-white via-[#F8FAFC] to-[#FAF7EE] py-14 sm:py-18 lg:py-22"
     >
       {/* Light Paper Dot Grid */}
       <div

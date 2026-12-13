@@ -182,7 +182,7 @@ export function LearningModesSection() {
     <section
       id="learning-formats"
       aria-labelledby="learning-modes-heading"
-      className="relative overflow-x-clip border-b border-black/12 py-16 sm:py-22 lg:py-28"
+      className="relative overflow-x-clip border-black/12 py-16 sm:py-22 lg:py-28"
     >
       <script
         type="application/ld+json"

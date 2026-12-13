@@ -408,7 +408,7 @@ export function ProgramsAndMethodologySection() {
       {/* SECTION 02: CORE PHYSICS COACHING PROGRAMS */}
       <section
         aria-labelledby="core-programs-heading"
-        className="relative overflow-x-clip border-b border-navy/10 bg-white py-14 sm:py-18 lg:py-22"
+        className="relative overflow-x-clip border-navy/10 bg-white py-14 sm:py-18 lg:py-22"
       >
         <Container>
           <div className="mx-auto max-w-6xl">

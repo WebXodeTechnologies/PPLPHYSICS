@@ -9,7 +9,7 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative overflow-x-clip border-t border-gold/30 py-16 sm:py-22 lg:py-26"
+      className="relative overflow-x-clip border-gold/30 py-16 sm:py-22 lg:py-26"
     >
       <script
         type="application/ld+json"

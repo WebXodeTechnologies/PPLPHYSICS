@@ -245,7 +245,7 @@ export function CoursesSection() {
     <section
       id="courses"
       aria-labelledby="courses-heading"
-      className="relative overflow-x-clip border-b border-black/12 bg-linear-to-b from-[#F5F7FB] via-[#FFFDF7] to-[#FAF7EE] py-16 sm:py-22 lg:py-28"
+      className="relative overflow-x-clip border-black/12 bg-linear-to-b from-[#F5F7FB] via-[#FFFDF7] to-[#FAF7EE] py-16 sm:py-22 lg:py-28"
     >
       <script
         type="application/ld+json"

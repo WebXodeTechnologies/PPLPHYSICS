@@ -63,7 +63,7 @@ export function ProgramDetailView({
       {/* SECTION 01: TRACK HERO & EXAM SNAPSHOT */}
       <section
         aria-labelledby="track-hero-heading"
-        className="relative overflow-x-clip border-b border-navy/10 bg-linear-to-b from-[#FAF7EE] via-[#FFFDF7] to-white pt-10 pb-16 sm:pt-14 sm:pb-20"
+        className="relative overflow-x-clip border-navy/10 bg-linear-to-b from-[#FAF7EE] via-[#FFFDF7] to-white pt-10 pb-16 sm:pt-14 sm:pb-20"
       >
         <div
           aria-hidden="true"
@@ -206,7 +206,7 @@ export function ProgramDetailView({
       {/* SECTION 02: THREE STUDENT STAGE ROADMAPS */}
       <section
         aria-labelledby="stage-roadmap-heading"
-        className="border-b border-navy/10 bg-white py-14 sm:py-18"
+        className=" border-navy/10 bg-white py-14 sm:py-18"
       >
         <Container>
           <div className="mx-auto max-w-6xl">
@@ -319,7 +319,7 @@ export function ProgramDetailView({
       {/* SECTION 03: PROGRAM PILLARS, QUESTION FORMATS & SYLLABUS UNITS */}
       <section
         aria-labelledby="syllabus-pillars-heading"
-        className="border-b border-navy/10 bg-[#FAF7EE]/65 py-14 sm:py-18"
+        className=" border-navy/10 bg-[#FAF7EE]/65 py-14 sm:py-18"
       >
         <Container>
           <div className="mx-auto max-w-6xl space-y-10">

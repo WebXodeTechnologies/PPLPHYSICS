@@ -33,7 +33,7 @@ export function AboutFounderSection() {
     <section
       id="about-ppl-physics"
       aria-labelledby="about-founder-heading"
-      className="relative overflow-x-clip border-b border-navy/12 bg-white py-16 sm:py-22 lg:py-28"
+      className="relative overflow-x-clip border-navy/12 bg-white py-16 sm:py-22 lg:py-28"
     >
       {/* Subtle Ambient Gold & Navy Radial Glow */}
       <div
