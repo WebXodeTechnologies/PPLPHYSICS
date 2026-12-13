@@ -155,6 +155,7 @@ export function FounderProfileSection() {
                       width={image.width}
                       height={image.height}
                       decoding="async"
+                      loading="eager"
                       sizes="(max-width: 1024px) 92vw, 420px"
                       className="h-full w-full object-cover object-top"
                     />
