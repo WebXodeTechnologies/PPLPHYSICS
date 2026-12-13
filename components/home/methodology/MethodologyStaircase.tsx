@@ -1,6 +1,5 @@
 "use client";
 
-import type { KeyboardEvent } from "react";
 import { motion, useReducedMotion, type MotionValue } from "framer-motion";
 import { METHODOLOGY_STEPS } from "./methodology-data";
 import { MiniStepDiagram } from "./MethodologyVisuals";
@@ -16,14 +15,6 @@ export function MethodologyStaircase({
   onSelect,
 }: MethodologyStaircaseProps) {
   const prefersReducedMotion = useReducedMotion();
-
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>, idx: number) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      onSelect(idx);
-    }
-  };
-
   const progressPercent = ((activeIndex + 1) / METHODOLOGY_STEPS.length) * 100;
 
   return (
@@ -86,28 +77,16 @@ export function MethodologyStaircase({
                 }`}
               />
 
-              <div
-                role="button"
-                tabIndex={0}
+              <button
+                type="button"
                 aria-pressed={isSelected}
                 onClick={() => onSelect(idx)}
-                onKeyDown={(e) => handleKeyDown(e, idx)}
-                className={`group relative flex cursor-pointer items-center justify-between gap-3 overflow-hidden rounded-2xl border p-3.5 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:gap-4 sm:p-4 ${
+                className={`group relative flex w-full cursor-pointer items-center justify-between gap-3 overflow-hidden rounded-2xl border p-3.5 text-left transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:gap-4 sm:p-4 ${
                   isSelected
-                    ? "border-gold bg-linear-to-r from-navy via-[#0A295E] to-[#061E46] text-white shadow-[0_14px_32px_-12px_rgba(6,30,70,0.45)]"
+                    ? "border-gold border-l-4 border-l-gold bg-linear-to-r from-navy via-[#0A295E] to-[#061E46] text-white shadow-[0_14px_32px_-12px_rgba(6,30,70,0.45)]"
                     : "border-black/12 bg-white text-black hover:border-gold/70 hover:bg-[#FFFDF7]"
                 }`}
               >
-                {/* Sliding Left Gold Accent Indicator */}
-                {isSelected && (
-                  <motion.span
-                    layoutId="methodologyStepIndicator"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    aria-hidden="true"
-                    className="absolute bottom-0 left-0 top-0 w-1.5 bg-gold"
-                  />
-                )}
-
                 <div className="flex min-w-0 items-center gap-3 sm:gap-3.5">
                   <span
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-black transition-colors duration-200 sm:h-10 sm:w-10 sm:text-sm ${
@@ -148,7 +127,7 @@ export function MethodologyStaircase({
                 </div>
 
                 <MiniStepDiagram kind={item.visualKind} inverted={isSelected} />
-              </div>
+              </button>
             </li>
           );
         })}
