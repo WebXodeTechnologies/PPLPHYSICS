@@ -9,7 +9,6 @@ import {
   Lightbulb,
 } from "lucide-react";
 import { CornerAccentFrame } from "@/components/motion/CornerAccentFrame";
-import { FlowStagger, FlowStaggerItem } from "@/components/motion/ScrollMotion";
 
 interface WhyChooseItem {
   readonly id: string;
@@ -235,119 +234,120 @@ function SubtleCardMotif({
 
 export function WhyChooseGrid() {
   return (
-    <FlowStagger staggerDelay={0.07}>
-      <ol className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-        {WHY_CHOOSE_ITEMS.map((item) => {
-          const isFeatured = Boolean(item.featured);
+    <ol
+      aria-label="Reasons to choose PPL Physics"
+      className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
+    >
+      {WHY_CHOOSE_ITEMS.map((item) => {
+        const isFeatured = Boolean(item.featured);
 
-          return (
-            <FlowStaggerItem key={item.id} className="flex min-w-0">
-              <CornerAccentFrame
-                active={isFeatured}
-                tone={isFeatured ? "gold" : "dual"}
-                className="h-full w-full"
+        return (
+          <li key={item.id} className="flex min-w-0">
+            <CornerAccentFrame
+              active={isFeatured}
+              tone={isFeatured ? "gold" : "dual"}
+              className="h-full w-full"
+            >
+              <article
+                className={`group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-3xl border p-5 transition-all duration-300 hover:-translate-y-1 sm:p-6 lg:p-7 ${
+                  isFeatured
+                    ? "border-gold/70 bg-linear-to-br from-navy via-[#0A295E] to-[#061E46] text-white shadow-[0_20px_48px_-18px_rgba(6,30,70,0.48)]"
+                    : "border-navy/12 bg-white text-navy shadow-[0_12px_32px_-18px_rgba(6,30,70,0.16)] hover:border-gold/75 hover:shadow-[0_22px_46px_-18px_rgba(6,30,70,0.24)]"
+                }`}
               >
-                <article
-                  className={`group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-3xl border p-5 transition-all duration-300 hover:-translate-y-1 sm:p-6 lg:p-7 ${
+                {/* Top Progress Accent Bar */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 top-0 h-1 origin-left transition-transform duration-300 ${
                     isFeatured
-                      ? "border-gold/70 bg-linear-to-br from-navy via-[#0A295E] to-[#061E46] text-white shadow-[0_20px_48px_-18px_rgba(6,30,70,0.48)]"
-                      : "border-navy/12 bg-white text-navy shadow-[0_12px_32px_-18px_rgba(6,30,70,0.16)] hover:border-gold/75 hover:shadow-[0_22px_46px_-18px_rgba(6,30,70,0.24)]"
+                      ? "scale-x-100 bg-linear-to-r from-gold via-[#F3C64F] to-gold"
+                      : "scale-x-0 bg-linear-to-r from-navy via-gold to-navy group-hover:scale-x-100"
                   }`}
-                >
-                  {/* Top Progress Accent Bar */}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-x-0 top-0 h-1 origin-left transition-transform duration-300 ${
-                      isFeatured
-                        ? "scale-x-100 bg-linear-to-r from-gold via-[#F3C64F] to-gold"
-                        : "scale-x-0 bg-linear-to-r from-navy via-gold to-navy group-hover:scale-x-100"
-                    }`}
-                  />
+                />
 
-                  <SubtleCardMotif name={item.icon} featured={isFeatured} />
+                <SubtleCardMotif name={item.icon} featured={isFeatured} />
 
-                  <div className="relative z-10">
-                    {/* Top Row: Icon + Step Number + Concise Tag */}
-                    <div className="flex flex-wrap items-center justify-between gap-2.5">
-                      <div className="flex items-center gap-2.5">
-                        <span
-                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border transition-transform duration-300 group-hover:scale-105 ${
-                            isFeatured
-                              ? "border-gold/55 bg-white/10"
-                              : "border-gold/50 bg-[#FFF9EB]"
-                          }`}
-                        >
-                          <PillarIcon name={item.icon} featured={isFeatured} />
-                        </span>
-
-                        <span
-                          className={`inline-flex h-7 min-w-7 items-center justify-center rounded-full px-2.5 text-xs font-extrabold tracking-wider transition-colors duration-200 ${
-                            isFeatured
-                              ? "bg-gold text-navy"
-                              : "bg-navy text-white group-hover:bg-gold group-hover:text-navy"
-                          }`}
-                        >
-                          {item.step}
-                        </span>
-                      </div>
-
+                <div className="relative z-10">
+                  {/* Top Row: Icon + Step Number + Concise Tag */}
+                  <div className="flex flex-wrap items-center justify-between gap-2.5">
+                    <div className="flex items-center gap-2.5">
                       <span
-                        className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] ${
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border transition-transform duration-300 group-hover:scale-105 ${
                           isFeatured
-                            ? "border border-gold/45 bg-white/10 text-gold"
-                            : "border border-border-subtle bg-surface-soft text-navy-muted"
+                            ? "border-gold/55 bg-white/10"
+                            : "border-gold/50 bg-[#FFF9EB]"
                         }`}
                       >
-                        {item.tag}
+                        <PillarIcon name={item.icon} featured={isFeatured} />
+                      </span>
+
+                      <span
+                        className={`inline-flex h-7 min-w-7 items-center justify-center rounded-full px-2.5 text-xs font-extrabold tracking-wider transition-colors duration-200 ${
+                          isFeatured
+                            ? "bg-gold text-navy"
+                            : "bg-navy text-white group-hover:bg-gold group-hover:text-navy"
+                        }`}
+                      >
+                        {item.step}
                       </span>
                     </div>
 
-                    {/* Title & Approved Copy */}
-                    <h3
-                      className={`mt-5 text-lg font-extrabold leading-snug tracking-tight sm:text-xl ${
-                        isFeatured ? "text-white" : "text-navy"
-                      }`}
-                    >
-                      {item.title}
-                    </h3>
-
-                    <p
-                      className={`mt-2.5 text-sm leading-relaxed sm:text-[15px] ${
-                        isFeatured ? "text-white/85" : "text-navy-muted"
-                      }`}
-                    >
-                      {item.description}
-                    </p>
-                  </div>
-
-                  {/* Bottom Subtle Signal Track */}
-                  <div
-                    aria-hidden="true"
-                    className={`relative z-10 mt-6 flex items-center gap-2.5 border-t pt-4 ${
-                      isFeatured ? "border-white/12" : "border-navy/8"
-                    }`}
-                  >
-                    <span className="h-2 w-2 shrink-0 rounded-full bg-gold" />
                     <span
-                      className={`h-1 flex-1 overflow-hidden rounded-full ${
-                        isFeatured ? "bg-white/15" : "bg-navy/10"
+                      className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] ${
+                        isFeatured
+                          ? "border border-gold/45 bg-white/10 text-gold"
+                          : "border border-border-subtle bg-surface-soft text-navy-muted"
                       }`}
                     >
-                      <span
-                        className={`block h-full rounded-full transition-all duration-300 ${
-                          isFeatured
-                            ? "w-full bg-gold"
-                            : "w-1/2 bg-linear-to-r from-navy to-gold group-hover:w-full"
-                        }`}
-                      />
+                      {item.tag}
                     </span>
                   </div>
-                </article>
-              </CornerAccentFrame>
-            </FlowStaggerItem>
-          );
-        })}
-      </ol>
-    </FlowStagger>
+
+                  {/* Title & Approved Copy */}
+                  <h3
+                    className={`mt-5 text-lg font-extrabold leading-snug tracking-tight sm:text-xl ${
+                      isFeatured ? "text-white" : "text-navy"
+                    }`}
+                  >
+                    {item.title}
+                  </h3>
+
+                  <p
+                    className={`mt-2.5 text-sm leading-relaxed sm:text-[15px] ${
+                      isFeatured ? "text-white/85" : "text-navy-muted"
+                    }`}
+                  >
+                    {item.description}
+                  </p>
+                </div>
+
+                {/* Bottom Subtle Signal Track */}
+                <div
+                  aria-hidden="true"
+                  className={`relative z-10 mt-6 flex items-center gap-2.5 border-t pt-4 ${
+                    isFeatured ? "border-white/12" : "border-navy/8"
+                  }`}
+                >
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-gold" />
+                  <span
+                    className={`h-1 flex-1 overflow-hidden rounded-full ${
+                      isFeatured ? "bg-white/15" : "bg-navy/10"
+                    }`}
+                  >
+                    <span
+                      className={`block h-full rounded-full transition-all duration-300 ${
+                        isFeatured
+                          ? "w-full bg-gold"
+                          : "w-1/2 bg-linear-to-r from-navy to-gold group-hover:w-full"
+                      }`}
+                    />
+                  </span>
+                </div>
+              </article>
+            </CornerAccentFrame>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
