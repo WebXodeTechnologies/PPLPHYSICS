@@ -10,7 +10,7 @@ export function WhyChooseSection() {
     <section
       id="why-choose-ppl-physics"
       aria-labelledby="why-choose-heading"
-      className="relative overflow-x-clip border-b border-navy/10 bg-linear-to-b from-[#FAFBFD] via-white to-[#F4F6F9] py-14 sm:py-18 lg:py-24"
+      className="relative overflow-x-clip  border-navy/10 bg-linear-to-b from-[#FAFBFD] via-white to-[#F4F6F9] py-14 sm:py-18 lg:py-24"
     >
       <WhyChoosePhysicsBackdrop />
 

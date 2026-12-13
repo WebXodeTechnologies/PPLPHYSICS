@@ -176,3 +176,19 @@
     animation: none;
   }
 }
+
+@keyframes ppl-arc-flow {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[ppl-arc-flow_3\.2s_linear_infinite\] {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}

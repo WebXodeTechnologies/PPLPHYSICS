@@ -30,7 +30,7 @@ export function ServicesHeroAndCategories() {
   return (
     <section
       aria-labelledby="services-hero-heading"
-      className="relative overflow-x-clip border-b border-navy/10 bg-linear-to-b from-[#FAF7EE] via-[#FFFDF7] to-white pt-10 pb-14 sm:pt-14 sm:pb-18 lg:pt-18 lg:pb-22"
+      className="relative overflow-x-clip border-navy/10 bg-linear-to-b from-[#FAF7EE] via-[#FFFDF7] to-white pt-10 pb-14 sm:pt-14 sm:pb-18 lg:pt-18 lg:pb-22"
     >
       {/* Subtle Light Paper Dot Grid */}
       <div

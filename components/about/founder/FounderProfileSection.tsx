@@ -117,7 +117,7 @@ export function FounderProfileSection() {
     <section
       id="meet-the-founder"
       aria-labelledby="founder-profile-heading"
-      className="relative overflow-x-clip border-t border-navy/10 bg-linear-to-b from-[#FAF7EE] via-[#FFFDF7] to-white py-14 sm:py-18 lg:py-22"
+      className="relative overflow-x-clip border-navy/10 bg-linear-to-b from-[#FAF7EE] via-[#FFFDF7] to-white py-14 sm:py-18 lg:py-22"
     >
       {/* Subtle Light Paper Dot Grid */}
       <div

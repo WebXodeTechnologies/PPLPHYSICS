@@ -40,7 +40,7 @@ export function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-x-clip border-b border-navy/15 bg-white py-12 sm:py-18 lg:py-24"
+      className="relative overflow-x-clip border-navy/15 bg-white py-12 sm:py-18 lg:py-24"
     >
       <HeroBackgroundVideo src="/videos/samplevideo1.mp4" />
 

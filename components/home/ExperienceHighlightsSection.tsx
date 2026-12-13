@@ -11,7 +11,7 @@ export function ExperienceHighlightsSection() {
     <section
       id="experience-highlights"
       aria-labelledby="experience-highlights-heading"
-      className="relative overflow-x-clip border-b border-navy/10 bg-linear-to-b from-[#F8FAFC] via-white to-[#F9FBFE] py-14 sm:py-18 lg:py-22"
+      className="relative overflow-x-clip border-navy/10 bg-linear-to-b from-[#F8FAFC] via-white to-[#F9FBFE] py-14 sm:py-18 lg:py-22"
     >
       {/* Subtle Ambient Gold Accent */}
       <div
