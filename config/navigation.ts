@@ -30,7 +30,7 @@ export const SERVICES_DROPDOWN_ITEMS: ServiceDropdownItem[] = [
     badge: "Medical Entrance",
     description:
       "NCERT-aligned conceptual clarity, formula mastery, and speed-accuracy practice.",
-    href: "/services#neet-physics",
+    href: "/services/neet-physics",
   },
   {
     id: "jee-main-physics",
@@ -38,7 +38,7 @@ export const SERVICES_DROPDOWN_ITEMS: ServiceDropdownItem[] = [
     badge: "Engineering Entrance",
     description:
       "Structured problem-solving across mechanics, electromagnetism, and modern physics.",
-    href: "/services#jee-main-physics",
+    href: "/services/jee-main-physics",
   },
   {
     id: "jee-advanced-physics",
@@ -46,10 +46,9 @@ export const SERVICES_DROPDOWN_ITEMS: ServiceDropdownItem[] = [
     badge: "High-Rigour Track",
     description:
       "Multi-concept analytical reasoning, first-principles derivations, and rank-level drills.",
-    href: "/services#jee-advanced-physics",
+    href: "/services/jee-advanced-physics",
   },
 ];
-
 export const TOP_BAR_ANNOUNCEMENTS: TopAnnouncementItem[] = [
   {
     id: "jan-2027-batches",
