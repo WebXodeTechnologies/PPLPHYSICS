@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -55,8 +55,7 @@ const LEARNING_MODES: readonly LearningMode[] = [
     ctaLabel: "Enquire About Live Classes",
     href: "/enquire?mode=online-live",
     popular: true,
-    imageSrc:
-      "https://i.pinimg.com/736x/c4/ec/03/c4ec0305f08247a825f598a97547c37f.jpg",
+    imageSrc: "/images/gif/1.jpg",
     imageAlt:
       "Interactive Online Live Physics Teaching session for NEET and JEE students",
     courseMode: "online",
@@ -82,8 +81,7 @@ const LEARNING_MODES: readonly LearningMode[] = [
       "Learn at your own pace with structured, chapter-wise Physics video lectures. Revisit lessons and strengthen your understanding whenever required.",
     ctaLabel: "Explore Recorded Courses",
     href: "/courses#recorded",
-    imageSrc:
-      "https://i.pinimg.com/1200x/c6/a4/9e/c6a49ecf02242e55f153d79346c7d7c8.jpg",
+    imageSrc: "/images/gif/2.jpg",
     imageAlt:
       "Chapter-wise Online Recorded Physics Video Courses for NEET and JEE revision",
     courseMode: "online",
@@ -109,8 +107,7 @@ const LEARNING_MODES: readonly LearningMode[] = [
       "Experience face-to-face Physics teaching, detailed explanations, direct interaction and a focused classroom learning environment.",
     ctaLabel: "Explore Classroom Coaching",
     href: "/classroom-coaching",
-    imageSrc:
-      "https://i.pinimg.com/736x/86/5a/9c/865a9cc28c6fa1afd7a1d46cbc904fb6.jpg",
+    imageSrc: "/images/gif/3.jpg",
     imageAlt:
       "Focused Offline Classroom Physics Coaching with direct faculty mentoring",
     courseMode: "onsite",
@@ -163,7 +160,7 @@ function QuickFactItem({
     <div className="flex items-center gap-2.5">
       <Icon className="h-4 w-4 shrink-0 text-navy" aria-hidden="true" />
       <div>
-        <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#9A6B00]">
+        <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#8A5E00]">
           {label}
         </span>
         <span className="font-bold text-black">{value}</span>
@@ -181,13 +178,6 @@ export function LearningModesSection() {
   const activeMode =
     LEARNING_MODES.find((mode) => mode.id === selectedId) ?? LEARNING_MODES[0];
 
-  const handleCardKeyDown = (event: KeyboardEvent<HTMLElement>, id: ModeId) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      setSelectedId(id);
-    }
-  };
-
   return (
     <section
       id="learning-formats"
@@ -204,15 +194,15 @@ export function LearningModesSection() {
       {/* Light Paper Dot Grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#061E46_0.8px,transparent_0.8px)] opacity-[0.045] bg-size-[28px_28px]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#061E46_0.8px,transparent_0.8px)] opacity-[0.04] bg-size-[28px_28px]"
       />
 
       <Container className="relative z-10">
         {/* Header & Format Switcher */}
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-gold/70 bg-white px-4 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-black shadow-2xs">
+          <span className="inline-flex items-center gap-2 rounded-full border border-gold/70 bg-white px-4 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-black">
             <CalendarClock
-              className="h-3.5 w-3.5 text-[#9A6B00]"
+              className="h-3.5 w-3.5 text-[#8A5E00]"
               aria-hidden="true"
             />
             Flexible Learning Modes
@@ -236,7 +226,7 @@ export function LearningModesSection() {
           <div
             role="tablist"
             aria-label="Compare Physics learning formats"
-            className="mt-7 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-black/12 bg-white p-1.5 shadow-xs"
+            className="mt-7 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-black/12 bg-white p-1.5"
           >
             {LEARNING_MODES.map((mode) => {
               const isSelected = selectedId === mode.id;
@@ -261,7 +251,7 @@ export function LearningModesSection() {
         </div>
 
         {/* Selected Format Summary Strip */}
-        <div className="mx-auto mt-7 max-w-4xl rounded-2xl border border-gold/55 bg-white px-4 py-3.5 shadow-xs sm:px-6">
+        <div className="mx-auto mt-7 max-w-4xl rounded-2xl border border-gold/55 bg-white px-4 py-3.5 sm:px-6">
           <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-3 sm:gap-4 sm:text-sm">
             <QuickFactItem
               icon={CalendarClock}
@@ -282,16 +272,19 @@ export function LearningModesSection() {
         </div>
 
         {/* Format Cards */}
-        <div className="mx-auto mt-9 grid max-w-6xl grid-cols-1 gap-7 sm:mt-11 sm:gap-8 lg:grid-cols-3 lg:items-stretch lg:gap-7">
+        <ul
+          aria-label="Available Physics learning formats"
+          className="mx-auto mt-9 grid max-w-6xl grid-cols-1 gap-7 sm:mt-11 sm:gap-8 lg:grid-cols-3 lg:items-stretch lg:gap-7"
+        >
           {LEARNING_MODES.map((mode) => {
             const isDark = selectedId === mode.id;
             const showFallback = Boolean(failedImages[mode.id]);
             const Icon = mode.icon;
 
             return (
-              <div
+              <li
                 key={mode.id}
-                className="flex transition-transform duration-200 will-change-transform hover:-translate-y-1"
+                className="flex transition-transform duration-150 ease-out hover:-translate-y-0.5"
               >
                 <CornerAccentFrame
                   active={isDark}
@@ -299,13 +292,8 @@ export function LearningModesSection() {
                   className="flex w-full"
                 >
                   <article
-                    role="button"
-                    tabIndex={0}
-                    aria-pressed={isDark}
                     aria-labelledby={`mode-title-${mode.id}`}
-                    onClick={() => setSelectedId(mode.id)}
-                    onKeyDown={(e) => handleCardKeyDown(e, mode.id)}
-                    className={`group relative flex h-full w-full cursor-pointer flex-col p-6 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:p-7 ${
+                    className={`group relative flex h-full w-full flex-col p-6 transition-colors duration-150 sm:p-7 ${
                       isDark
                         ? "bg-linear-to-br from-navy via-[#0A295E] to-[#061E46] text-white"
                         : "bg-white text-black"
@@ -338,22 +326,24 @@ export function LearningModesSection() {
                         </span>
                       </div>
 
-                      <span
-                        className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider ${
+                      <button
+                        type="button"
+                        onClick={() => setSelectedId(mode.id)}
+                        className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider transition-colors ${
                           mode.popular
                             ? isDark
                               ? "bg-gold text-black"
-                              : "border border-gold/65 bg-[#FFF9EB] text-black"
+                              : "border border-gold/65 bg-[#FFF9EB] text-black hover:bg-gold"
                             : isDark
                               ? "border border-gold/45 bg-white/10 text-gold"
-                              : "border border-gold/50 bg-[#FFFDF7] text-black"
+                              : "border border-gold/50 bg-[#FFFDF7] text-black hover:bg-[#FFF9EB]"
                         }`}
                       >
                         {mode.popular && (
                           <Sparkles className="h-3 w-3" aria-hidden="true" />
                         )}
                         {mode.popular ? "Live Interactive" : mode.badge}
-                      </span>
+                      </button>
                     </div>
 
                     {/* Visual Frame */}
@@ -385,15 +375,15 @@ export function LearningModesSection() {
                           src={mode.imageSrc}
                           alt={mode.imageAlt}
                           fill
+                          decoding="async"
                           sizes="(max-width: 1024px) 100vw, 33vw"
-                          unoptimized
                           onError={() =>
                             setFailedImages((prev) => ({
                               ...prev,
                               [mode.id]: true,
                             }))
                           }
-                          className="object-cover transition-transform duration-200 group-hover:scale-103"
+                          className="object-cover"
                         />
                       )}
                     </div>
@@ -410,7 +400,7 @@ export function LearningModesSection() {
 
                     <p
                       className={`mt-1.5 text-xs font-bold leading-snug ${
-                        isDark ? "text-gold" : "text-[#9A6B00]"
+                        isDark ? "text-gold" : "text-[#8A5E00]"
                       }`}
                     >
                       {mode.bestFor}
@@ -447,8 +437,6 @@ export function LearningModesSection() {
                     <div className="mt-auto pt-6">
                       <Link
                         href={mode.href}
-                        onClick={(e) => e.stopPropagation()}
-                        onKeyDown={(e) => e.stopPropagation()}
                         className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-extrabold tracking-wide transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
                           isDark
                             ? "bg-gold text-black hover:bg-[#E7A922]"
@@ -461,10 +449,10 @@ export function LearningModesSection() {
                     </div>
                   </article>
                 </CornerAccentFrame>
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </Container>
     </section>
   );

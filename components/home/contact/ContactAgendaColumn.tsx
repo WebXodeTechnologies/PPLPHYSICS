@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { ArrowUpRight, MapPin, PhoneCall, Sparkles } from "lucide-react";
+import { CONTACT_INFO } from "@/config/site";
 import { AGENDA_POINTS } from "./contact-data";
 
 export function ContactAgendaColumn() {
+  const rawPhone = CONTACT_INFO.phone?.trim() ?? "";
+  const phoneHref = rawPhone ? `tel:${rawPhone.replace(/\s+/g, "")}` : "";
+
   return (
     <div className="flex flex-col justify-between lg:col-span-5">
       <div>
-        <span className="inline-flex items-center gap-2 rounded-full border border-gold/70 bg-white px-4 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-black shadow-2xs">
-          <Sparkles className="h-3.5 w-3.5 text-[#9A6B00]" aria-hidden="true" />
+        <span className="inline-flex items-center gap-2 rounded-full border border-gold/70 bg-white px-4 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-black">
+          <Sparkles className="h-3.5 w-3.5 text-[#8A5E00]" aria-hidden="true" />
           Admissions &amp; Academic Enquiry
         </span>
 
@@ -28,7 +32,6 @@ export function ContactAgendaColumn() {
           and Tamil Nadu.
         </p>
 
-        {/* Clean Timeline-Style Business Agenda (No Heavy Box Stacking) */}
         <ul className="mt-6 space-y-4 border-l-2 border-gold/65 pl-4 sm:pl-5">
           {AGENDA_POINTS.map((item) => {
             const Icon = item.icon;
@@ -53,28 +56,30 @@ export function ContactAgendaColumn() {
         </ul>
       </div>
 
-      {/* Sleek Integrated Action Strip (Zero Extra Padding Bloat) */}
+      {/* Integrated Action Strip */}
       <div className="mt-7 border-t border-black/10 pt-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-black/75">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-black/80">
           <span>Mon – Sat · 9:00 AM to 8:00 PM IST</span>
-          <span className="inline-flex items-center gap-1 text-[#9A6B00]">
+          <span className="inline-flex items-center gap-1 text-[#8A5E00]">
             <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
             AP · KA · TN · Online
           </span>
         </div>
 
         <div className="mt-3.5 flex flex-wrap items-center gap-3">
-          <a
-            href="tel:+919000000000"
-            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-xs font-extrabold text-white transition-colors hover:bg-[#0D3270] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:text-sm"
-          >
-            <PhoneCall className="h-4 w-4 text-gold" aria-hidden="true" />
-            <span>Call Faculty Desk</span>
-          </a>
+          {phoneHref && (
+            <a
+              href={phoneHref}
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-xs font-extrabold text-white transition-colors duration-150 hover:bg-[#0D3270] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:text-sm"
+            >
+              <PhoneCall className="h-4 w-4 text-gold" aria-hidden="true" />
+              <span>Call Faculty Desk</span>
+            </a>
+          )}
 
           <Link
             href="#courses"
-            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-gold/75 bg-white px-4 py-2.5 text-xs font-extrabold text-black transition-colors hover:bg-[#FFF9EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:text-sm"
+            className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-gold/75 bg-white px-4 py-2.5 text-xs font-extrabold text-black transition-colors duration-150 hover:bg-[#FFF9EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:flex-initial sm:text-sm"
           >
             <span>Explore Courses</span>
             <ArrowUpRight className="h-4 w-4 text-navy" aria-hidden="true" />

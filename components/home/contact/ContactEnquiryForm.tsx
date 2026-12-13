@@ -8,6 +8,7 @@ import {
   Send,
   ShieldCheck,
 } from "lucide-react";
+import { CONTACT_INFO } from "@/config/site";
 import { CornerAccentFrame } from "@/components/motion/CornerAccentFrame";
 import {
   EXAM_OPTIONS,
@@ -60,10 +61,10 @@ export function ContactEnquiryForm() {
   return (
     <div className="lg:col-span-7">
       <CornerAccentFrame active tone="dual" className="w-full">
-        <div className="bg-white p-6 shadow-[0_20px_50px_-20px_rgba(6,30,70,0.22)] sm:p-8">
+        <div className="border border-navy/10 bg-white p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-4">
             <div>
-              <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#9A6B00]">
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8A5E00]">
                 Quick Callback &amp; Demo Request
               </span>
               <h3 className="mt-0.5 text-xl font-extrabold tracking-tight text-black sm:text-2xl">
@@ -98,13 +99,18 @@ export function ContactEnquiryForm() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="mt-5 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl bg-navy px-5 py-2.5 text-sm font-extrabold text-white transition-colors hover:bg-[#0D3270] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                className="mt-5 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl bg-navy px-5 py-2.5 text-sm font-extrabold text-white transition-colors duration-150 hover:bg-[#0D3270] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               >
                 Send Another Enquiry
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              aria-describedby={error ? "contact-form-error" : undefined}
+              className="mt-5 space-y-4"
+            >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label
@@ -112,13 +118,14 @@ export function ContactEnquiryForm() {
                     className="block text-xs font-extrabold uppercase tracking-wider text-black"
                   >
                     Student / Parent Name{" "}
-                    <span className="text-[#9A6B00]">*</span>
+                    <span className="text-[#8A5E00]">*</span>
                   </label>
                   <input
                     id="contact-full-name"
                     name="fullName"
                     type="text"
                     required
+                    aria-invalid={Boolean(error && !form.fullName.trim())}
                     autoComplete="name"
                     placeholder="e.g., Aarav Sharma"
                     value={form.fullName}
@@ -128,7 +135,7 @@ export function ContactEnquiryForm() {
                         fullName: e.target.value,
                       }))
                     }
-                    className="mt-1.5 min-h-11 w-full rounded-xl border border-black/15 bg-[#FFFDF7] px-3.5 text-sm font-medium text-black placeholder:text-black/40 focus:border-navy focus:bg-white focus:outline-2 focus:outline-offset-0 focus:outline-gold"
+                    className="mt-1.5 min-h-11 w-full rounded-xl border border-black/15 bg-[#FFFDF7] px-3.5 text-sm font-medium text-black placeholder:text-black/45 focus:border-navy focus:bg-white focus:outline-2 focus:outline-offset-0 focus:outline-gold"
                   />
                 </div>
 
@@ -138,13 +145,16 @@ export function ContactEnquiryForm() {
                     className="block text-xs font-extrabold uppercase tracking-wider text-black"
                   >
                     Phone / WhatsApp Number{" "}
-                    <span className="text-[#9A6B00]">*</span>
+                    <span className="text-[#8A5E00]">*</span>
                   </label>
                   <input
                     id="contact-phone"
                     name="phone"
                     type="tel"
                     required
+                    aria-invalid={Boolean(
+                      error && form.phone.replace(/\D/g, "").length < 10,
+                    )}
                     autoComplete="tel"
                     placeholder="e.g., +91 98765 43210"
                     value={form.phone}
@@ -154,7 +164,7 @@ export function ContactEnquiryForm() {
                         phone: e.target.value,
                       }))
                     }
-                    className="mt-1.5 min-h-11 w-full rounded-xl border border-black/15 bg-[#FFFDF7] px-3.5 text-sm font-medium text-black placeholder:text-black/40 focus:border-navy focus:bg-white focus:outline-2 focus:outline-offset-0 focus:outline-gold"
+                    className="mt-1.5 min-h-11 w-full rounded-xl border border-black/15 bg-[#FFFDF7] px-3.5 text-sm font-medium text-black placeholder:text-black/45 focus:border-navy focus:bg-white focus:outline-2 focus:outline-offset-0 focus:outline-gold"
                   />
                 </div>
               </div>
@@ -182,7 +192,7 @@ export function ContactEnquiryForm() {
                             targetExam: exam,
                           }))
                         }
-                        className={`flex min-h-10 cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2 text-left text-xs font-extrabold transition-colors sm:text-[13px] ${
+                        className={`flex min-h-10 cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2 text-left text-xs font-extrabold transition-colors duration-150 sm:text-[13px] ${
                           selected
                             ? "border-navy bg-navy text-white"
                             : "border-black/12 bg-[#FFFDF7] text-black hover:border-gold"
@@ -246,12 +256,13 @@ export function ContactEnquiryForm() {
                       message: e.target.value,
                     }))
                   }
-                  className="mt-1.5 w-full rounded-xl border border-black/15 bg-[#FFFDF7] p-3 text-sm font-medium text-black placeholder:text-black/40 focus:border-navy focus:bg-white focus:outline-2 focus:outline-offset-0 focus:outline-gold"
+                  className="mt-1.5 w-full rounded-xl border border-black/15 bg-[#FFFDF7] p-3 text-sm font-medium text-black placeholder:text-black/45 focus:border-navy focus:bg-white focus:outline-2 focus:outline-offset-0 focus:outline-gold"
                 />
               </div>
 
               {error && (
                 <p
+                  id="contact-form-error"
                   role="alert"
                   className="rounded-xl border border-red-300 bg-red-50 px-3.5 py-2 text-xs font-bold text-red-800"
                 >
@@ -263,7 +274,7 @@ export function ContactEnquiryForm() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-navy px-6 py-3 text-sm font-extrabold tracking-wide text-white transition-colors hover:bg-[#0D3270] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-65"
+                  className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-navy px-6 py-3 text-sm font-extrabold tracking-wide text-white transition-colors duration-150 hover:bg-[#0D3270] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-65"
                 >
                   <Send className="h-4 w-4 text-gold" aria-hidden="true" />
                   <span>
@@ -273,7 +284,7 @@ export function ContactEnquiryForm() {
                   </span>
                 </button>
 
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-black/70">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-black/75">
                   <span className="inline-flex items-center gap-1.5">
                     <MessageSquare
                       className="h-3.5 w-3.5 text-navy"
@@ -283,11 +294,11 @@ export function ContactEnquiryForm() {
                   </span>
 
                   <a
-                    href="mailto:admissions@pplphysics.com"
+                    href={`mailto:${CONTACT_INFO.email}`}
                     className="inline-flex items-center gap-1 font-bold text-navy underline-offset-2 hover:underline"
                   >
                     <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                    admissions@pplphysics.com
+                    {CONTACT_INFO.email}
                   </a>
                 </div>
               </div>
