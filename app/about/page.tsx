@@ -4,6 +4,7 @@ import { AboutSeoSchema } from "@/components/about/journey/AboutSeoSchema";
 import { AboutLiveBackdrop } from "@/components/about/journey/AboutLiveBackdrop";
 import { AboutNarrativeColumn } from "@/components/about/journey/AboutNarrativeColumn";
 import { TeachingJourneyLedger } from "@/components/about/journey/TeachingJourneyLedger";
+import { MissionVisionSection } from "@/components/about/mission/MissionVisionSection";
 
 export const metadata = aboutMetadata;
 
@@ -12,6 +13,7 @@ export default function AboutPage() {
     <main id="main-content" className="bg-white text-navy">
       <AboutSeoSchema />
 
+      {/* Section 01: About PPL Physics & Teaching Journey */}
       <section
         aria-labelledby="about-ppl-heading"
         className="relative overflow-x-clip py-12 sm:py-18 lg:py-22"
@@ -25,6 +27,9 @@ export default function AboutPage() {
           </div>
         </Container>
       </section>
+
+      {/* Section 02: Vision, Mission, Core Values & Promise */}
+      <MissionVisionSection />
     </main>
   );
 }

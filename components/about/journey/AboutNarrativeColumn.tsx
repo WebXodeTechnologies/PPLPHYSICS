@@ -87,13 +87,13 @@ export function AboutNarrativeColumn() {
         </motion.div>
       </div>
 
-      {/* 6 Unique Website Use-Case DL Tiles */}
-      <dl
+      {/* 6 Unique Website Use-Case Tiles */}
+      <ul
         aria-label="PPL Physics platform capabilities and exam tracks"
-        className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5"
+        className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5"
       >
         {PLATFORM_USE_CASE_TILES.map((tile, idx) => (
-          <motion.div
+          <motion.li
             key={tile.id}
             initial={prefersReducedMotion ? false : { y: 10 }}
             animate={{ y: 0 }}
@@ -113,25 +113,28 @@ export function AboutNarrativeColumn() {
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-gold/55 bg-[#FFF9EB]">
                 <TileIcon kind={tile.icon} />
               </span>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#9A6B00]">
+              <span
+                aria-hidden="true"
+                className="text-[10px] font-extrabold uppercase tracking-wider text-[#9A6B00]"
+              >
                 0{idx + 1}
               </span>
             </div>
 
             <div className="mt-3">
-              <dd className="truncate text-sm font-black tracking-tight text-navy sm:text-[15px]">
+              <p className="truncate text-sm font-black tracking-tight text-navy sm:text-[15px]">
                 {tile.value}
-              </dd>
-              <dt className="mt-0.5 truncate text-xs font-bold text-navy/85">
+              </p>
+              <p className="mt-0.5 truncate text-xs font-bold text-navy/85">
                 {tile.label}
-              </dt>
-              <span className="mt-1 block truncate text-[11px] font-semibold text-[#9A6B00]">
+              </p>
+              <p className="mt-1 truncate text-[11px] font-semibold text-[#9A6B00]">
                 {tile.sublabel}
-              </span>
+              </p>
             </div>
-          </motion.div>
+          </motion.li>
         ))}
-      </dl>
+      </ul>
     </div>
   );
 }
