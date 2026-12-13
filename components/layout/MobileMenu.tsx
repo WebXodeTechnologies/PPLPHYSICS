@@ -103,19 +103,28 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
                       : "border-gold/30 bg-surface-soft/70",
                   )}
                 >
-                  <button
-                    type="button"
-                    onClick={() => setServicesExpanded((prev) => !prev)}
-                    aria-expanded={servicesExpanded}
-                    aria-label="Toggle Physics courses"
-                    className={cn(
-                      "flex min-h-12 w-full items-center justify-between px-4 py-3 text-left text-base font-semibold transition-colors",
-                      active ? "text-navy" : "text-navy-muted hover:text-navy",
-                    )}
-                  >
-                    <span>{item.label}</span>
+                  <div className="flex min-h-12 items-center justify-between pr-3">
+                    <Link
+                      href="/services"
+                      onClick={onClose}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "flex-1 px-4 py-3 text-left text-base font-semibold transition-colors",
+                        active
+                          ? "text-navy"
+                          : "text-navy-muted hover:text-navy",
+                      )}
+                    >
+                      {item.label}
+                    </Link>
 
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-gold/45 bg-linear-to-br from-[#FFF8E6] via-[#F7E5B4] to-[#E9C87B] text-navy shadow-2xs">
+                    <button
+                      type="button"
+                      onClick={() => setServicesExpanded((prev) => !prev)}
+                      aria-expanded={servicesExpanded}
+                      aria-label="Toggle Physics courses"
+                      className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-gold/45 bg-linear-to-br from-[#FFF8E6] via-[#F7E5B4] to-[#E9C87B] text-navy shadow-2xs"
+                    >
                       <ChevronDown
                         className={cn(
                           "h-4 w-4 text-navy transition-transform duration-200",
@@ -123,8 +132,8 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
                         )}
                         aria-hidden="true"
                       />
-                    </span>
-                  </button>
+                    </button>
+                  </div>
 
                   {servicesExpanded && (
                     <div className="space-y-1.5 border-t border-gold/20 bg-white px-3 py-3">

@@ -80,18 +80,16 @@ export function DesktopNav() {
             <div
               key={item.href}
               ref={dropdownRef}
-              className="relative"
+              className="relative inline-flex items-center"
               onMouseEnter={() => setServicesOpen(true)}
               onMouseLeave={() => setServicesOpen(false)}
             >
-              <button
-                type="button"
-                onClick={() => setServicesOpen(!servicesOpen)}
-                aria-expanded={servicesOpen}
-                aria-haspopup="menu"
+              <Link
+                href="/services"
+                onClick={() => setServicesOpen(false)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "group relative inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-[15px] font-semibold",
+                  "group relative inline-flex items-center rounded-lg py-2 pl-3.5 pr-1 text-[15px] font-semibold",
                   "transition-all duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.04] active:scale-[0.98]",
                   active || servicesOpen
                     ? "text-navy"
@@ -99,22 +97,32 @@ export function DesktopNav() {
                 )}
               >
                 <span>{item.label}</span>
-                <ChevronDown
-                  className={cn(
-                    "h-3.5 w-3.5 transition-transform duration-200 ease-out",
-                    servicesOpen || active
-                      ? "text-gold"
-                      : "text-navy-muted group-hover:text-gold",
-                    servicesOpen && "rotate-180 scale-110",
-                  )}
-                  aria-hidden="true"
-                />
                 <span
                   className={cn(
                     "absolute inset-x-3.5 bottom-0.5 h-[2.5px] origin-center rounded-full bg-gold transition-transform duration-200 ease-out",
                     active
                       ? "scale-x-100"
                       : "scale-x-0 group-hover:scale-x-100",
+                  )}
+                  aria-hidden="true"
+                />
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => setServicesOpen(!servicesOpen)}
+                aria-expanded={servicesOpen}
+                aria-haspopup="menu"
+                aria-label="Toggle Physics courses menu"
+                className="inline-flex h-8 w-7 cursor-pointer items-center justify-center rounded-lg text-navy-muted transition-colors hover:bg-surface-soft hover:text-navy"
+              >
+                <ChevronDown
+                  className={cn(
+                    "h-3.5 w-3.5 transition-transform duration-200 ease-out",
+                    servicesOpen || active
+                      ? "text-gold"
+                      : "text-navy-muted hover:text-gold",
+                    servicesOpen && "rotate-180 scale-110",
                   )}
                   aria-hidden="true"
                 />
