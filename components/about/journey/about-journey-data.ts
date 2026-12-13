@@ -180,14 +180,20 @@ export function buildAboutJsonLd(siteUrl: string) {
       {
         "@type": "Person",
         "@id": founderId,
-        name: SITE_CONFIG.founderName,
-        alternateName: SITE_CONFIG.founderAlias,
-        jobTitle: "Senior Physics Educator & Founder",
+        name: "Lakshman Reddy",
+        alternateName: "PPL Sir",
+        jobTitle: "Founder & Physics Educator",
+        image: `${normalizedUrl}/images/founder/img2.webp`,
         worksFor: { "@id": orgId },
         alumniOf: {
           "@type": "EducationalOrganization",
           name: "Narayana Educational Institutions",
         },
+        award: [
+          "Guided student to Tamil Nadu's first-ever 180/180 in NEET Physics (2020)",
+          "Multiple 180/180 NEET Physics scores (2020–2026)",
+          "Top 100 ranks in JEE Main and JEE Advanced in Andhra Pradesh and Karnataka",
+        ],
         knowsAbout: [
           "NEET Physics",
           "JEE Main Physics",

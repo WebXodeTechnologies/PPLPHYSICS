@@ -5,6 +5,8 @@ import { AboutLiveBackdrop } from "@/components/about/journey/AboutLiveBackdrop"
 import { AboutNarrativeColumn } from "@/components/about/journey/AboutNarrativeColumn";
 import { TeachingJourneyLedger } from "@/components/about/journey/TeachingJourneyLedger";
 import { MissionVisionSection } from "@/components/about/mission/MissionVisionSection";
+import { FounderProfileSection } from "@/components/about/founder/FounderProfileSection";
+import { MilestonesPhilosophySection } from "@/components/about/founder/MilestonesPhilosophySection";
 
 export const metadata = aboutMetadata;
 
@@ -30,6 +32,12 @@ export default function AboutPage() {
 
       {/* Section 02: Vision, Mission, Core Values & Promise */}
       <MissionVisionSection />
+
+      {/* Section 03: Founder Portrait, Biography & Experience */}
+      <FounderProfileSection />
+
+      {/* Section 04: Historic 180/180 Milestones & Teaching Philosophy */}
+      <MilestonesPhilosophySection />
     </main>
   );
 }
