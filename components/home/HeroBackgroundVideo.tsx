@@ -49,7 +49,7 @@ export function HeroBackgroundVideo({ src }: HeroBackgroundVideoProps) {
           playsInline
           preload="metadata"
           {...HIGH_FETCH_PRIORITY}
-          className="h-full w-full object-cover opacity-25 transition-opacity duration-500"
+          className="h-full w-full object-cover opacity-45 transition-opacity duration-500"
         />
       )}
 

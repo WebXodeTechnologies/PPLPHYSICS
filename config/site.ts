@@ -7,8 +7,8 @@ export const SITE_CONFIG = {
   legalBrandName: "PPL PHYSICS",
   tagline: "From Concepts to Ranks",
   taglineUppercase: "FROM CONCEPTS TO RANKS",
-  founderName: "Lakshman Reddy",
-  founderAlias: "PPL Sir",
+  founderName: "PPL Sir",
+  founderAlias: "Lakshman Reddy",
   developerName: "Webxode Technologies",
   url:
     rawSiteUrl && rawSiteUrl.length > 0
