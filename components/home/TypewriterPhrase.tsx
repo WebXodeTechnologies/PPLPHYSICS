@@ -83,14 +83,14 @@ export function TypewriterPhrase({
 
   return (
     <span className={className}>
-      <span className="text-navy">{activeText}</span>
+      <span className="text-white">{activeText}</span>
       {!prefersReducedMotion && (
         <motion.span
           aria-hidden="true"
           initial={{ opacity: 1 }}
           animate={{ opacity: [1, 0, 1] }}
           transition={{ duration: 0.9, repeat: Infinity, ease: "easeInOut" }}
-          className="ml-1 inline-block h-[0.85em] w-0.75 translate-y-[0.06em] rounded-full bg-gold align-baseline"
+          className="ml-1 inline-block h-[0.85em] w-0.75 translate-y-[0.06em] rounded-full  align-baseline"
         />
       )}
     </span>
