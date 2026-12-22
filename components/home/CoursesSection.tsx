@@ -1,20 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  Activity,
-  ArrowUpRight,
-  Atom,
-  Check,
-  Compass,
-  Gauge,
-  Sparkles,
-} from "lucide-react";
+import { Activity, Atom, Check, Compass, Gauge, Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { CornerAccentFrame } from "@/components/motion/CornerAccentFrame";
 import { FlowReveal } from "@/components/motion/ScrollMotion";
+import { GoldCtaButton } from "../ui/GoldCtaButton";
 
 interface CourseProgram {
   readonly id: "neet-physics" | "jee-main-physics" | "jee-advanced-physics";
@@ -31,11 +23,13 @@ interface CourseProgram {
   readonly icon: "neet" | "jee-main" | "jee-adv";
 }
 
+export type CtaVariant = "gold" | "outline";
+
 const COURSE_PROGRAMS: readonly CourseProgram[] = [
   {
     id: "neet-physics",
     step: "01",
-    title: "NEET Physics",
+    title: "NEET",
     whoIsItFor: "For future doctors aiming for high Physics scores",
     summary:
       "Develop strong fundamentals, improve numerical accuracy and prepare systematically for NEET Physics.",
@@ -53,7 +47,7 @@ const COURSE_PROGRAMS: readonly CourseProgram[] = [
   {
     id: "jee-main-physics",
     step: "02",
-    title: "JEE Main Physics",
+    title: "JEE Main",
     whoIsItFor: "For engineering aspirants building speed & accuracy",
     summary:
       "Strengthen your concepts and develop efficient problem-solving techniques for JEE Main.",
@@ -73,7 +67,7 @@ const COURSE_PROGRAMS: readonly CourseProgram[] = [
   {
     id: "jee-advanced-physics",
     step: "03",
-    title: "JEE Advanced Physics",
+    title: "JEE Advanced",
     whoIsItFor: "For students tackling deep, multi-concept problems",
     summary:
       "Develop deeper conceptual understanding and analytical thinking to solve challenging Physics problems.",
@@ -273,8 +267,8 @@ export function CoursesSection() {
             id="courses-heading"
             className="mt-4 text-3xl font-extrabold tracking-tight text-black sm:text-4xl lg:text-[42px] lg:leading-[1.15]"
           >
-            Specialized Physics{" "}
-            <span className="bg-linear-to-r from-navy via-[#123D88] to-gold bg-clip-text text-transparent">
+            Specialized
+            <span className="bg-linear-to-r from-navy via-[#123D88] to-gold bg-clip-text text-transparent ml-1">
               Coaching Programs
             </span>
           </h2>
@@ -475,19 +469,17 @@ export function CoursesSection() {
                     </ul>
 
                     {/* Bottom Action Button */}
-                    <div className="mt-auto pt-6">
-                      <Link
+                    <div
+                      className="mt-auto pt-6"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <GoldCtaButton
                         href={program.href}
-                        onClick={(e) => e.stopPropagation()}
-                        className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-extrabold tracking-wide transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
-                          isDark
-                            ? "bg-gold text-black hover:bg-[#E7A922]"
-                            : "bg-navy text-white hover:bg-[#0D3270]"
-                        }`}
+                        variant={isDark ? "gold" : "outline"}
+                        className="min-h-12 w-full rounded-2xl px-5 py-3 text-sm font-extrabold tracking-wide"
                       >
-                        <span>{program.ctaLabel}</span>
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                      </Link>
+                        {program.ctaLabel}
+                      </GoldCtaButton>
                     </div>
                   </article>
                 </CornerAccentFrame>
