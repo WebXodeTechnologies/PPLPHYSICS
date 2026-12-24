@@ -13,12 +13,12 @@ import {
 } from "lucide-react";
 import {
   PRIMARY_NAVIGATION,
-  SERVICES_DROPDOWN_ITEMS,
-  type ServiceDropdownItem,
+  COURSES_DROPDOWN_ITEMS,
+  type CourseDropdownItem,
 } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 
-const COURSE_ICONS: Record<ServiceDropdownItem["id"], typeof Atom> = {
+const COURSE_ICONS: Record<CourseDropdownItem["id"], typeof Atom> = {
   "neet-physics": Atom,
   "jee-main-physics": Compass,
   "jee-advanced-physics": Award,
@@ -29,14 +29,14 @@ export function DesktopNav() {
   const [openForPath, setOpenForPath] = useState<string | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const servicesOpen = openForPath === pathname;
+  const coursesOpen = openForPath === pathname;
 
-  const setServicesOpen = (next: boolean) => {
+  const setCoursesOpen = (next: boolean) => {
     setOpenForPath(next ? pathname : null);
   };
 
   useEffect(() => {
-    if (!servicesOpen) return;
+    if (!coursesOpen) return;
 
     function handleOutsideClick(event: MouseEvent) {
       if (
@@ -59,7 +59,7 @@ export function DesktopNav() {
       document.removeEventListener("mousedown", handleOutsideClick);
       document.removeEventListener("keydown", handleEscape);
     };
-  }, [servicesOpen]);
+  }, [coursesOpen]);
 
   const isActiveRoute = (href: string): boolean => {
     if (!pathname) return false;
@@ -75,23 +75,23 @@ export function DesktopNav() {
       {PRIMARY_NAVIGATION.map((item) => {
         const active = isActiveRoute(item.href);
 
-        if (item.href === "/services") {
+        if (item.href === "/courses") {
           return (
             <div
               key={item.href}
               ref={dropdownRef}
               className="relative inline-flex items-center"
-              onMouseEnter={() => setServicesOpen(true)}
-              onMouseLeave={() => setServicesOpen(false)}
+              onMouseEnter={() => setCoursesOpen(true)}
+              onMouseLeave={() => setCoursesOpen(false)}
             >
               <Link
-                href="/services"
-                onClick={() => setServicesOpen(false)}
+                href="/courses"
+                onClick={() => setCoursesOpen(false)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "group relative inline-flex items-center rounded-lg py-2 pl-3.5 pr-1 text-[15px] font-semibold",
                   "transition-all duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.04] active:scale-[0.98]",
-                  active || servicesOpen
+                  active || coursesOpen
                     ? "text-navy"
                     : "text-navy-muted hover:text-navy",
                 )}
@@ -110,8 +110,8 @@ export function DesktopNav() {
 
               <button
                 type="button"
-                onClick={() => setServicesOpen(!servicesOpen)}
-                aria-expanded={servicesOpen}
+                onClick={() => setCoursesOpen(!coursesOpen)}
+                aria-expanded={coursesOpen}
                 aria-haspopup="menu"
                 aria-label="Toggle Physics courses menu"
                 className="inline-flex h-8 w-7 cursor-pointer items-center justify-center rounded-lg text-navy-muted transition-colors hover:bg-surface-soft hover:text-navy"
@@ -119,16 +119,16 @@ export function DesktopNav() {
                 <ChevronDown
                   className={cn(
                     "h-3.5 w-3.5 transition-transform duration-200 ease-out",
-                    servicesOpen || active
+                    coursesOpen || active
                       ? "text-gold"
                       : "text-navy-muted hover:text-gold",
-                    servicesOpen && "rotate-180 scale-110",
+                    coursesOpen && "rotate-180 scale-110",
                   )}
                   aria-hidden="true"
                 />
               </button>
 
-              {servicesOpen && (
+              {coursesOpen && (
                 <div
                   role="menu"
                   aria-label="Physics Courses"
@@ -152,14 +152,14 @@ export function DesktopNav() {
                       </div>
 
                       <div className="space-y-1">
-                        {SERVICES_DROPDOWN_ITEMS.map((course) => {
+                        {COURSES_DROPDOWN_ITEMS.map((course) => {
                           const Icon = COURSE_ICONS[course.id];
                           return (
                             <Link
                               key={course.id}
                               role="menuitem"
                               href={course.href}
-                              onClick={() => setServicesOpen(false)}
+                              onClick={() => setCoursesOpen(false)}
                               className="group flex items-start gap-3.5 rounded-xl border border-transparent p-3 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.01] hover:border-gold/55 hover:bg-surface-soft hover:shadow-xs"
                             >
                               <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gold/40 bg-gold-soft text-navy transition-all duration-200 group-hover:scale-105 group-hover:bg-navy group-hover:text-gold">
@@ -188,8 +188,8 @@ export function DesktopNav() {
                     {/* Dropdown Footer Bar */}
                     <div className="flex items-center justify-between border-t border-border-subtle bg-surface-soft px-5 py-3">
                       <Link
-                        href="/services#teaching-methodology"
-                        onClick={() => setServicesOpen(false)}
+                        href="/courses#teaching-methodology"
+                        onClick={() => setCoursesOpen(false)}
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-muted transition-all duration-150 hover:scale-[1.02] hover:text-navy"
                       >
                         <BookOpen
@@ -200,8 +200,8 @@ export function DesktopNav() {
                       </Link>
 
                       <Link
-                        href="/services"
-                        onClick={() => setServicesOpen(false)}
+                        href="/courses"
+                        onClick={() => setCoursesOpen(false)}
                         className="group/all inline-flex items-center gap-1 text-xs font-bold text-navy transition-all duration-150 hover:scale-[1.03] hover:text-gold-hover"
                       >
                         <span>View All Courses</span>

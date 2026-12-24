@@ -14,8 +14,8 @@ import {
 import {
   HEADER_CTA,
   PRIMARY_NAVIGATION,
-  SERVICES_DROPDOWN_ITEMS,
-  type ServiceDropdownItem,
+  COURSES_DROPDOWN_ITEMS,
+  type CourseDropdownItem,
 } from "@/config/navigation";
 import { SITE_CONFIG } from "@/config/site";
 import { BrandMark } from "@/components/common/BrandMark";
@@ -26,7 +26,7 @@ interface MobileMenuProps {
   onClose: () => void;
 }
 
-const COURSE_ICONS: Record<ServiceDropdownItem["id"], typeof Atom> = {
+const COURSE_ICONS: Record<CourseDropdownItem["id"], typeof Atom> = {
   "neet-physics": Atom,
   "jee-main-physics": Compass,
   "jee-advanced-physics": Award,
@@ -34,7 +34,7 @@ const COURSE_ICONS: Record<ServiceDropdownItem["id"], typeof Atom> = {
 
 export function MobileMenu({ onClose }: MobileMenuProps) {
   const pathname = usePathname();
-  const [servicesExpanded, setServicesExpanded] = useState(true);
+  const [coursesExpanded, setCoursesExpanded] = useState(true);
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -92,7 +92,7 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
           {PRIMARY_NAVIGATION.map((item) => {
             const active = isActiveRoute(item.href);
 
-            if (item.href === "/services") {
+            if (item.href === "/courses") {
               return (
                 <div
                   key={item.href}
@@ -105,7 +105,7 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
                 >
                   <div className="flex min-h-12 items-center justify-between pr-3">
                     <Link
-                      href="/services"
+                      href="/courses"
                       onClick={onClose}
                       aria-current={active ? "page" : undefined}
                       className={cn(
@@ -120,24 +120,24 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
 
                     <button
                       type="button"
-                      onClick={() => setServicesExpanded((prev) => !prev)}
-                      aria-expanded={servicesExpanded}
+                      onClick={() => setCoursesExpanded((prev) => !prev)}
+                      aria-expanded={coursesExpanded}
                       aria-label="Toggle Physics courses"
                       className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-gold/45 bg-linear-to-br from-[#FFF8E6] via-[#F7E5B4] to-[#E9C87B] text-navy shadow-2xs"
                     >
                       <ChevronDown
                         className={cn(
                           "h-4 w-4 text-navy transition-transform duration-200",
-                          servicesExpanded && "rotate-180",
+                          coursesExpanded && "rotate-180",
                         )}
                         aria-hidden="true"
                       />
                     </button>
                   </div>
 
-                  {servicesExpanded && (
+                  {coursesExpanded && (
                     <div className="space-y-1.5 border-t border-gold/20 bg-white px-3 py-3">
-                      {SERVICES_DROPDOWN_ITEMS.map((course) => {
+                      {COURSES_DROPDOWN_ITEMS.map((course) => {
                         const Icon = COURSE_ICONS[course.id];
                         return (
                           <Link
@@ -166,7 +166,7 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
 
                       <div className="border-t border-border-subtle pt-2">
                         <Link
-                          href="/services"
+                          href="/courses"
                           onClick={onClose}
                           className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-xs font-bold text-navy transition-colors hover:bg-surface-soft hover:text-gold-hover"
                         >
