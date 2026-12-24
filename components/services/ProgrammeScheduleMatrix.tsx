@@ -15,7 +15,7 @@ type TrackFilter = "all" | ProgramId;
 
 const FILTER_TABS: readonly { id: TrackFilter; label: string }[] = [
   { id: "all", label: "All Tracks" },
-  { id: "neet-physics", label: "NEET Physics" },
+  { id: "neet-physics", label: "NEET" },
   { id: "jee-main-physics", label: "JEE Main" },
   { id: "jee-advanced-physics", label: "JEE Advanced" },
 ];
@@ -23,14 +23,16 @@ const FILTER_TABS: readonly { id: TrackFilter; label: string }[] = [
 function ProgrammeStructure({ programme }: { programme: CourseProgramme }) {
   if (programme.phases && programme.phases.length > 0) {
     return (
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+      <div className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2">
         {programme.phases.map((phase) => (
           <div
             key={phase.label}
-            className="flex items-center justify-between gap-2 rounded-xl border border-navy/10 bg-[#FAF7EE] px-3 py-2 text-xs"
+            className="flex min-w-0 flex-col gap-0.5 rounded-xl border border-navy/10 bg-[#FAF7EE] px-3 py-2 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-2"
           >
-            <span className="font-bold text-navy">{phase.label}</span>
-            <span className="whitespace-nowrap font-extrabold text-[#8A5E00]">
+            <span className="min-w-0 font-bold text-navy wrap-break-word">
+              {phase.label}
+            </span>
+            <span className="shrink-0 font-extrabold text-[#8A5E00] sm:whitespace-nowrap">
               {phase.window}
             </span>
           </div>
@@ -40,17 +42,17 @@ function ProgrammeStructure({ programme }: { programme: CourseProgramme }) {
   }
 
   return (
-    <ul className="flex flex-wrap gap-2">
+    <ul className="flex min-w-0 flex-wrap gap-1.5 sm:gap-2">
       {programme.highlights?.map((item) => (
         <li
           key={item}
-          className="inline-flex items-center gap-1.5 rounded-full border border-navy/12 bg-[#FAF7EE] px-3 py-1 text-xs font-bold text-navy"
+          className="inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-full border border-navy/12 bg-[#FAF7EE] px-2.5 py-1 text-xs font-bold text-navy"
         >
           <CheckCircle2
             className="h-3.5 w-3.5 shrink-0 text-[#8A5E00]"
             aria-hidden="true"
           />
-          <span>{item}</span>
+          <span className="wrap-break-word">{item}</span>
         </li>
       ))}
     </ul>
@@ -157,7 +159,6 @@ export function ProgrammeScheduleMatrix({
               <div className="col-span-4">Programme</div>
               <div className="col-span-2">Duration</div>
               <div className="col-span-5">Course Structure</div>
-              <div className="col-span-1 text-right">Action</div>
             </div>
 
             <div className="divide-y divide-navy/10">
@@ -193,16 +194,6 @@ export function ProgrammeScheduleMatrix({
 
                   <div className="col-span-5 min-w-0">
                     <ProgrammeStructure programme={programme} />
-                  </div>
-
-                  <div className="col-span-1 flex justify-end">
-                    <Link
-                      href={programme.enquireHref}
-                      className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-navy transition-colors hover:bg-[#FFF9EB] hover:text-[#8A5E00]"
-                    >
-                      <span>Enquire</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
                   </div>
                 </div>
               ))}
