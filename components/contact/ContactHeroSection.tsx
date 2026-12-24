@@ -1,17 +1,11 @@
-import {
-  ArrowDownRight,
-  Clock,
-  Mail,
-  MapPin,
-  Phone,
-  Sparkles,
-} from "lucide-react";
+import { Clock, Mail, MapPin, Phone, Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import {
   CONTACT_HERO_COPY,
   CONTACT_INFO_ITEMS,
   type ContactInfoItem,
 } from "./contact-content";
+import { GoldCtaButton } from "../ui/GoldCtaButton";
 
 function InfoIcon({ id }: { id: ContactInfoItem["id"] }) {
   switch (id) {
@@ -66,13 +60,9 @@ export function ContactHeroSection() {
             </div>
 
             <div className="shrink-0">
-              <a
-                href="#send-enquiry"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-navy px-6 py-3 text-sm font-extrabold text-gold shadow-sm transition-[background-color,transform] duration-150 hover:-translate-y-0.5 hover:bg-[#0D3270]"
-              >
-                <span>Send an Enquiry</span>
-                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              <GoldCtaButton href="#send-enquiry" className="w-full sm:w-auto">
+                Send an Enquiry
+              </GoldCtaButton>
             </div>
           </div>
 

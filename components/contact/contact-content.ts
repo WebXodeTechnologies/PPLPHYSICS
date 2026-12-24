@@ -10,13 +10,12 @@ export interface ContactInfoItem {
 }
 
 export const CONTACT_HERO_COPY = {
-  curiosityBadge: "Just a Curiosity",
-  headline: "Are You Ready to Crack Your Career?",
-  subheadline: "Why Wait? Connect with Us Now.",
+  curiosityBadge: "Start Your Journey",
+  headline: "From Concepts to Ranks.",
+  subheadline: "Connect with Us Now!",
   description:
-    "Looking for expert Physics coaching for NEET, JEE Main, or JEE Advanced? Connect with PPL Physics to explore our courses, first-principles teaching methods, and online or offline learning options.",
-  closingLine:
-    "We're here to help you choose the right learning program for your academic goals.",
+    "Explore structured Physics coaching for NEET, JEE Main, and JEE Advanced designed for clarity, speed, and exam confidence.",
+  closingLine: "One conversation can put your preparation on the right track.",
 } as const;
 
 export const CONTACT_INFO_ITEMS: readonly ContactInfoItem[] = [
@@ -42,9 +41,9 @@ export const CONTACT_INFO_ITEMS: readonly ContactInfoItem[] = [
   },
   {
     id: "hours",
-    label: "Working Hours",
-    value: "Mon – Sat · 9:00 AM – 8:00 PM",
-    note: "Student & parent support desk",
+    label: "Support & Timings",
+    value: "Flexible Batch Hours",
+    note: "Contact us for NEET & JEE schedules",
   },
 ] as const;
 

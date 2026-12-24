@@ -238,32 +238,32 @@ export function WorldDotMapAnimation() {
 
       {/* Bottom Live Highlights */}
       <div className="relative z-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-white/12 bg-white/6 p-3.5">
+        <div className="rounded-2xl border border-white/12 bg-white/6 p-3.5 transition-colors hover:border-gold/40">
           <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#F6C852]">
             <Radio className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>NEET Physics</span>
+            <span>NEET</span>
           </div>
-          <p className="mt-1 text-xs font-semibold text-white/85">
-            NCERT Clarity &amp; Speed Mastery
+          <p className="mt-1 text-xs font-semibold text-white/90">
+            Master Speed &amp; Accuracy
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/12 bg-white/6 p-3.5">
+        <div className="rounded-2xl border border-white/12 bg-white/6 p-3.5 transition-colors hover:border-gold/40">
           <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#F6C852]">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>JEE Main &amp; Adv</span>
+            <span>JEE Main</span>
           </div>
-          <p className="mt-1 text-xs font-semibold text-white/85">
-            First-Principles Problem Solving
+          <p className="mt-1 text-xs font-semibold text-white/90">
+            Think Deep. Rank High.
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/12 bg-white/6 p-3.5">
+        <div className="rounded-2xl border border-white/12 bg-white/6 p-3.5 transition-colors hover:border-gold/40">
           <div className="text-xs font-extrabold text-[#F6C852]">
-            24-Hour Callback
+            Quick Support
           </div>
-          <p className="mt-1 text-xs font-semibold text-white/85">
-            Direct Guidance from Our Team
+          <p className="mt-1 text-xs font-semibold text-white/90">
+            Connect with Us
           </p>
         </div>
       </div>
