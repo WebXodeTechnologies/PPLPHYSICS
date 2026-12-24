@@ -56,37 +56,25 @@ export function Footer() {
   const regionsLabel = SITE_CONFIG.serviceRegions.join(" • ");
 
   return (
-    <footer className="relative mt-20 bg-navy text-white">
-      {/* Top Metallic Gold Accent Line */}
-      <div
-        aria-hidden="true"
-        className="h-1 w-full bg-linear-to-r from-navy via-gold to-navy"
-      />
-
-      {/* Ambient Radial Gold & Navy Depth */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden bg-[radial-gradient(circle_at_15%_10%,rgba(217,154,24,0.14),transparent_42%),radial-gradient(circle_at_88%_85%,rgba(217,154,24,0.12),transparent_45%)]"
-      />
-
+    <footer className="relative bg-navy text-white">
       <Container className="relative">
         {/* CLS-Safe Pre-Footer Admissions Card */}
-        <div className="-mt-10 mb-6 rounded-3xl border border-gold/55 bg-linear-to-br from-[#0A295C] via-navy to-[#041430] p-6 shadow-[0_28px_64px_-16px_rgba(4,20,48,0.65)] sm:p-9 lg:p-11">
-          <div className="flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-center">
-            <div className="max-w-2xl">
+        <div className="-mt-10 mb-8 rounded-3xl border border-gold/55 bg-linear-to-br from-[#0A295C] via-navy to-[#041430] p-6 shadow-[0_28px_64px_-16px_rgba(4,20,48,0.65)] sm:p-9 lg:p-11">
+          <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center lg:gap-10">
+            <div className="max-w-xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-gold">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>January 2027 Admissions Open</span>
               </div>
 
-              <h2 className="mt-3.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-[34px] lg:leading-[1.18]">
+              <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-[34px] lg:leading-[1.18]">
                 Ready to Master Physics{" "}
                 <span className="bg-linear-to-r from-[#FFF3C4] via-[#F3C64F] to-[#D99A18] bg-clip-text text-transparent">
                   From Concepts to Ranks?
                 </span>
               </h2>
 
-              <p className="mt-2.5 text-sm leading-relaxed text-white/80 sm:text-base">
+              <p className="mt-3 text-sm leading-[1.7] text-white/80 sm:text-base">
                 Personal 1:1 Physics checkup &amp; NEET/JEE study plan session
                 with{" "}
                 <span className="font-semibold text-white">
@@ -323,53 +311,23 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright, Clickable Legal Links & Centered Developer Credit */}
-        <div className="flex flex-col items-center gap-4 border-t border-white/10 pb-8 pt-6 text-xs text-white/65">
-          <div className="flex w-full flex-col items-center justify-between gap-3 sm:flex-row">
-            <p className="transition-colors duration-200 hover:text-white/90">
-              &copy; 2026{" "}
-              <span className="font-semibold text-white/85">
-                {SITE_CONFIG.name}
-              </span>
-              . All rights reserved.
-            </p>
+        <div className="grid grid-cols-1 items-center gap-3 border-t border-white/10 pb-8 pt-6 text-xs text-white/65 md:grid-cols-3">
+          <p className="whitespace-nowrap text-center transition-colors duration-200 hover:text-white/90 md:text-left">
+            &copy; 2026{" "}
+            <span className="font-semibold text-white/85">
+              {SITE_CONFIG.name}
+            </span>
+            . All rights reserved.
+          </p>
 
-            <nav
-              aria-label="Legal navigation"
-              className="flex flex-wrap items-center justify-center gap-6"
-            >
-              <Link
-                href="/privacy-policy"
-                className="group relative inline-flex cursor-pointer items-center py-1 font-medium text-white/75 transition-colors duration-200 hover:text-gold"
-              >
-                <span>Privacy Policy</span>
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gold transition-transform duration-300 ease-out group-hover:scale-x-100"
-                />
-              </Link>
-
-              <Link
-                href="/terms-of-service"
-                className="group relative inline-flex cursor-pointer items-center py-1 font-medium text-white/75 transition-colors duration-200 hover:text-gold"
-              >
-                <span>Terms of Service</span>
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gold transition-transform duration-300 ease-out group-hover:scale-x-100"
-                />
-              </Link>
-            </nav>
-          </div>
-
-          {/* Centered Developer Attribution Link */}
-          <div className="pt-1 text-center">
+          <div className="flex items-center justify-center">
             <a
               href="https://www.webxode.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex cursor-pointer items-center gap-1.5 py-1 text-white/75 transition-colors duration-200 hover:text-white"
+              className="group inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap py-1 text-white/75 transition-colors duration-200 hover:text-white"
             >
-              <span>Developed with</span>
+              <span>Designed &amp; developed with</span>
               <motion.span
                 aria-label="love"
                 whileHover={{ scale: 1.3 }}
@@ -380,7 +338,7 @@ export function Footer() {
               </motion.span>
               <span>by</span>
               <span className="relative font-semibold tracking-wide text-white/90 transition-all duration-300 group-hover:bg-linear-to-r group-hover:from-[#FFF3C4] group-hover:via-[#F3C64F] group-hover:to-[#D99A18] group-hover:bg-clip-text group-hover:text-transparent">
-                {SITE_CONFIG.developerName}
+                Webxode Technologies
                 <span
                   aria-hidden="true"
                   className="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 bg-linear-to-r from-[#FFF3C4] via-[#F3C64F] to-[#D99A18] transition-transform duration-300 ease-out group-hover:scale-x-100"
@@ -388,6 +346,33 @@ export function Footer() {
               </span>
             </a>
           </div>
+
+          <nav
+            aria-label="Legal navigation"
+            className="flex items-center justify-center gap-6 whitespace-nowrap md:justify-end"
+          >
+            <Link
+              href="/privacy-policy"
+              className="group relative inline-flex cursor-pointer items-center py-1 font-medium text-white/75 transition-colors duration-200 hover:text-gold"
+            >
+              <span>Privacy Policy</span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gold transition-transform duration-300 ease-out group-hover:scale-x-100"
+              />
+            </Link>
+
+            <Link
+              href="/terms-of-service"
+              className="group relative inline-flex cursor-pointer items-center py-1 font-medium text-white/75 transition-colors duration-200 hover:text-gold"
+            >
+              <span>Terms of Service</span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gold transition-transform duration-300 ease-out group-hover:scale-x-100"
+              />
+            </Link>
+          </nav>
         </div>
       </Container>
     </footer>
