@@ -337,7 +337,7 @@ export const COACHING_PROGRAMS: readonly CoachingProgram[] = [
       },
       {
         categoryId: "class-12-passed",
-        categoryLabel: "12",
+        categoryLabel: "Class 12",
         approach:
           "Covers the entire Class 11 & 12 NEET Physics syllabus systematically with daily timed numerical practice.",
         deliverable: "Full-syllabus NCERT + NEET PYQ mastery",
@@ -395,7 +395,7 @@ export const COACHING_PROGRAMS: readonly CoachingProgram[] = [
       },
       {
         categoryId: "class-12-passed",
-        categoryLabel: "12",
+        categoryLabel: "Class 12",
         approach:
           "Unifies Class 11 & 12 syllabus with high-speed calculation techniques and NTA shift-wise PYQs.",
         deliverable: "Complete syllabus coverage + timed CBT practice",
@@ -455,7 +455,7 @@ export const COACHING_PROGRAMS: readonly CoachingProgram[] = [
       },
       {
         categoryId: "class-12-passed",
-        categoryLabel: "12",
+        categoryLabel: "Class 12",
         approach:
           "Bridges JEE Main speed with deep multi-chapter synthesis across Mechanics, Electrodynamics, Optics & Modern Physics.",
         deliverable: "Full Advanced pattern drills + IIT-JEE PYQ analysis",

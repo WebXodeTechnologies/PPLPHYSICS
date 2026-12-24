@@ -29,8 +29,8 @@ export default function CoursesPage() {
     <div className="bg-white text-navy">
       <JsonLd data={buildServicesJsonLd(SITE_CONFIG.url)} />
       <ServicesHeroAndCategories />
-      {/* <ProgrammeScheduleMatrix /> */}
-      {/* <ProgramsAndMethodologySection /> */}
+      <ProgrammeScheduleMatrix />
+      <ProgramsAndMethodologySection />
     </div>
   );
 }
