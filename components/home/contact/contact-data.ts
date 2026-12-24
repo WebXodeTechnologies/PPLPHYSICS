@@ -28,10 +28,10 @@ export const INITIAL_FORM_STATE: ContactFormState = {
 };
 
 export const EXAM_OPTIONS = [
-  "NEET Physics",
-  "JEE Main Physics",
-  "JEE Advanced Physics",
-  "Class 11 / 12 Foundation",
+  "NEET",
+  "JEE Main",
+  "JEE Advanced",
+  "Repeaters",
 ] as const;
 
 export const MODE_OPTIONS = [

@@ -26,7 +26,7 @@ export const PRIMARY_NAVIGATION: NavItem[] = [
 export const SERVICES_DROPDOWN_ITEMS: ServiceDropdownItem[] = [
   {
     id: "neet-physics",
-    label: "NEET Physics",
+    label: "NEET",
     badge: "Medical Entrance",
     description:
       "NCERT-aligned conceptual clarity, formula mastery, and speed-accuracy practice.",
@@ -34,7 +34,7 @@ export const SERVICES_DROPDOWN_ITEMS: ServiceDropdownItem[] = [
   },
   {
     id: "jee-main-physics",
-    label: "JEE Main Physics",
+    label: "JEE Main",
     badge: "Engineering Entrance",
     description:
       "Structured problem-solving across mechanics, electromagnetism, and modern physics.",
@@ -42,7 +42,7 @@ export const SERVICES_DROPDOWN_ITEMS: ServiceDropdownItem[] = [
   },
   {
     id: "jee-advanced-physics",
-    label: "JEE Advanced Physics",
+    label: "JEE Advanced",
     badge: "High-Rigour Track",
     description:
       "Multi-concept analytical reasoning, first-principles derivations, and rank-level drills.",

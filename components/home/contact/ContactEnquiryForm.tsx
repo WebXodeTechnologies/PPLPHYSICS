@@ -144,7 +144,7 @@ export function ContactEnquiryForm() {
                     htmlFor="contact-phone"
                     className="block text-xs font-extrabold uppercase tracking-wider text-black"
                   >
-                    Phone / WhatsApp Number{" "}
+                    Phone / WhatsApp Number
                     <span className="text-[#8A5E00]">*</span>
                   </label>
                   <input
