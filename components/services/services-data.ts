@@ -43,6 +43,25 @@ export interface ProgramStagePlan {
   readonly deliverable: string;
 }
 
+export interface ProgrammePhase {
+  readonly label: string;
+  readonly window: string;
+}
+
+export interface CourseProgramme {
+  readonly id: string;
+  readonly programId: ProgramId;
+  readonly trackLabel: string;
+  readonly number: string;
+  readonly name: string;
+  readonly audienceBadge: string;
+  readonly duration: string;
+  readonly durationNote?: string;
+  readonly phases?: readonly ProgrammePhase[];
+  readonly highlights?: readonly string[];
+  readonly enquireHref: string;
+}
+
 export interface CoachingProgram {
   readonly id: ProgramId;
   readonly number: string;
@@ -73,12 +92,105 @@ export interface MethodologyStage {
   readonly icon: LucideIcon;
 }
 
+export const COURSE_MOTTO = {
+  heading: "PPL Physics – From Concepts to Ranks",
+  tagline: "Strong Concepts. Systematic Practice. Academic Excellence.",
+} as const;
+
+export const COURSE_PROGRAMMES: readonly CourseProgramme[] = [
+  {
+    id: "neet-two-year-integrated",
+    programId: "neet-physics",
+    trackLabel: "NEET Physics",
+    number: "01",
+    name: "Two-Year Integrated Programme",
+    audienceBadge: "Entering Class 11",
+    duration: "June 5 – January 30",
+    durationNote: "2 Years",
+    phases: [
+      { label: "Class 11", window: "June 5 – Jan 30" },
+      { label: "Class 12", window: "Feb 1 – Sep 30" },
+      { label: "Class 11 Revision", window: "Oct – Nov" },
+      { label: "Class 12 Revision", window: "Dec – Jan" },
+    ],
+    enquireHref: "/contact?program=neet-physics&batch=two-year-integrated",
+  },
+  {
+    id: "neet-one-year-repeaters",
+    programId: "neet-physics",
+    trackLabel: "NEET Physics",
+    number: "02",
+    name: "One-Year Long-Term Programme (Repeaters)",
+    audienceBadge: "Repeaters / 12 Passed-Out",
+    duration: "June 5 – March 10",
+    durationNote: "1 Year",
+    phases: [
+      { label: "Complete Syllabus", window: "June 5 – Dec 25" },
+      { label: "Comprehensive Revision", window: "Dec 26 – Mar 10" },
+    ],
+    enquireHref: "/contact?program=neet-physics&batch=one-year-long-term",
+  },
+  {
+    id: "neet-45-day-crash",
+    programId: "neet-physics",
+    trackLabel: "NEET Physics",
+    number: "03",
+    name: "45-Day Crash Course",
+    audienceBadge: "After CBSE Board Exams",
+    duration: "45 Days",
+    durationNote: "After CBSE Board Exams",
+    highlights: [
+      "Rapid revision",
+      "Important concepts",
+      "NEET MCQs",
+      "Previous-year questions",
+      "Mock tests",
+    ],
+    enquireHref: "/contact?program=neet-physics&batch=45-day-crash-course",
+  },
+  {
+    id: "jee-main-two-year-integrated",
+    programId: "jee-main-physics",
+    trackLabel: "JEE Main Physics",
+    number: "01",
+    name: "Two-Year Integrated Programme",
+    audienceBadge: "Entering Class 11",
+    duration: "June 5 – January 30",
+    durationNote: "2 Years",
+    phases: [
+      { label: "Class 11", window: "June 5 – Jan 30" },
+      { label: "Class 12", window: "Feb 1 – Sep 30" },
+      { label: "Class 11 Revision", window: "Oct – Nov" },
+      { label: "Class 12 Revision", window: "Dec – Jan" },
+    ],
+    enquireHref: "/contact?program=jee-main-physics&batch=two-year-integrated",
+  },
+  {
+    id: "jee-advanced-two-year-integrated",
+    programId: "jee-advanced-physics",
+    trackLabel: "JEE Advanced Physics",
+    number: "01",
+    name: "Two-Year Integrated Programme",
+    audienceBadge: "Entering Class 11",
+    duration: "June 5 – January 30",
+    durationNote: "2 Years",
+    highlights: [
+      "Class 11 & 12 complete syllabus",
+      "Advanced conceptual applications",
+      "Challenging problem-solving",
+      "Dedicated revision",
+    ],
+    enquireHref:
+      "/contact?program=jee-advanced-physics&batch=two-year-integrated",
+  },
+] as const;
+
 export const STUDENT_CATEGORIES: readonly StudentCategoryProfile[] = [
   {
     id: "class-11-12",
     number: "01",
-    label: "Class 11–12 Students",
-    shortLabel: "11–12 Students",
+    label: "Class 11 th",
+    shortLabel: "Class 11 th",
     badge: "School + Entrance Sync",
     tagline: "Build concepts from first principles alongside school & boards.",
     idealFor:
@@ -93,17 +205,17 @@ export const STUDENT_CATEGORIES: readonly StudentCategoryProfile[] = [
     recommendedTracks: [
       {
         programId: "neet-physics",
-        title: "NEET Physics (11–12)",
+        title: "NEET (Class 11–12 & Repeaters)",
         note: "NCERT theory + speed-accuracy numericals",
       },
       {
         programId: "jee-main-physics",
-        title: "JEE Main Physics (11–12)",
+        title: "JEE Main (Class 11–12)",
         note: "Formula application + MCQ & numerical drills",
       },
       {
         programId: "jee-advanced-physics",
-        title: "JEE Advanced Physics (11–12)",
+        title: "JEE Advanced (Class 11–12)",
         note: "Deep multi-concept reasoning built progressively",
       },
     ],
@@ -112,8 +224,8 @@ export const STUDENT_CATEGORIES: readonly StudentCategoryProfile[] = [
   {
     id: "class-12-passed",
     number: "02",
-    label: "12 Passed-Out Students",
-    shortLabel: "12 Passed-Out",
+    label: "Class 12 th",
+    shortLabel: "Class 12 th",
     badge: "Dedicated Full-Year Prep",
     tagline:
       "Focused entrance preparation with complete Class 11 & 12 syllabus coverage.",
@@ -189,7 +301,7 @@ export const COACHING_PROGRAMS: readonly CoachingProgram[] = [
     number: "01",
     badge: "Medical Entrance",
     examTag: "NEET UG Physics · 45 MCQs (180 Marks)",
-    title: "NEET Physics",
+    title: "NEET",
     headline: "Build Accuracy. Improve Problem-Solving. Achieve Excellence.",
     description:
       "Develop conceptual clarity and learn to solve NEET-level Physics questions accurately and efficiently.",
@@ -217,7 +329,7 @@ export const COACHING_PROGRAMS: readonly CoachingProgram[] = [
     stagePlans: [
       {
         categoryId: "class-11-12",
-        categoryLabel: "Class 11–12",
+        categoryLabel: "Class 11",
         approach:
           "Builds NCERT concepts and core numerical confidence alongside Class 11 & 12 school studies.",
         deliverable:
@@ -225,7 +337,7 @@ export const COACHING_PROGRAMS: readonly CoachingProgram[] = [
       },
       {
         categoryId: "class-12-passed",
-        categoryLabel: "12 Passed-Out",
+        categoryLabel: "12",
         approach:
           "Covers the entire Class 11 & 12 NEET Physics syllabus systematically with daily timed numerical practice.",
         deliverable: "Full-syllabus NCERT + NEET PYQ mastery",
@@ -238,7 +350,7 @@ export const COACHING_PROGRAMS: readonly CoachingProgram[] = [
         deliverable: "Error-log diagnostics + high-accuracy mock drills",
       },
     ],
-    detailHref: "/services/neet-physics",
+    detailHref: "/courses/neet-physics",
     ctaLabel: "Enquire for NEET Physics",
     ctaHref: "/contact?program=neet-physics",
     icon: Flame,
@@ -248,7 +360,7 @@ export const COACHING_PROGRAMS: readonly CoachingProgram[] = [
     number: "02",
     badge: "Engineering Entrance",
     examTag: "NTA JEE Main Physics · CBT Format",
-    title: "JEE Main Physics",
+    title: "JEE Main",
     headline: "Develop Speed, Accuracy and Conceptual Strength.",
     description:
       "Build strong fundamentals and improve numerical problem-solving techniques for JEE Main.",
@@ -276,14 +388,14 @@ export const COACHING_PROGRAMS: readonly CoachingProgram[] = [
     stagePlans: [
       {
         categoryId: "class-11-12",
-        categoryLabel: "Class 11–12",
+        categoryLabel: "Class 11",
         approach:
           "Connects Class 11 & 12 theory directly to JEE Main MCQ and numerical-value problem patterns.",
         deliverable: "Progressive level-wise sheets + chapter tests",
       },
       {
         categoryId: "class-12-passed",
-        categoryLabel: "12 Passed-Out",
+        categoryLabel: "12",
         approach:
           "Unifies Class 11 & 12 syllabus with high-speed calculation techniques and NTA shift-wise PYQs.",
         deliverable: "Complete syllabus coverage + timed CBT practice",
@@ -296,7 +408,7 @@ export const COACHING_PROGRAMS: readonly CoachingProgram[] = [
         deliverable: "High-yield revision modules + rank-improvement tests",
       },
     ],
-    detailHref: "/services/jee-main-physics",
+    detailHref: "/courses/jee-main-physics",
     ctaLabel: "Enquire for JEE Main Physics",
     ctaHref: "/contact?program=jee-main-physics",
     icon: Atom,
@@ -306,7 +418,7 @@ export const COACHING_PROGRAMS: readonly CoachingProgram[] = [
     number: "03",
     badge: "High-Rigour IIT Track",
     examTag: "IIT-JEE Advanced Physics · Paper 1 & 2",
-    title: "JEE Advanced Physics",
+    title: "JEE Advanced",
     headline: "Go Beyond Formulas. Develop Deeper Physics Understanding.",
     description:
       "Develop the analytical ability required to solve challenging and multi-concept problems.",
@@ -336,14 +448,14 @@ export const COACHING_PROGRAMS: readonly CoachingProgram[] = [
     stagePlans: [
       {
         categoryId: "class-11-12",
-        categoryLabel: "Class 11–12",
+        categoryLabel: "Class 11",
         approach:
           "Trains first-principles derivations and free-body/field visualization before introducing Advanced multi-concept sets.",
         deliverable: "Illustrative derivations + Advanced graded problems",
       },
       {
         categoryId: "class-12-passed",
-        categoryLabel: "12 Passed-Out",
+        categoryLabel: "12",
         approach:
           "Bridges JEE Main speed with deep multi-chapter synthesis across Mechanics, Electrodynamics, Optics & Modern Physics.",
         deliverable: "Full Advanced pattern drills + IIT-JEE PYQ analysis",
@@ -356,7 +468,7 @@ export const COACHING_PROGRAMS: readonly CoachingProgram[] = [
         deliverable: "Multi-concept rank-booster sets + Advanced test reviews",
       },
     ],
-    detailHref: "/services/jee-advanced-physics",
+    detailHref: "/courses/jee-advanced-physics",
     ctaLabel: "Enquire for JEE Advanced Physics",
     ctaHref: "/contact?program=jee-advanced-physics",
     icon: Trophy,
@@ -430,8 +542,8 @@ export function buildServicesJsonLd(siteUrl: string) {
         {
           "@type": "ListItem",
           position: 2,
-          name: "Services",
-          item: `${siteUrl}/services`,
+          name: "Courses",
+          item: `${siteUrl}/courses`,
         },
       ],
     },

@@ -24,11 +24,13 @@ import { GoldCtaButton } from "@/components/ui/GoldCtaButton";
 import { CornerAccentFrame } from "@/components/motion/CornerAccentFrame";
 import {
   COACHING_PROGRAMS,
+  COURSE_MOTTO,
   TEACHING_METHODOLOGY_STAGES,
   type CoachingProgram,
   type ProgramId,
   type StudentCategoryId,
 } from "./services-data";
+import { ProgrammeScheduleMatrix } from "./ProgrammeScheduleMatrix";
 import type { ProgramDeepDive } from "./program-detail-data";
 
 const PROGRAM_ICONS: Record<ProgramId, typeof Flame> = {
@@ -58,6 +60,12 @@ export function ProgramDetailView({
     (item) => item.id !== program.id,
   );
 
+  // Guard removed /practice links until a dedicated practice route exists
+  const guidanceHref =
+    deepDive.practicePrompt.href === "/practice"
+      ? `/contact?program=${program.id}&topic=diagnostic`
+      : deepDive.practicePrompt.href;
+
   return (
     <div className="bg-white text-navy">
       {/* SECTION 01: TRACK HERO & EXAM SNAPSHOT */}
@@ -78,11 +86,11 @@ export function ProgramDetailView({
               className="flex flex-wrap items-center gap-2 text-xs font-bold text-navy/75"
             >
               <Link
-                href="/services"
+                href="/courses"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-navy/15 bg-white px-3 py-1.5 text-navy transition-colors hover:border-gold hover:bg-[#FFF9EB]"
               >
                 <ArrowLeft className="h-3.5 w-3.5 text-[#8A5E00]" />
-                <span>All Coaching Programs</span>
+                <span>All Courses</span>
               </Link>
               <span aria-hidden="true">/</span>
               <span className="text-[#8A5E00]">{program.title}</span>
@@ -122,14 +130,14 @@ export function ProgramDetailView({
                   </GoldCtaButton>
 
                   <Link
-                    href={deepDive.practicePrompt.href}
+                    href={guidanceHref}
                     className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-navy/20 bg-white px-5 py-2.5 text-xs font-extrabold text-navy transition-[border-color,background-color,transform] duration-150 hover:-translate-y-0.5 hover:border-gold hover:bg-[#FFF9EB] sm:text-sm"
                   >
                     <ClipboardCheck
                       className="h-4 w-4 text-[#8A5E00]"
                       aria-hidden="true"
                     />
-                    <span>Try Practice Questions</span>
+                    <span>Book Diagnostic Session</span>
                   </Link>
                 </div>
               </div>
@@ -206,7 +214,7 @@ export function ProgramDetailView({
       {/* SECTION 02: THREE STUDENT STAGE ROADMAPS */}
       <section
         aria-labelledby="stage-roadmap-heading"
-        className=" border-navy/10 bg-white py-14 sm:py-18"
+        className="border-navy/10 bg-white py-14 sm:py-18"
       >
         <Container>
           <div className="mx-auto max-w-6xl">
@@ -316,10 +324,17 @@ export function ProgramDetailView({
         </Container>
       </section>
 
+      {/* SECTION 02B: TRACK-SPECIFIC BATCH SCHEDULE */}
+      <ProgrammeScheduleMatrix
+        trackFilter={program.id}
+        hideTabs
+        showMotto={false}
+      />
+
       {/* SECTION 03: PROGRAM PILLARS, QUESTION FORMATS & SYLLABUS UNITS */}
       <section
         aria-labelledby="syllabus-pillars-heading"
-        className=" border-navy/10 bg-[#FAF7EE]/65 py-14 sm:py-18"
+        className="border-navy/10 bg-[#FAF7EE]/65 py-14 sm:py-18"
       >
         <Container>
           <div className="mx-auto max-w-6xl space-y-10">
@@ -504,14 +519,25 @@ export function ProgramDetailView({
                   </div>
 
                   <Link
-                    href={deepDive.practicePrompt.href}
+                    href={guidanceHref}
                     className="mt-4 inline-flex min-h-9 items-center justify-center gap-1.5 rounded-xl bg-gold px-3.5 py-2 text-xs font-extrabold text-navy transition-colors hover:bg-[#E7A922]"
                   >
-                    <span>Start Practice</span>
+                    <span>Book Session</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </li>
               </ol>
+            </div>
+
+            {/* Motto Banner */}
+            <div className="rounded-3xl border border-gold/65 bg-linear-to-r from-navy via-[#0A295E] to-navy px-6 py-6 text-center text-white shadow-sm sm:px-10">
+              <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-gold">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{COURSE_MOTTO.heading}</span>
+              </div>
+              <p className="mt-1.5 text-lg font-black tracking-tight text-white sm:text-xl">
+                {COURSE_MOTTO.tagline}
+              </p>
             </div>
 
             {/* Sibling Tracks Switcher */}
@@ -521,10 +547,10 @@ export function ProgramDetailView({
                   Explore Other Physics Programs
                 </h3>
                 <Link
-                  href="/services"
+                  href="/courses"
                   className="text-xs font-extrabold text-[#8A5E00] hover:underline sm:text-sm"
                 >
-                  Back to All Programs Overview →
+                  Back to All Courses Overview →
                 </Link>
               </div>
 
@@ -532,7 +558,7 @@ export function ProgramDetailView({
                 {siblingPrograms.map((sibling) => (
                   <Link
                     key={sibling.id}
-                    href={sibling.detailHref}
+                    href={`/courses/${sibling.id}`}
                     className="group flex items-center justify-between gap-4 rounded-2xl border border-navy/15 bg-[#FAF7EE] p-5 transition-[border-color,background-color,transform] duration-150 hover:-translate-y-0.5 hover:border-gold hover:bg-[#FFF9EB]"
                   >
                     <div>

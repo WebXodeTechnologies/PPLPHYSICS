@@ -54,8 +54,8 @@ export function ServicesHeroAndCategories() {
               id="services-hero-heading"
               className="mt-5 text-3xl font-black tracking-tight text-navy sm:text-5xl lg:text-[52px] lg:leading-[1.12]"
             >
-              Specialised Physics Preparation for{" "}
-              <span className="bg-linear-to-r from-navy via-[#123D88] to-gold bg-clip-text text-transparent">
+              Specialised Physics Preparation
+              <span className="bg-linear-to-r from-navy via-[#123D88] to-gold bg-clip-text text-transparent ml-1">
                 NEET and IIT-JEE
               </span>
             </h1>
@@ -64,7 +64,7 @@ export function ServicesHeroAndCategories() {
               PPL Physics offers focused coaching programs for students
               preparing for NEET, JEE Main and JEE Advanced. Our approach
               combines conceptual understanding, systematic syllabus coverage
-              and progressive problem-solving.
+              and problem solving.
             </p>
 
             {/* Quick Track Jump Pills with Sequential Sweep */}
@@ -269,21 +269,25 @@ export function ServicesHeroAndCategories() {
             </ul>
 
             {/* Live Stage Guidance Strip */}
-            <div className="relative mt-6 overflow-hidden rounded-2xl border border-gold/75 bg-white p-5 shadow-2xs sm:p-6">
+            <div className="relative mt-6 overflow-hidden rounded-3xl border border-gold/65 bg-linear-to-br from-white via-[#FFFDF7] to-[#FAF7EE] p-5 shadow-[0_12px_32px_-12px_rgba(6,30,70,0.12)] sm:p-7">
+              {/* Top Accent Bar */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-linear-to-b from-navy via-gold to-[#8A5E00]"
+                className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-linear-to-r from-navy via-gold to-[#8A5E00]"
               />
-              <div className="flex flex-col gap-4 pl-2 lg:flex-row lg:items-center lg:justify-between">
+
+              {/* Header Row: Active Stage + CTA */}
+              <div className="flex flex-col gap-4 border-b border-navy/10 pb-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
-                  <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.15em] text-[#8A5E00]">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-[#FFF9EB] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#8A5E00]">
                     <Radio
                       className="h-3.5 w-3.5 text-[#8A5E00]"
                       aria-hidden="true"
                     />
-                    <span>Active Stage Guide: {activeCategory.label}</span>
+                    <span>Active Stage Guide</span>
                   </div>
-                  <p className="mt-1 text-xs font-medium leading-relaxed text-navy/85 sm:text-sm">
+
+                  <p className="mt-4 max-w-2xl text-xs font-medium leading-relaxed text-navy/80 sm:text-sm">
                     <strong className="font-extrabold text-navy">
                       Study Pacing:{" "}
                     </strong>
@@ -291,24 +295,47 @@ export function ServicesHeroAndCategories() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="shrink-0">
+                  <GoldCtaButton href="/contact" className="w-full sm:w-auto">
+                    Book Counselling
+                  </GoldCtaButton>
+                </div>
+              </div>
+
+              {/* Recommended Tracks Grid */}
+              <div className="mt-5">
+                <p className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.15em] text-navy/65">
+                  Recommended Tracks for This Stage
+                </p>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   {activeCategory.recommendedTracks.map((track) => (
                     <Link
                       key={track.programId}
-                      href={`/services/${track.programId}`}
-                      className="group/rec inline-flex items-center gap-1.5 rounded-xl border border-navy/15 bg-[#FAF7EE] px-3.5 py-2 text-xs font-extrabold text-navy transition-[border-color,background-color,transform] duration-150 hover:-translate-y-0.5 hover:border-gold hover:bg-[#FFF9EB]"
+                      href={`/courses/${track.programId}`}
+                      className="group/rec flex flex-col justify-between rounded-2xl border border-navy/12 bg-white p-4 transition-[border-color,background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-gold hover:bg-[#FFF9EB] hover:shadow-sm"
                     >
-                      <span>{track.title}</span>
-                      <ArrowRight
-                        className="h-3.5 w-3.5 text-[#8A5E00] transition-transform duration-150 group-hover/rec:translate-x-0.5"
-                        aria-hidden="true"
-                      />
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="text-sm font-extrabold leading-snug text-navy">
+                            {track.title}
+                          </span>
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#FAF7EE] text-[#8A5E00] transition-colors duration-200 group-hover/rec:bg-navy group-hover/rec:text-gold">
+                            <ArrowRight
+                              className="h-3.5 w-3.5 transition-transform duration-200 group-hover/rec:translate-x-0.5"
+                              aria-hidden="true"
+                            />
+                          </span>
+                        </div>
+
+                        {track.note && (
+                          <p className="mt-1.5 text-xs font-medium leading-relaxed text-navy/75">
+                            {track.note}
+                          </p>
+                        )}
+                      </div>
                     </Link>
                   ))}
-
-                  <GoldCtaButton href="/contact" className="text-xs sm:text-sm">
-                    Book Counselling
-                  </GoldCtaButton>
                 </div>
               </div>
             </div>

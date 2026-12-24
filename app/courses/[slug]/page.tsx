@@ -36,12 +36,12 @@ export async function generateMetadata({
     title: deepDive.seoTitle,
     description: deepDive.seoDescription,
     alternates: {
-      canonical: `/services/${slug}`,
+      canonical: `/courses/${slug}`,
     },
     openGraph: {
       title: `${deepDive.seoTitle} | ${SITE_CONFIG.name}`,
       description: deepDive.seoDescription,
-      url: `${SITE_CONFIG.url}/services/${slug}`,
+      url: `${SITE_CONFIG.url}/courses/${slug}`,
       siteName: SITE_CONFIG.name,
       locale: SITE_CONFIG.locale,
       type: "website",
@@ -76,7 +76,7 @@ export default async function ProgramDetailPage({ params }: ProgramPageProps) {
     pillars: program.pillars,
     questionFormats: program.questionFormats,
     stagePlans: program.stagePlans,
-    detailHref: program.detailHref,
+    detailHref: `/courses/${program.id}`,
     ctaLabel: program.ctaLabel,
     ctaHref: program.ctaHref,
   };
@@ -95,14 +95,14 @@ export default async function ProgramDetailPage({ params }: ProgramPageProps) {
         {
           "@type": "ListItem",
           position: 2,
-          name: "Services",
-          item: `${SITE_CONFIG.url}/services`,
+          name: "Courses",
+          item: `${SITE_CONFIG.url}/courses`,
         },
         {
           "@type": "ListItem",
           position: 3,
           name: program.title,
-          item: `${SITE_CONFIG.url}/services/${slug}`,
+          item: `${SITE_CONFIG.url}/courses/${slug}`,
         },
       ],
     },
@@ -111,17 +111,26 @@ export default async function ProgramDetailPage({ params }: ProgramPageProps) {
       "@type": "Course",
       name: program.title,
       description: deepDive.seoDescription,
-      url: `${SITE_CONFIG.url}/services/${slug}`,
+      url: `${SITE_CONFIG.url}/courses/${slug}`,
       provider: {
         "@type": "EducationalOrganization",
-        name: "PPL Physics",
+        name: SITE_CONFIG.name,
         url: SITE_CONFIG.url,
       },
-      audience: {
-        "@type": "EducationalAudience",
-        educationalRole:
-          "Class 11–12 Students, Class 12 Passed-Out Students, and Repeaters",
-      },
+      audience: [
+        {
+          "@type": "EducationalAudience",
+          educationalRole: "Class 11–12 Students",
+        },
+        {
+          "@type": "EducationalAudience",
+          educationalRole: "Class 12 Passed-Out Students",
+        },
+        {
+          "@type": "EducationalAudience",
+          educationalRole: "Repeaters",
+        },
+      ],
     },
   ];
 
