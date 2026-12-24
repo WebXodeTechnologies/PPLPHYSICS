@@ -1,6 +1,6 @@
 import type { NavItem } from "@/types";
 
-export interface ServiceDropdownItem {
+export interface CourseDropdownItem {
   id: "neet-physics" | "jee-main-physics" | "jee-advanced-physics";
   label: string;
   badge: string;
@@ -18,19 +18,19 @@ export interface TopAnnouncementItem {
 export const PRIMARY_NAVIGATION: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Services", href: "/services" },
+  { label: "Courses", href: "/courses" },
   { label: "Blog", href: "/blog" },
   { label: "Contact Us", href: "/contact" },
 ];
 
-export const SERVICES_DROPDOWN_ITEMS: ServiceDropdownItem[] = [
+export const COURSES_DROPDOWN_ITEMS: CourseDropdownItem[] = [
   {
     id: "neet-physics",
     label: "NEET",
     badge: "Medical Entrance",
     description:
       "NCERT-aligned conceptual clarity, formula mastery, and speed-accuracy practice.",
-    href: "/services/neet-physics",
+    href: "/courses/neet-physics",
   },
   {
     id: "jee-main-physics",
@@ -38,7 +38,7 @@ export const SERVICES_DROPDOWN_ITEMS: ServiceDropdownItem[] = [
     badge: "Engineering Entrance",
     description:
       "Structured problem-solving across mechanics, electromagnetism, and modern physics.",
-    href: "/services/jee-main-physics",
+    href: "/courses/jee-main-physics",
   },
   {
     id: "jee-advanced-physics",
@@ -46,9 +46,10 @@ export const SERVICES_DROPDOWN_ITEMS: ServiceDropdownItem[] = [
     badge: "High-Rigour Track",
     description:
       "Multi-concept analytical reasoning, first-principles derivations, and rank-level drills.",
-    href: "/services/jee-advanced-physics",
+    href: "/courses/jee-advanced-physics",
   },
 ];
+
 export const TOP_BAR_ANNOUNCEMENTS: TopAnnouncementItem[] = [
   {
     id: "jan-2027-batches",
@@ -66,7 +67,7 @@ export const TOP_BAR_ANNOUNCEMENTS: TopAnnouncementItem[] = [
     id: "practice-system",
     tag: "Structured Prep",
     text: "Concept-to-Rank Module Sheets, Weekly Error Analysis & 1-on-1 Doubt Clinics",
-    href: "/services",
+    href: "/courses",
   },
   {
     id: "demo-counselling",
