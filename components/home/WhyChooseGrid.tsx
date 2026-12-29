@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   Award,
   BookCheck,
@@ -23,7 +24,6 @@ interface WhyChooseItem {
     | "problem-solving"
     | "practice"
     | "modes";
-  readonly featured?: boolean;
 }
 
 const WHY_CHOOSE_ITEMS: readonly WhyChooseItem[] = [
@@ -34,7 +34,6 @@ const WHY_CHOOSE_ITEMS: readonly WhyChooseItem[] = [
     description: "Extensive experience in competitive examination coaching.",
     tag: "Proven Legacy",
     icon: "experience",
-    featured: true,
   },
   {
     id: "expertise-neet-jee",
@@ -85,12 +84,12 @@ const WHY_CHOOSE_ITEMS: readonly WhyChooseItem[] = [
 
 function PillarIcon({
   name,
-  featured,
+  active,
 }: {
   name: WhyChooseItem["icon"];
-  featured?: boolean;
+  active: boolean;
 }) {
-  const iconClass = featured ? "h-5 w-5 text-gold" : "h-5 w-5 text-navy";
+  const iconClass = active ? "h-5 w-5 text-gold" : "h-5 w-5 text-navy";
   switch (name) {
     case "experience":
       return <Award className={iconClass} aria-hidden="true" />;
@@ -109,19 +108,21 @@ function PillarIcon({
 
 function SubtleCardMotif({
   name,
-  featured,
+  active,
 }: {
   name: WhyChooseItem["icon"];
-  featured?: boolean;
+  active: boolean;
 }) {
-  const strokeColor = featured ? "text-gold" : "text-navy";
+  const strokeColor = active ? "text-gold" : "text-navy";
 
   return (
     <svg
       viewBox="0 0 80 80"
       fill="none"
       aria-hidden="true"
-      className={`pointer-events-none absolute -right-2 -top-2 h-24 w-24 ${strokeColor} opacity-[0.06] transition-opacity duration-300 group-hover:opacity-[0.13]`}
+      className={`pointer-events-none absolute -right-2 -top-2 h-24 w-24 ${strokeColor} transition-opacity duration-300 ${
+        active ? "opacity-[0.14]" : "opacity-[0.06] group-hover:opacity-[0.13]"
+      }`}
     >
       {name === "experience" && (
         <>
@@ -233,57 +234,62 @@ function SubtleCardMotif({
 }
 
 export function WhyChooseGrid() {
+  const [activeId, setActiveId] = useState<string>(WHY_CHOOSE_ITEMS[0].id);
+
   return (
     <ol
       aria-label="Reasons to choose PPL Physics"
       className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
     >
       {WHY_CHOOSE_ITEMS.map((item) => {
-        const isFeatured = Boolean(item.featured);
+        const isActive = activeId === item.id;
 
         return (
           <li key={item.id} className="flex min-w-0">
             <CornerAccentFrame
-              active={isFeatured}
-              tone={isFeatured ? "gold" : "dual"}
+              active={isActive}
+              tone={isActive ? "gold" : "dual"}
               className="h-full w-full"
             >
-              <article
-                className={`group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-3xl border p-5 transition-all duration-300 hover:-translate-y-1 sm:p-6 lg:p-7 ${
-                  isFeatured
-                    ? "border-gold/70 bg-linear-to-br from-navy via-[#0A295E] to-[#061E46] text-white shadow-[0_20px_48px_-18px_rgba(6,30,70,0.48)]"
-                    : "border-navy/12 bg-white text-navy shadow-[0_12px_32px_-18px_rgba(6,30,70,0.16)] hover:border-gold/75 hover:shadow-[0_22px_46px_-18px_rgba(6,30,70,0.24)]"
+              <button
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setActiveId(item.id)}
+                className={`group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border p-5 text-left transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:p-6 lg:p-7 ${
+                  isActive
+                    ? "-translate-y-1 border-gold/75 bg-linear-to-br from-navy via-[#0A295E] to-[#061E46] text-white shadow-[0_22px_50px_-18px_rgba(6,30,70,0.52)]"
+                    : "border-navy/12 bg-white text-navy shadow-[0_12px_32px_-18px_rgba(6,30,70,0.16)] hover:-translate-y-1 hover:border-gold/75 hover:shadow-[0_22px_46px_-18px_rgba(6,30,70,0.24)]"
                 }`}
               >
                 {/* Top Progress Accent Bar */}
                 <span
                   aria-hidden="true"
                   className={`absolute inset-x-0 top-0 h-1 origin-left transition-transform duration-300 ${
-                    isFeatured
+                    isActive
                       ? "scale-x-100 bg-linear-to-r from-gold via-[#F3C64F] to-gold"
                       : "scale-x-0 bg-linear-to-r from-navy via-gold to-navy group-hover:scale-x-100"
                   }`}
                 />
 
-                <SubtleCardMotif name={item.icon} featured={isFeatured} />
+                <SubtleCardMotif name={item.icon} active={isActive} />
 
-                <div className="relative z-10">
+                <div className="relative z-10 w-full">
                   {/* Top Row: Icon + Step Number + Concise Tag */}
                   <div className="flex flex-wrap items-center justify-between gap-2.5">
                     <div className="flex items-center gap-2.5">
                       <span
                         className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border transition-transform duration-300 group-hover:scale-105 ${
-                          isFeatured
+                          isActive
                             ? "border-gold/55 bg-white/10"
                             : "border-gold/50 bg-[#FFF9EB]"
                         }`}
                       >
-                        <PillarIcon name={item.icon} featured={isFeatured} />
+                        <PillarIcon name={item.icon} active={isActive} />
                       </span>
 
                       <span
                         className={`inline-flex h-7 min-w-7 items-center justify-center rounded-full px-2.5 text-xs font-extrabold tracking-wider transition-colors duration-200 ${
-                          isFeatured
+                          isActive
                             ? "bg-gold text-navy"
                             : "bg-navy text-white group-hover:bg-gold group-hover:text-navy"
                         }`}
@@ -294,19 +300,19 @@ export function WhyChooseGrid() {
 
                     <span
                       className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] ${
-                        isFeatured
+                        isActive
                           ? "border border-gold/45 bg-white/10 text-gold"
-                          : "border border-border-subtle bg-surface-soft text-navy-muted"
+                          : "border border-navy/15 bg-surface-soft text-navy"
                       }`}
                     >
                       {item.tag}
                     </span>
                   </div>
 
-                  {/* Title & Approved Copy */}
+                  {/* Title & Copy (Uniform text-navy when inactive) */}
                   <h3
                     className={`mt-5 text-lg font-extrabold leading-snug tracking-tight sm:text-xl ${
-                      isFeatured ? "text-white" : "text-navy"
+                      isActive ? "text-white" : "text-navy"
                     }`}
                   >
                     {item.title}
@@ -314,36 +320,42 @@ export function WhyChooseGrid() {
 
                   <p
                     className={`mt-2.5 text-sm leading-relaxed sm:text-[15px] ${
-                      isFeatured ? "text-white/85" : "text-navy-muted"
+                      isActive ? "text-white/90" : "text-navy"
                     }`}
                   >
                     {item.description}
                   </p>
                 </div>
 
-                {/* Bottom Subtle Signal Track */}
+                {/* Bottom Live Signal Track */}
                 <div
                   aria-hidden="true"
-                  className={`relative z-10 mt-6 flex items-center gap-2.5 border-t pt-4 ${
-                    isFeatured ? "border-white/12" : "border-navy/8"
+                  className={`relative z-10 mt-6 flex w-full items-center gap-2.5 border-t pt-4 ${
+                    isActive ? "border-white/15" : "border-navy/10"
                   }`}
                 >
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-gold" />
+                  <span className="relative flex h-2.5 w-2.5 shrink-0 items-center justify-center">
+                    {isActive && (
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-75" />
+                    )}
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
+                  </span>
+
                   <span
                     className={`h-1 flex-1 overflow-hidden rounded-full ${
-                      isFeatured ? "bg-white/15" : "bg-navy/10"
+                      isActive ? "bg-white/15" : "bg-navy/10"
                     }`}
                   >
                     <span
                       className={`block h-full rounded-full transition-all duration-300 ${
-                        isFeatured
+                        isActive
                           ? "w-full bg-gold"
                           : "w-1/2 bg-linear-to-r from-navy to-gold group-hover:w-full"
                       }`}
                     />
                   </span>
                 </div>
-              </article>
+              </button>
             </CornerAccentFrame>
           </li>
         );

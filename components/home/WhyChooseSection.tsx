@@ -31,7 +31,7 @@ export function WhyChooseSection() {
             </span>
           </h2>
 
-          <p className="mt-3 text-sm leading-relaxed text-navy-muted sm:text-base lg:text-[17px]">
+          <p className="mt-3 text-sm leading-relaxed text-navy sm:text-base lg:text-[17px]">
             Dedicated NEET and JEE Physics coaching built on conceptual depth,
             structured problem-solving practice, and flexible learning modes.
           </p>

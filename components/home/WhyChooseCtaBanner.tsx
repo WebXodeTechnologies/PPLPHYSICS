@@ -35,7 +35,7 @@ export function WhyChooseCtaBanner() {
           </GoldCtaButton>
 
           <Button
-            href="/services"
+            href="/courses"
             variant="outline-light"
             size="md"
             className="min-h-11 w-full rounded-xl sm:w-auto"
