@@ -60,7 +60,7 @@ export const METHODOLOGY_STEPS: readonly MethodologyStep[] = [
     caption: "Logical derivation & validity limits",
     summary:
       "Key equations are derived logically from core laws so you know exact validity limits and how variables relate.",
-    studentGain: "Recall formulas naturally and spot flawed shortcuts fast.",
+    studentGain: "Recall formulae naturally and spot flawed shortcuts fast.",
     icon: FunctionSquare,
   },
   {

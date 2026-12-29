@@ -519,7 +519,7 @@ export function ProgramsAndMethodologySection() {
                 );
               })}
 
-              {/* 8th Grid Slot: Practice Questionnaire Bridge Card */}
+              {/* 8th Grid Slot: Academic Guidance & Diagnostic CTA Card */}
               <li className="flex min-w-0">
                 <div className="group/quiz relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-gold/80 bg-linear-to-br from-navy via-[#0A295E] to-[#061E46] p-5 text-white transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lg">
                   <span
@@ -530,22 +530,22 @@ export function ProgramsAndMethodologySection() {
                   <div>
                     <span className="inline-flex items-center gap-1 rounded-full bg-gold px-3 py-0.5 text-[10px] font-black uppercase tracking-wider text-navy">
                       <ClipboardCheck className="h-3 w-3" aria-hidden="true" />
-                      Self-Assessment
+                      1:1 Guidance
                     </span>
                     <h3 className="mt-3 text-lg font-black leading-snug text-white">
-                      Test Your Physics Readiness
+                      Book a Physics Diagnostic Session
                     </h3>
                     <p className="mt-1.5 text-xs font-medium leading-relaxed text-white/85">
-                      Try our interactive NEET &amp; JEE Physics Practice
-                      Questionnaire with instant step-by-step explanations.
+                      Connect with PPL Physics to assess your current
+                      preparation level and choose the right NEET or JEE batch.
                     </p>
                   </div>
 
                   <Link
-                    href="/practice"
+                    href="/contact?topic=diagnostic"
                     className="mt-5 inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-gold px-4 py-2 text-xs font-extrabold text-navy transition-colors duration-150 hover:bg-[#E7A922]"
                   >
-                    <span>Start Practice Questionnaire</span>
+                    <span>Book Diagnostic Session</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
