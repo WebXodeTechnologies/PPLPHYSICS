@@ -64,7 +64,7 @@ export function HeroSection() {
           <div className="mt-9 w-full max-w-4xl rounded-3xl border border-white/20 bg-navy/55 px-6 py-5 shadow-[0_24px_60px_-18px_rgba(0,0,0,0.65)] backdrop-blur-md sm:mt-10 sm:px-10 sm:py-7">
             <p className="text-base font-medium leading-relaxed text-white sm:text-xl sm:leading-relaxed">
               Concept-focused
-              <strong className="font-extrabold text-white">
+              <strong className="font-extrabold text-white ml-1 mr-1">
                 NEET, JEE Main, and JEE Advanced
               </strong>
               Coaching led by
@@ -92,7 +92,7 @@ export function HeroSection() {
             </GoldCtaButton>
 
             <Link
-              href="/services"
+              href="/courses"
               className="inline-flex min-h-13 w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-white/50 bg-white/15 px-8 py-3.5 text-sm font-extrabold text-white shadow-sm backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-navy sm:w-auto sm:text-base"
             >
               <BookOpen className="h-4 w-4 text-gold" aria-hidden="true" />
@@ -104,7 +104,7 @@ export function HeroSection() {
           {/* Exam Track Pills */}
           <ul
             aria-label="Supported examinations"
-            className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:mt-12"
+            className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:mt-12 cursor-pointer"
           >
             {EXAM_TRACKS.map((exam) => (
               <li
