@@ -3,9 +3,15 @@ import { ArrowUpRight, MapPin, PhoneCall, Sparkles } from "lucide-react";
 import { CONTACT_INFO } from "@/config/site";
 import { AGENDA_POINTS } from "./contact-data";
 
+const FACULTY_DESK_DISPLAY_PHONE = "+91 99123 78646";
+const FACULTY_DESK_TEL_HREF = "tel:+919912378646";
+
 export function ContactAgendaColumn() {
   const rawPhone = CONTACT_INFO.phone?.trim() ?? "";
-  const phoneHref = rawPhone ? `tel:${rawPhone.replace(/\s+/g, "")}` : "";
+  const normalizedPhone = rawPhone.replace(/[^\d+]/g, "");
+  const phoneHref = normalizedPhone
+    ? `tel:${normalizedPhone.startsWith("+") ? normalizedPhone : `+91${normalizedPhone}`}`
+    : FACULTY_DESK_TEL_HREF;
 
   return (
     <div className="flex flex-col justify-between lg:col-span-5">
@@ -19,10 +25,10 @@ export function ContactAgendaColumn() {
           id="contact-heading"
           className="mt-4 text-3xl font-extrabold tracking-tight text-black sm:text-4xl lg:text-[38px] lg:leading-[1.15]"
         >
-          Begin Your{" "}
-          <span className="bg-linear-to-r from-navy via-[#123D88] to-gold bg-clip-text text-transparent">
+          Begin Your
+          <span className="bg-linear-to-r from-navy via-[#123D88] to-gold bg-clip-text text-transparent ml-1 mr-1">
             Physics Mastery
-          </span>{" "}
+          </span>
           Journey Today.
         </h2>
 
@@ -67,18 +73,17 @@ export function ContactAgendaColumn() {
         </div>
 
         <div className="mt-3.5 flex flex-wrap items-center gap-3">
-          {phoneHref && (
-            <a
-              href={phoneHref}
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-xs font-extrabold text-white transition-colors duration-150 hover:bg-[#0D3270] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:text-sm"
-            >
-              <PhoneCall className="h-4 w-4 text-gold" aria-hidden="true" />
-              <span>Call Faculty Desk</span>
-            </a>
-          )}
+          <a
+            href={phoneHref}
+            aria-label={`Call Faculty Desk at ${rawPhone || FACULTY_DESK_DISPLAY_PHONE}`}
+            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-xs font-extrabold text-white transition-colors duration-150 hover:bg-[#0D3270] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:text-sm"
+          >
+            <PhoneCall className="h-4 w-4 text-gold" aria-hidden="true" />
+            <span>Call Faculty Desk</span>
+          </a>
 
           <Link
-            href="#courses"
+            href="/courses"
             className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-gold/75 bg-white px-4 py-2.5 text-xs font-extrabold text-black transition-colors duration-150 hover:bg-[#FFF9EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:flex-initial sm:text-sm"
           >
             <span>Explore Courses</span>
