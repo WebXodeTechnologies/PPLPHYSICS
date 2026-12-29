@@ -79,7 +79,7 @@ export function AboutFounderSection() {
                 </span>
               </h2>
 
-              <p className="mt-4 text-sm font-medium leading-relaxed text-navy/85 sm:text-base lg:text-[17px]">
+              <p className="mt-4 text-sm font-medium leading-relaxed text-navy sm:text-base lg:text-[17px]">
                 <strong className="font-bold text-navy">
                   {SITE_CONFIG.name}
                 </strong>{" "}
@@ -103,7 +103,7 @@ export function AboutFounderSection() {
                     key={metric.label}
                     className="rounded-2xl border border-navy/10 bg-white px-3.5 py-3 shadow-2xs"
                   >
-                    <dt className="text-[11px] font-semibold text-navy/70">
+                    <dt className="text-[11px] font-semibold text-navy">
                       {metric.label}
                     </dt>
                     <dd className="mt-0.5 text-lg font-black tracking-tight text-navy sm:text-xl">
@@ -120,7 +120,7 @@ export function AboutFounderSection() {
                     className="mt-0.5 h-5 w-5 shrink-0 text-[#9A6B00]"
                     aria-hidden="true"
                   />
-                  <p className="text-xs font-semibold italic leading-relaxed text-navy/90 sm:text-sm">
+                  <p className="text-xs font-semibold italic leading-relaxed text-navy sm:text-sm">
                     &ldquo;Physics becomes simple when concepts are understood
                     correctly. My goal is not just to show how to solve a
                     problem, but to help students see why and how the physics
@@ -137,7 +137,7 @@ export function AboutFounderSection() {
                 {FOUNDER_HIGHLIGHTS.map((point) => (
                   <li
                     key={point}
-                    className="flex items-start gap-2.5 text-xs font-medium leading-relaxed text-navy/85 sm:text-sm"
+                    className="flex items-start gap-2.5 text-xs font-medium leading-relaxed text-navy sm:text-sm"
                   >
                     <CheckCircle2
                       className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6B00]"
