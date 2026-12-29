@@ -36,7 +36,7 @@ export function ExperienceHighlightsSection() {
             </span>
           </h2>
 
-          <p className="mt-3 text-sm leading-relaxed text-navy/75 sm:text-base lg:text-[17px]">
+          <p className="mt-3 text-sm leading-relaxed text-navy sm:text-base lg:text-[17px]">
             Led by{" "}
             <strong className="font-bold text-navy">{founderCredit}</strong>,{" "}
             {SITE_CONFIG.name} brings two decades of dedicated NEET and IIT-JEE

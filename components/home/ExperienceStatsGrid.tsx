@@ -91,7 +91,7 @@ export function ExperienceStatsGrid() {
               </h3>
             </div>
 
-            <p className="mt-3 border-t border-navy/8 pt-3 text-xs leading-relaxed text-navy/70 sm:text-sm">
+            <p className="mt-3 border-t border-navy/8 pt-3 text-xs leading-relaxed text-navy sm:text-sm">
               {item.detail}
             </p>
           </article>
