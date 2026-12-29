@@ -13,6 +13,25 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/services",
+        destination: "/courses",
+        permanent: true,
+      },
+      {
+        source: "/services/:slug",
+        destination: "/courses/:slug",
+        permanent: true,
+      },
+      {
+        source: "/practice",
+        destination: "/courses",
+        permanent: true,
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

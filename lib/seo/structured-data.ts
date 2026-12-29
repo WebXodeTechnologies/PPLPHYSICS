@@ -3,19 +3,35 @@ import type { BlogArticleMeta } from "@/types";
 import { buildCanonicalUrl } from "./canonical";
 
 export function getOrganizationSchema() {
+  const baseUrl = SITE_CONFIG.url.replace(/\/$/, "");
+
   return {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
-    "@id": `${SITE_CONFIG.url}/#organization`,
+    "@id": `${baseUrl}/#organization`,
     name: SITE_CONFIG.name,
     alternateName: SITE_CONFIG.legalBrandName,
     slogan: SITE_CONFIG.tagline,
-    url: SITE_CONFIG.url,
+    url: baseUrl,
     logo: buildCanonicalUrl(SITE_CONFIG.logoPath),
+    email: "pplphysics@gmail.com",
+    telephone: "+919912378646",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Nallipalayam",
+      addressLocality: "Namakkal",
+      addressRegion: "Tamil Nadu",
+      postalCode: "637003",
+      addressCountry: "IN",
+    },
+    areaServed: [
+      { "@type": "City", name: "Namakkal" },
+      { "@type": "Country", name: "India" },
+    ],
     description:
       "Specialized Physics coaching platform for NEET, JEE Main and JEE Advanced aspirants led by Lakshman Reddy (PPL Sir).",
     founder: {
-      "@id": `${SITE_CONFIG.url}/#founder`,
+      "@id": `${baseUrl}/#founder`,
     },
     knowsAbout: [
       "NEET Physics",
@@ -25,7 +41,6 @@ export function getOrganizationSchema() {
     ],
   };
 }
-
 export function getFounderSchema() {
   return {
     "@context": "https://schema.org",
@@ -39,9 +54,9 @@ export function getFounderSchema() {
     },
     knowsAbout: [
       "Physics Education",
-      "NEET Physics Preparation",
-      "JEE Main Physics Preparation",
-      "JEE Advanced Physics Preparation",
+      "NEET Preparation",
+      "JEE Main Preparation",
+      "JEE Advanced Preparation",
     ],
   };
 }
