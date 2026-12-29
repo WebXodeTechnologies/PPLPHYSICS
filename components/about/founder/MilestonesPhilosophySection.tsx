@@ -188,7 +188,7 @@ export function MilestonesPhilosophySection() {
                 </GoldCtaButton>
 
                 <Link
-                  href="/services"
+                  href="/courses"
                   className="group/cta inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-navy/25 bg-white px-5 py-3 text-sm font-bold text-navy transition-colors duration-150 hover:border-gold hover:bg-navy hover:text-white"
                 >
                   <span>View NEET &amp; JEE Batches</span>
