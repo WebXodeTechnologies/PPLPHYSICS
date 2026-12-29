@@ -24,6 +24,11 @@ export function createPageMetadata({
   image,
 }: PageMetadataOptions): Metadata {
   const canonicalUrl = buildCanonicalUrl(path);
+  const resolvedImage = image
+    ? image.startsWith("http")
+      ? image
+      : buildCanonicalUrl(image)
+    : undefined;
 
   return {
     title,
@@ -41,13 +46,11 @@ export function createPageMetadata({
       ...(publishedTime ? { publishedTime } : {}),
       ...(modifiedTime ? { modifiedTime } : {}),
       ...(authors && authors.length > 0 ? { authors } : {}),
-      ...(image
+      ...(resolvedImage
         ? {
             images: [
               {
-                url: image.startsWith("http")
-                  ? image
-                  : buildCanonicalUrl(image),
+                url: resolvedImage,
                 alt: title,
               },
             ],
@@ -55,9 +58,10 @@ export function createPageMetadata({
         : {}),
     },
     twitter: {
-      card: image ? "summary_large_image" : "summary",
+      card: resolvedImage ? "summary_large_image" : "summary",
       title: `${title} | ${SITE_CONFIG.name}`,
       description,
+      ...(resolvedImage ? { images: [resolvedImage] } : {}),
     },
   };
 }

@@ -17,7 +17,13 @@ import {
   type ContactFormState,
 } from "./contact-data";
 
-export function ContactEnquiryForm() {
+interface ContactEnquiryFormProps {
+  sourcePage?: string;
+}
+
+export function ContactEnquiryForm({
+  sourcePage = "Website",
+}: ContactEnquiryFormProps) {
   const [form, setForm] = useState<ContactFormState>(INITIAL_FORM_STATE);
   const [error, setError] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
@@ -43,10 +49,37 @@ export function ContactEnquiryForm() {
     setIsSubmitting(true);
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 450));
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: trimmedName,
+          phone: trimmedPhone,
+          targetExam: form.targetExam,
+          learningMode: form.learningMode,
+          message: form.message.trim(),
+          sourcePage,
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+      } | null;
+
+      if (!response.ok || !data?.ok) {
+        setError(
+          data?.error ||
+            "Could not send enquiry right now. Please try again or call us directly.",
+        );
+        return;
+      }
+
       setIsSubmitted(true);
     } catch {
-      setError("Something went wrong. Please try again or call us directly.");
+      setError(
+        "Network error. Please check your connection or call us directly.",
+      );
     } finally {
       setIsSubmitting(false);
     }
