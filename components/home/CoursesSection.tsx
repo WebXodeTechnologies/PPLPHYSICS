@@ -58,7 +58,7 @@ const COURSE_PROGRAMS: readonly CourseProgram[] = [
     formulaMeaning:
       "Projectile range — linking angle, speed, and time of flight",
     highlights: [
-      "Concept-first teaching so formulas make logical sense",
+      "Concept-first teaching so formulae make logical sense",
       "Smart methods to solve numericals cleanly under time pressure",
       "Topic-wise drills and JEE Main previous year questions",
     ],

@@ -60,11 +60,7 @@ export function ProgramDetailView({
     (item) => item.id !== program.id,
   );
 
-  // Guard removed /practice links until a dedicated practice route exists
-  const guidanceHref =
-    deepDive.practicePrompt.href === "/practice"
-      ? `/contact?program=${program.id}&topic=diagnostic`
-      : deepDive.practicePrompt.href;
+  const guidanceHref = deepDive.practicePrompt.href;
 
   return (
     <div className="bg-white text-navy">

@@ -115,10 +115,10 @@ export const PROGRAM_DEEP_DIVES: Record<ProgramId, ProgramDeepDive> = {
       },
     ],
     practicePrompt: {
-      title: "Try NEET Physics Practice Questions",
+      title: "Book a NEET Physics Diagnostic",
       subtitle:
-        "Test your NCERT concept clarity and numerical speed with curated NEET-pattern questions.",
-      href: "/practice?exam=neet-physics",
+        "Discuss your NCERT concept clarity, numerical speed, and preparation plan with PPL Sir.",
+      href: "/contact?program=neet-physics&topic=diagnostic",
     },
   },
 
@@ -207,10 +207,10 @@ export const PROGRAM_DEEP_DIVES: Record<ProgramId, ProgramDeepDive> = {
       },
     ],
     practicePrompt: {
-      title: "Try JEE Main Physics Practice Questions",
+      title: "Book a JEE Main Physics Diagnostic",
       subtitle:
-        "Sharpen your MCQ selection and numerical calculation speed with JEE Main sets.",
-      href: "/practice?exam=jee-main-physics",
+        "Evaluate your MCQ speed, numerical accuracy, and study roadmap with PPL Sir.",
+      href: "/contact?program=jee-main-physics&topic=diagnostic",
     },
   },
 
@@ -298,10 +298,10 @@ export const PROGRAM_DEEP_DIVES: Record<ProgramId, ProgramDeepDive> = {
       },
     ],
     practicePrompt: {
-      title: "Try JEE Advanced Physics Practice Questions",
+      title: "Book a JEE Advanced Diagnostic",
       subtitle:
-        "Challenge your analytical depth with multi-concept and multiple-correct Physics problems.",
-      href: "/practice?exam=jee-advanced-physics",
+        "Plan your multi-concept problem-solving and first-principles preparation with PPL Sir.",
+      href: "/contact?program=jee-advanced-physics&topic=diagnostic",
     },
   },
 };

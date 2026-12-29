@@ -288,7 +288,7 @@ export const STUDENT_CATEGORIES: readonly StudentCategoryProfile[] = [
       {
         programId: "jee-advanced-physics",
         title: "JEE Advanced Rank Booster",
-        note: "Beyond formulas: multi-concept & non-routine drills",
+        note: "Beyond formulae: multi-concept & non-routine drills",
       },
     ],
     icon: Repeat,
@@ -419,7 +419,7 @@ export const COACHING_PROGRAMS: readonly CoachingProgram[] = [
     badge: "High-Rigour IIT Track",
     examTag: "IIT-JEE Advanced Physics · Paper 1 & 2",
     title: "JEE Advanced",
-    headline: "Go Beyond Formulas. Develop Deeper Physics Understanding.",
+    headline: "Go Beyond Formulae. Develop Deeper Physics Understanding.",
     description:
       "Develop the analytical ability required to solve challenging and multi-concept problems.",
     variant: "white",

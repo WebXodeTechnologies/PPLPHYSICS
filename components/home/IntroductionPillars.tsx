@@ -17,7 +17,7 @@ const LEARNING_PILLARS: readonly LearningPillar[] = [
     index: "01",
     title: "Concept-First Theory",
     summary:
-      "Every topic starts from physical intuition and core laws so formulas make logical sense before solving problems.",
+      "Every topic starts from physical intuition and core laws so formulae make logical sense before solving problems.",
     icon: "atom",
   },
   {
