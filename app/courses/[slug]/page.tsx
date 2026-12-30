@@ -27,10 +27,15 @@ export async function generateMetadata({
   if (!isValidProgramSlug(slug)) {
     return {
       title: "Program Not Found",
+      robots: {
+        index: false,
+        follow: false,
+      },
     };
   }
 
   const deepDive = PROGRAM_DEEP_DIVES[slug];
+  const fullTitle = `${deepDive.seoTitle} | ${SITE_CONFIG.name}`;
 
   return {
     title: deepDive.seoTitle,
@@ -39,16 +44,29 @@ export async function generateMetadata({
       canonical: `/courses/${slug}`,
     },
     openGraph: {
-      title: `${deepDive.seoTitle} | ${SITE_CONFIG.name}`,
+      title: fullTitle,
       description: deepDive.seoDescription,
       url: `${SITE_CONFIG.url}/courses/${slug}`,
       siteName: SITE_CONFIG.name,
       locale: SITE_CONFIG.locale,
       type: "website",
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: `${deepDive.seoTitle} — ${SITE_CONFIG.name}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description: deepDive.seoDescription,
+      images: ["/og-image.png"],
     },
   };
 }
-
 export default async function ProgramDetailPage({ params }: ProgramPageProps) {
   const { slug } = await params;
 
