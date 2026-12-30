@@ -1,9 +1,16 @@
-import { SITE_CONFIG } from "@/config/site";
+import { CONTACT_INFO, SITE_CONFIG } from "@/config/site";
 import type { BlogArticleMeta } from "@/types";
 import { buildCanonicalUrl } from "./canonical";
 
+function getBaseUrl(): string {
+  return SITE_CONFIG.url.replace(/\/+$/, "");
+}
+
 export function getOrganizationSchema() {
-  const baseUrl = SITE_CONFIG.url.replace(/\/$/, "");
+  const baseUrl = getBaseUrl();
+  const sameAs = Object.values(SITE_CONFIG.socials).filter(
+    (url): url is string => Boolean(url && url.trim().length > 0),
+  );
 
   return {
     "@context": "https://schema.org",
@@ -14,8 +21,11 @@ export function getOrganizationSchema() {
     slogan: SITE_CONFIG.tagline,
     url: baseUrl,
     logo: buildCanonicalUrl(SITE_CONFIG.logoPath),
-    email: "pplphysics@gmail.com",
-    telephone: "+919912378646",
+    ...(CONTACT_INFO.email ? { email: CONTACT_INFO.email } : {}),
+    ...(CONTACT_INFO.phone
+      ? { telephone: CONTACT_INFO.phone.replace(/\s+/g, "") }
+      : {}),
+    ...(sameAs.length > 0 ? { sameAs } : {}),
     address: {
       "@type": "PostalAddress",
       streetAddress: "Nallipalayam",
@@ -41,16 +51,19 @@ export function getOrganizationSchema() {
     ],
   };
 }
+
 export function getFounderSchema() {
+  const baseUrl = getBaseUrl();
+
   return {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": `${SITE_CONFIG.url}/#founder`,
+    "@id": `${baseUrl}/#founder`,
     name: SITE_CONFIG.founderName,
     alternateName: SITE_CONFIG.founderAlias,
     jobTitle: "Founder & Physics Educator",
     worksFor: {
-      "@id": `${SITE_CONFIG.url}/#organization`,
+      "@id": `${baseUrl}/#organization`,
     },
     knowsAbout: [
       "Physics Education",
@@ -62,14 +75,16 @@ export function getFounderSchema() {
 }
 
 export function getWebSiteSchema() {
+  const baseUrl = getBaseUrl();
+
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": `${SITE_CONFIG.url}/#website`,
+    "@id": `${baseUrl}/#website`,
     name: SITE_CONFIG.name,
-    url: SITE_CONFIG.url,
+    url: baseUrl,
     publisher: {
-      "@id": `${SITE_CONFIG.url}/#organization`,
+      "@id": `${baseUrl}/#organization`,
     },
   };
 }
@@ -90,6 +105,7 @@ export function getBreadcrumbSchema(
 }
 
 export function getBlogArticleSchema(article: BlogArticleMeta) {
+  const baseUrl = getBaseUrl();
   const articleUrl = buildCanonicalUrl(`/blog/${article.slug}`);
 
   return {
@@ -105,7 +121,7 @@ export function getBlogArticleSchema(article: BlogArticleMeta) {
     datePublished: article.publishedAt,
     dateModified: article.updatedAt || article.publishedAt,
     publisher: {
-      "@id": `${SITE_CONFIG.url}/#organization`,
+      "@id": `${baseUrl}/#organization`,
     },
     ...(article.author
       ? {
