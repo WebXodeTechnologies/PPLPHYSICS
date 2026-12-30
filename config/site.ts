@@ -22,8 +22,8 @@ export const SITE_CONFIG = {
   language: "en",
   serviceRegions: ["Tamilnadu"],
   socials: {
-    youtube: null as string | null,
-    instagram: null as string | null,
+    youtube: "https://www.youtube.com/@PPLPHYSICS",
+    instagram: "https://www.instagram.com/pplphysics/",
     linkedin: null as string | null,
     telegram: null as string | null,
   },

@@ -53,7 +53,7 @@ export function HeroSection() {
             id="hero-heading"
             className="mt-7 text-4xl font-black tracking-tight text-white [text-shadow:0_4px_24px_rgba(0,0,0,0.55)] sm:mt-8 sm:text-6xl sm:leading-[1.08] lg:text-7xl lg:leading-[1.05]"
           >
-            <span className="block text-white">See the Physics.</span>
+            <span className="block text-white">Understand Physics.</span>
             <TypewriterPhrase
               phrases={HERO_TYPEWRITER_PHRASES}
               className="mt-2 block min-h-[1.15em] text-white"

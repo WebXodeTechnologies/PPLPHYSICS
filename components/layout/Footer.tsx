@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -9,12 +10,10 @@ import {
   MapPin,
   Sparkles,
   BookOpen,
-  Video,
-  Camera,
-  Briefcase,
-  Send,
   TrendingUp,
 } from "lucide-react";
+import { FaInstagram, FaYoutube } from "react-icons/fa";
+import type { IconType } from "react-icons";
 import {
   PRIMARY_NAVIGATION,
   COURSES_DROPDOWN_ITEMS,
@@ -24,36 +23,47 @@ import { Container } from "@/components/ui/Container";
 import { BrandMark } from "@/components/common/BrandMark";
 import { GoldCtaButton } from "@/components/ui/GoldCtaButton";
 
-const SOCIAL_ITEMS = [
+interface SocialItem {
+  key: "youtube" | "instagram";
+  label: string;
+  href: string | null;
+  icon: IconType;
+  hoverClassName: string;
+}
+
+const SOCIAL_ITEMS: SocialItem[] = [
   {
-    key: "youtube" as const,
+    key: "youtube",
     label: "YouTube",
     href: SITE_CONFIG.socials.youtube,
-    icon: Video,
+    icon: FaYoutube,
+    hoverClassName:
+      "hover:border-[#FF0000] hover:bg-[#FF0000] hover:text-white hover:shadow-[0_10px_24px_-6px_rgba(255,0,0,0.65)]",
   },
   {
-    key: "instagram" as const,
+    key: "instagram",
     label: "Instagram",
     href: SITE_CONFIG.socials.instagram,
-    icon: Camera,
-  },
-  {
-    key: "linkedin" as const,
-    label: "LinkedIn",
-    href: SITE_CONFIG.socials.linkedin,
-    icon: Briefcase,
-  },
-  {
-    key: "telegram" as const,
-    label: "Telegram",
-    href: SITE_CONFIG.socials.telegram,
-    icon: Send,
+    icon: FaInstagram,
+    hoverClassName:
+      "hover:border-transparent hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:text-white hover:shadow-[0_10px_24px_-6px_rgba(221,42,123,0.65)]",
   },
 ];
+
+const ACTIVE_SOCIAL_ITEMS = SOCIAL_ITEMS.filter(
+  (item): item is SocialItem & { href: string } =>
+    typeof item.href === "string" && item.href.trim().length > 0,
+);
 
 export function Footer() {
   const founderCredit = `${SITE_CONFIG.founderName} (${SITE_CONFIG.founderAlias})`;
   const regionsLabel = SITE_CONFIG.serviceRegions.join(" • ");
+  const [currentYear, setCurrentYear] = useState(2026);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   return (
     <footer className="relative bg-navy text-white">
@@ -119,14 +129,12 @@ export function Footer() {
               consistent rank improvement.
             </p>
 
-            {/* Social Media Icons */}
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              {SOCIAL_ITEMS.map((social) => {
-                const Icon = social.icon;
-                const sharedClasses =
-                  "group inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/35 bg-white/5 text-white/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold hover:bg-linear-to-br hover:from-[#FFF8E6] hover:via-[#F7E5B4] hover:to-[#E9C87B] hover:text-navy";
+            {/* Active Social Media Icons */}
+            {ACTIVE_SOCIAL_ITEMS.length > 0 && (
+              <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                {ACTIVE_SOCIAL_ITEMS.map((social) => {
+                  const Icon = social.icon;
 
-                if (social.href) {
                   return (
                     <a
                       key={social.key}
@@ -134,26 +142,14 @@ export function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Follow PPL Physics on ${social.label}`}
-                      className={`${sharedClasses} cursor-pointer`}
+                      className={`group inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-gold/35 bg-white/5 text-white/85 transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 ${social.hoverClassName}`}
                     >
-                      <Icon className="h-4 w-4" aria-hidden="true" />
+                      <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                     </a>
                   );
-                }
-
-                return (
-                  <span
-                    key={social.key}
-                    role="img"
-                    aria-label={`${social.label} link coming soon`}
-                    title={`${social.label} — Coming soon`}
-                    className={`${sharedClasses} cursor-default`}
-                  >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                );
-              })}
-            </div>
+                })}
+              </div>
+            )}
 
             <div className="mt-5 inline-flex flex-wrap items-center gap-2 rounded-xl border border-gold/30 bg-white/5 px-3.5 py-2 text-xs font-medium text-white/80">
               <span className="text-[10px] font-bold uppercase tracking-wider text-gold">
@@ -267,7 +263,7 @@ export function Footer() {
                   {CONTACT_INFO.email ? (
                     <a
                       href={`mailto:${CONTACT_INFO.email}`}
-                      className="cursor-pointer break-all font-semibold text-white transition-colors hover:text-gold"
+                      className="cursor-pointer wrap-break-word font-semibold text-white transition-colors hover:text-gold"
                     >
                       {CONTACT_INFO.email}
                     </a>
@@ -313,7 +309,7 @@ export function Footer() {
         {/* Bottom Copyright, Clickable Legal Links & Centered Developer Credit */}
         <div className="grid grid-cols-1 items-center gap-3 border-t border-white/10 pb-8 pt-6 text-xs text-white/65 md:grid-cols-3">
           <p className="whitespace-nowrap text-center transition-colors duration-200 hover:text-white/90 md:text-left">
-            &copy; 2026{" "}
+            &copy; {currentYear}{" "}
             <span className="font-semibold text-white/85">
               {SITE_CONFIG.name}
             </span>
