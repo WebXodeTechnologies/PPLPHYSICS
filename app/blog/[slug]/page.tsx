@@ -34,20 +34,43 @@ export async function generateMetadata({
   const post = getBlogPostBySlug(slug);
 
   if (!post) {
-    return { title: "Article Not Found" };
+    return {
+      title: "Article Not Found",
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
   }
+
+  const fullTitle = `${post.title} | ${SITE_CONFIG.name}`;
 
   return {
     title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
-      title: `${post.title} | ${SITE_CONFIG.name}`,
+      title: fullTitle,
       description: post.excerpt,
       url: `${SITE_CONFIG.url}/blog/${post.slug}`,
       siteName: SITE_CONFIG.name,
       locale: SITE_CONFIG.locale,
       type: "article",
+      publishedTime: post.publishedAt,
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: `${post.title} — ${SITE_CONFIG.name}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description: post.excerpt,
+      images: ["/og-image.png"],
     },
   };
 }

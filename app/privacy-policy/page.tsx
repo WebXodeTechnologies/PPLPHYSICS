@@ -40,7 +40,7 @@ const SECTIONS = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="bg-slate-50 pb-20 pt-12 sm:pt-16">
+    <div className="bg-slate-50 pb-20 pt-12 sm:pt-16">
       <Container>
         <div className="mx-auto max-w-3xl">
           <div className="rounded-3xl border border-navy/10 bg-navy p-7 text-white shadow-sm sm:p-10">
@@ -120,6 +120,6 @@ export default function PrivacyPolicyPage() {
           </div>
         </div>
       </Container>
-    </main>
+    </div>
   );
 }
