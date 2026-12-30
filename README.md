@@ -41,33 +41,33 @@ The **PPL Physics** web platform is a modern, SEO-optimized educational website 
 
 ## Tech Stack
 
-| Layer | Technology |
-| :--- | :--- |
-| **Framework** | Next.js (App Router, SSR / SSG) |
-| **Language** | TypeScript |
-| **Styling** | Tailwind CSS, Plus Jakarta Sans (`next/font/google`) |
-| **Animations** | Framer Motion, Lenis Smooth Scroll |
-| **Icons & UI** | Lucide React, React Icons, React Hot Toast |
-| **Analytics** | `@next/third-parties/google` (GA4 & GTM) |
-| **Containerization** | Docker |
-| **CI/CD** | GitHub Actions |
-| **Hosting** | Vercel |
+| Layer                | Technology                                           |
+| :------------------- | :--------------------------------------------------- |
+| **Framework**        | Next.js (App Router, SSR / SSG)                      |
+| **Language**         | TypeScript                                           |
+| **Styling**          | Tailwind CSS, Plus Jakarta Sans (`next/font/google`) |
+| **Animations**       | Framer Motion, Lenis Smooth Scroll                   |
+| **Icons & UI**       | Lucide React, React Icons, React Hot Toast           |
+| **Analytics**        | `@next/third-parties/google` (GA4 & GTM)             |
+| **Containerization** | Docker                                               |
+| **CI/CD**            | GitHub Actions                                       |
+| **Hosting**          | Vercel                                               |
 
 ---
 
 ## Routes
 
-| Route | Description |
-| :--- | :--- |
-| `/` | Homepage (Hero, Highlights, Founder, Courses, Methodology, Contact) |
-| `/about` | About PPL Physics, teaching journey, mission/vision, and milestones |
-| `/courses` | NEET, JEE Main & JEE Advanced course overview and schedule matrix |
-| `/courses/[slug]` | Dynamic course detail pages with `Course` & `BreadcrumbList` schema |
-| `/blog` | Physics preparation blog hub and exam guides |
-| `/blog/[slug]` | Individual blog articles with `BlogPosting` schema |
-| `/contact` | Admissions desk, guidance call booking, and enquiry form |
-| `/privacy-policy` | Student & parent enquiry privacy policy |
-| `/terms-of-service` | Terms of service, classroom conduct, and IP guidelines |
+| Route               | Description                                                         |
+| :------------------ | :------------------------------------------------------------------ |
+| `/`                 | Homepage (Hero, Highlights, Founder, Courses, Methodology, Contact) |
+| `/about`            | About PPL Physics, teaching journey, mission/vision, and milestones |
+| `/courses`          | NEET, JEE Main & JEE Advanced course overview and schedule matrix   |
+| `/courses/[slug]`   | Dynamic course detail pages with `Course` & `BreadcrumbList` schema |
+| `/blog`             | Physics preparation blog hub and exam guides                        |
+| `/blog/[slug]`      | Individual blog articles with `BlogPosting` schema                  |
+| `/contact`          | Admissions desk, guidance call booking, and enquiry form            |
+| `/privacy-policy`   | Student & parent enquiry privacy policy                             |
+| `/terms-of-service` | Terms of service, classroom conduct, and IP guidelines              |
 
 ---
 
@@ -75,25 +75,25 @@ The **PPL Physics** web platform is a modern, SEO-optimized educational website 
 
 1. **Clone the repository**
 
-    git clone [https://github.com/](https://github.com/)<your-username>/<repo-name>.git
-    cd <repo-name>
+   git clone [https://github.com/](https://github.com/)<your-username>/<repo-name>.git
+   cd <repo-name>
 
 2. **Install dependencies**
 
-    npm install
+   npm install
 
 3. **Run the development server**
 
-    npm run dev
+   npm run dev
 
-    Open http://localhost:3000 in your browser.
+   Open http://localhost:3000 in your browser.
 
 4. **Quality & Build Checks**
 
-    npm run typecheck
-    npm run lint
-    npm run build
-    npm run start
+   npm run typecheck
+   npm run lint
+   npm run build
+   npm run start
 
 ---
 
