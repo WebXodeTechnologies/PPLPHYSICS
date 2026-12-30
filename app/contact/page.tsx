@@ -4,21 +4,37 @@ import { SITE_CONFIG } from "@/config/site";
 import { ContactHeroSection } from "@/components/contact/ContactHeroSection";
 import { ContactEnquirySection } from "@/components/contact/ContactEnquirySection";
 
+const CONTACT_TITLE = "Contact PPL Physics — Admissions Desk";
+const CONTACT_DESCRIPTION =
+  "Book a 1:1 Physics guidance call with PPL Sir. Visit our Nallipalayam, Namakkal centre or call +91 99123 78646 for NEET, JEE Main & JEE Advanced admissions.";
+
 export const metadata: Metadata = {
-  title: "Contact Us | PPL Physics",
-  description:
-    "Are you ready to crack your career? Connect with PPL Physics for NEET, JEE Main, and JEE Advanced Physics coaching across online and offline learning modes.",
+  title: CONTACT_TITLE,
+  description: CONTACT_DESCRIPTION,
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
-    title: `Contact Us | ${SITE_CONFIG.name}`,
-    description:
-      "Connect with PPL Physics to learn more about our NEET, JEE Main, and JEE Advanced Physics programs.",
+    title: `${CONTACT_TITLE} | ${SITE_CONFIG.name}`,
+    description: CONTACT_DESCRIPTION,
     url: `${SITE_CONFIG.url}/contact`,
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Contact PPL Physics — NEET & JEE Admissions in Namakkal",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${CONTACT_TITLE} | ${SITE_CONFIG.name}`,
+    description: CONTACT_DESCRIPTION,
+    images: ["/og-image.png"],
   },
 };
 
