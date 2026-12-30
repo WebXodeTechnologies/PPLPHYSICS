@@ -27,14 +27,11 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: "PPL Physics | NEET & JEE Physics Coaching",
+    default: "PPL Physics | NEET & JEE Physics Coaching in Namakkal",
     template: "%s | PPL Physics",
   },
   description: SITE_CONFIG.defaultDescription,
   applicationName: SITE_CONFIG.name,
-  alternates: {
-    canonical: "/",
-  },
   icons: {
     icon: "/icon.png",
     apple: "/icon.png",
@@ -47,7 +44,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.name,
-    title: "PPL Physics | NEET & JEE Physics Coaching",
+    title: "PPL Physics | NEET & JEE Physics Coaching in Namakkal",
     description: SITE_CONFIG.defaultDescription,
     images: [
       {
@@ -60,7 +57,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "PPL Physics | NEET & JEE Physics Coaching",
+    title: "PPL Physics | NEET & JEE Physics Coaching in Namakkal",
     description: SITE_CONFIG.defaultDescription,
     images: ["/og-image.png"],
   },
