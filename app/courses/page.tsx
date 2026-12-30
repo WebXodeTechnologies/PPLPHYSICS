@@ -6,21 +6,38 @@ import { ServicesHeroAndCategories } from "@/components/services/ServicesHeroAnd
 import { ProgramsAndMethodologySection } from "@/components/services/ProgramsAndMethodologySection";
 import { ProgrammeScheduleMatrix } from "@/components/services/ProgrammeScheduleMatrix";
 
+const COURSES_TITLE =
+  "NEET & JEE Physics Courses in Namakkal — Class 11, 12 & Repeaters";
+const COURSES_DESCRIPTION =
+  "Specialised NEET, JEE Main, and JEE Advanced Physics coaching programs in Namakkal for Class 11, Class 12, and repeater students, with a structured 7-step methodology.";
+
 export const metadata: Metadata = {
-  title: "Physics Coaching Programs | NEET, JEE Main & JEE Advanced",
-  description:
-    "Specialised NEET, JEE Main, and JEE Advanced Physics coaching programs at PPL Physics for Class 11–12 students, 12 passed-out students, and repeaters.",
+  title: COURSES_TITLE,
+  description: COURSES_DESCRIPTION,
   alternates: {
     canonical: "/courses",
   },
   openGraph: {
-    title: `Physics Coaching Programs | ${SITE_CONFIG.name}`,
-    description:
-      "Structured NEET, JEE Main, and JEE Advanced Physics preparation with systematic 7-step methodology for Class 11–12, 12 passed-out students, and repeaters.",
+    title: `${COURSES_TITLE} | ${SITE_CONFIG.name}`,
+    description: COURSES_DESCRIPTION,
     url: `${SITE_CONFIG.url}/courses`,
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "NEET & JEE Physics Courses in Namakkal — PPL Physics",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${COURSES_TITLE} | ${SITE_CONFIG.name}`,
+    description: COURSES_DESCRIPTION,
+    images: ["/og-image.png"],
   },
 };
 
